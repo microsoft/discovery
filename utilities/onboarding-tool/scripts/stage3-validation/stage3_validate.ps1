@@ -294,8 +294,17 @@ function Invoke-CheckNsgEffective {
         $dests = Get-RuleAddrs -Rule $Rule -Single 'destinationAddressPrefix' -Plural 'destinationAddressPrefixes'
         return ($dests -contains '*' -or $dests -contains 'Internet' -or $dests -contains '0.0.0.0/0')
     }
+    function Test-AddressCoversSubnet {
+        param([string[]]$Prefixes, [string]$SubnetCidr)
+        foreach ($prefix in $Prefixes) {
+            if ($prefix -in @('VirtualNetwork', '*', '0.0.0.0/0')) { return $true }
+            if ($prefix -match '^\d{1,3}(\.\d{1,3}){3}/\d{1,2}$' -and
+                (Test-CidrContains -Outer $prefix -Inner $SubnetCidr)) { return $true }
+        }
+        return $false
+    }
     function Test-RuleMatchesEastWest {
-        param([object]$Rule, [int]$Port)
+        param([object]$Rule, [int]$Port, [string]$SourceCidr, [string]$DestinationCidr)
         $dir = if ($Rule.PSObject.Properties.Name -contains 'direction') { $Rule.direction } else { '' }
         if ($dir -ne 'Inbound') { return $false }
         if ($Rule.PSObject.Properties.Name -contains 'protocol' -and $Rule.protocol -notin @('*', 'All', 'Tcp')) { return $false }
@@ -303,8 +312,8 @@ function Invoke-CheckNsgEffective {
         if (-not (Test-PortCovered -Port $Port -Ranges $ports)) { return $false }
         $src = Get-RuleAddrs -Rule $Rule -Single 'sourceAddressPrefix' -Plural 'sourceAddressPrefixes'
         $dst = Get-RuleAddrs -Rule $Rule -Single 'destinationAddressPrefix' -Plural 'destinationAddressPrefixes'
-        return (($src -contains 'VirtualNetwork' -or $src -contains '*' -or $src -contains '0.0.0.0/0') -and
-            ($dst -contains 'VirtualNetwork' -or $dst -contains '*' -or $dst -contains '0.0.0.0/0'))
+        return ((Test-AddressCoversSubnet -Prefixes $src -SubnetCidr $SourceCidr) -and
+            (Test-AddressCoversSubnet -Prefixes $dst -SubnetCidr $DestinationCidr))
     }
     # Evaluate effective precedence: the highest-priority (lowest number) rule that matches the
     # required path decides. A higher-priority deny therefore overrides a lower-priority allow.
@@ -316,14 +325,15 @@ function Invoke-CheckNsgEffective {
         return ($top.access -eq 'Allow')
     }
     function Test-EastWestRule {
-        param([object[]]$Rules, [int]$Port)
-        $matching = @($Rules | Where-Object { Test-RuleMatchesEastWest -Rule $_ -Port $Port })
+        param([object[]]$Rules, [int]$Port, [string]$SourceCidr, [string]$DestinationCidr)
+        $matching = @($Rules | Where-Object { Test-RuleMatchesEastWest -Rule $_ -Port $Port -SourceCidr $SourceCidr -DestinationCidr $DestinationCidr })
         if (-not $matching.Count) { return $false }
         $top = $matching | Sort-Object { Get-RulePriority -Rule $_ } | Select-Object -First 1
         return ($top.access -eq 'Allow')
     }
     $rg = Get-NetworkResourceGroup -Config $Config
     $profileRoles = Get-ProfileSubnetRoles -Profile $Profile
+    $sourceSubnets = @($Config.network.subnets | Where-Object { -not $profileRoles -or $_.role -in $profileRoles })
     foreach ($sn in @($Config.network.subnets)) {
         $role = $sn.role
         if ($profileRoles -and ($role -notin $profileRoles)) { continue }
@@ -356,7 +366,9 @@ function Invoke-CheckNsgEffective {
         foreach ($ruleSet in $ruleSets) {
             if (-not (Test-Allow443Rule -Rules $ruleSet.rules)) { $allow443 = $false }
             foreach ($port in $eastWestPorts) {
-                if (-not (Test-EastWestRule -Rules $ruleSet.rules -Port $port)) { $eastWest = $false }
+                foreach ($sourceSubnet in $sourceSubnets) {
+                    if (-not (Test-EastWestRule -Rules $ruleSet.rules -Port $port -SourceCidr $sourceSubnet.cidr -DestinationCidr $sn.cidr)) { $eastWest = $false }
+                }
             }
         }
         $hasSubnetNsg = $subnet.PSObject.Properties.Name -contains 'networkSecurityGroup' -and $subnet.networkSecurityGroup -and $subnet.networkSecurityGroup.id

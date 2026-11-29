@@ -188,6 +188,61 @@ Describe 'Stage 3 effective NSG validation' {
         ($result[0].data.missingRules -contains 'Allow-Internet-Out-443') | Should Be $true
     }
 
+    It 'accepts explicit VNet CIDRs and plural subnet CIDRs for east-west access' {
+        $config = New-Stage3NetworkConfig
+        $config.network.subnets += [pscustomobject]@{
+            role = 'managedcluster'
+            cidr = '10.0.1.0/26'
+            id = 'managedcluster-subnet'
+        }
+        $global:Stage3Subnet.networkSecurityGroup = [pscustomobject]@{ id = 'nsg' }
+        $eastWest = New-AllowRule -Name 'east-west' -Direction 'Inbound' -Source $config.network.vnetCidr -Destination $config.network.vnetCidr
+        $global:Stage3Nsg = [pscustomobject]@{
+            securityRules = @(
+                (New-AllowRule -Name 'internet' -Direction 'Outbound' -Port '443' -Destination 'Internet'),
+                $eastWest
+            )
+            defaultSecurityRules = @()
+        }
+
+        $results = @(Invoke-CheckNsgEffective -Config $config)
+        @($results | Where-Object status -ne 'Pass').Count | Should Be 0
+
+        $eastWest.sourceAddressPrefix = ''
+        $eastWest.destinationAddressPrefix = ''
+        $eastWest | Add-Member sourceAddressPrefixes @('10.0.0.0/26', '10.0.1.0/26')
+        $eastWest | Add-Member destinationAddressPrefixes @('10.0.0.0/26', '10.0.1.0/26')
+
+        $results = @(Invoke-CheckNsgEffective -Config $config)
+        @($results | Where-Object status -ne 'Pass').Count | Should Be 0
+
+        $eastWest.sourceAddressPrefixes = @('10.0.0.0/26')
+        $results = @(Invoke-CheckNsgEffective -Config $config)
+        @($results | Where-Object status -eq 'Fail').Count | Should Be 2
+    }
+
+    It 'honors explicit-CIDR denies and rejects unrelated or partial east-west prefixes' {
+        $global:Stage3Subnet.networkSecurityGroup = [pscustomobject]@{ id = 'nsg' }
+        foreach ($destination in @('10.1.0.0/26', '10.0.0.0/27', '10.0.0.0/26')) {
+            $eastWest = New-AllowRule -Name 'east-west' -Direction 'Inbound' -Source '10.0.0.0/26' -Destination $destination
+            $global:Stage3Nsg = [pscustomobject]@{
+                securityRules = @(
+                    (New-AllowRule -Name 'internet' -Direction 'Outbound' -Port '443' -Destination 'Internet'),
+                    $eastWest
+                )
+                defaultSecurityRules = @()
+            }
+            if ($destination -eq '10.0.0.0/26') {
+                $global:Stage3Nsg.securityRules += New-AllowRule -Name 'deny-east-west' -Direction 'Inbound' -Access 'Deny' -Priority 100 -Port '10250' -Source '10.0.0.0/26' -Destination '10.0.0.0/26'
+            }
+
+            $result = Invoke-CheckNsgEffective -Config (New-Stage3NetworkConfig)
+
+            $result.status | Should Be 'Fail'
+            ($result.data.missingRules -contains 'East-West-Discovery') | Should Be $true
+        }
+    }
+
     It 'does not accept AzureCloud-only or UDP-only egress as Internet HTTPS access' {
         $global:Stage3Subnet.networkSecurityGroup = [pscustomobject]@{ id = 'nsg' }
         foreach ($destination in @('AzureCloud', 'Internet')) {
