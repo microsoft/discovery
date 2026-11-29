@@ -35,6 +35,15 @@ function Apply-Resource {
     Register-Resource $Run $Ledger $result
 }
 
+function Assert-PlannedInjectionLabel {
+    param($Ledger,$Object)
+    if (-not $Ledger.Contains('plannedNamespaceLabel')) { throw 'Run Plan and approve its namespace label before Deploy.' }
+    $planned=$Ledger.plannedNamespaceLabel
+    if (-not $Object -or $planned.uid -cne $Object.metadata.uid) { throw 'Namespace UID changed since Plan. Generate and approve a new plan before Deploy.' }
+    $current=if ($Object.metadata.Contains('labels')) { $Object.metadata.labels['nfs-injection/enabled'] } else { $null }
+    if ($planned.original -cne $current) { throw 'Namespace label changed since Plan. Generate and approve a new plan before Deploy.' }
+}
+
 function Set-InjectionLabel {
     param($Run,$Ledger,[string]$Namespace,[bool]$Restore)
     if ($Namespace -cne 'scorch') { throw 'Only the scorch namespace injection label may be changed.' }
@@ -44,6 +53,7 @@ function Set-InjectionLabel {
     $current=$labels['nfs-injection/enabled']
     if (-not $Ledger.labels.Contains($Namespace)) {
         if ($Restore) { return }
+        Assert-PlannedInjectionLabel $Ledger $object
         $Ledger.labels[$Namespace]=@{original=$current;uid=$object.metadata.uid;applied='true'}
         Save-Ledger $Run $Ledger
     }
@@ -254,16 +264,16 @@ function Invoke-NfsStage {
         $preview=@{target=$ready;configuration=$config;actions=$actions;caFingerprint=$caFingerprint;caExpiry=$caExpiry;
             manifest=$manifestPath;canaryPodCount=0;admissionDryRunCount=(3*$config.testNodeSelectors.Count)+3;
             canaryNamespace='scorch';activationNamespaces=$config.targetNamespaces;existingWorkloads='No restart authorized';
-            commands=@("kubectl --kubeconfig '$($run.kubeconfig)' --context '$($run.context)' apply -f '$manifestPath'",
-                "pwsh -NoProfile -File '$PSCommandPath' -ConfigPath '$ConfigPath' -RunDirectory '$($run.directory)' -Operation Deploy -Approve",
+            commands=@("pwsh -NoProfile -File '$PSCommandPath' -ConfigPath '$ConfigPath' -RunDirectory '$($run.directory)' -Operation Deploy -Approve",
                 "pwsh -NoProfile -File '$PSCommandPath' -ConfigPath '$ConfigPath' -RunDirectory '$($run.directory)' -Operation Install -Approve",
                 "pwsh -NoProfile -File '$PSCommandPath' -ConfigPath '$ConfigPath' -RunDirectory '$($run.directory)' -Operation Validate",
                 "pwsh -NoProfile -File '$PSCommandPath' -ConfigPath '$ConfigPath' -RunDirectory '$($run.directory)' -Operation Disable -Approve");
             dryRun='Client-side passed; server dry-runs for new namespaces require approved namespace creation.'}
-        Write-JsonFile (Join-Path $run.directory 'plan.json') $preview
         $manifestHash=Get-ObjectHash $objects
         if ($Operation -eq 'Plan') {
+            Write-JsonFile (Join-Path $run.directory 'plan.json') $preview
             $ledger.plannedHash=$hash; $ledger.plannedManifestHash=$manifestHash
+            $ledger.plannedNamespaceLabel=@{uid=$scorch.metadata.uid;original=$previousLabel}
             Save-Ledger $run $ledger
             return $preview
         }
@@ -271,6 +281,7 @@ function Invoke-NfsStage {
             throw 'Run Plan and approve its output before Deploy.'
         }
         if ($ledger.plannedManifestHash -ne $manifestHash) { throw 'Rendered settings changed since Plan. Generate and approve a new plan before Deploy.' }
+        Assert-PlannedInjectionLabel $ledger $scorch
         foreach ($ns in @($config.webhookNamespace)) {
             if (-not (Get-KubeObject $run 'namespace' $ns '')) {
                 Apply-Resource $run $ledger @{apiVersion='v1';kind='Namespace';metadata=(New-OwnedMetadata $run $ns '')}

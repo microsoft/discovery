@@ -71,6 +71,13 @@ UIDs, original labels and completed stages. Hashes are independent of JSON
 object-key ordering. Foreign resources are not adopted or overwritten.
 Material configuration changes require a fresh run and reviewed plan.
 
+Plan records the `scorch` namespace UID and current injection label. Deploy
+checks both before cluster writes and checks them again before first recording
+or changing the label. If either changed, generate and approve a new plan.
+Older ledgers without this snapshot also require a new plan. The preview's
+manifest is for inspection, not direct application: use only the lifecycle
+script commands to retain TLS, ownership, readiness and approval safeguards.
+
 An Install failure stops subsequent stages. Inspect the ledger and real
 resources; do not infer success from a ledger flag alone. In particular, a
 post-activation verification failure can leave `scorch` enabled while marking

@@ -24,6 +24,7 @@ $global:NfsTestCalls=[Collections.Generic.List[object]]::new()
 $global:NfsTestDenied=$false
 $global:NfsTestResourceType='Microsoft.ContainerService/managedClusters'
 $global:NfsTestNamespaceLabel=$null
+$global:NfsTestNamespaceUid='ns-uid'
 $global:NfsTestNamespaceLabels=@{}
 $global:NfsTestObjects=@{}
 $global:NfsTestProbeHistory=[Collections.Generic.List[object]]::new()
@@ -92,7 +93,7 @@ function kubectl {
             $labels=@{}
             $value=if ($global:NfsTestNamespaceLabels.Contains($name)) { $global:NfsTestNamespaceLabels[$name] } else { $global:NfsTestNamespaceLabel }
             if ($null -ne $value) { $labels['nfs-injection/enabled']=$value }
-            return (@{apiVersion='v1';kind='Namespace';metadata=@{name=$name;uid='ns-uid';resourceVersion='1';labels=$labels}} | ConvertTo-Json -Depth 10)
+            return (@{apiVersion='v1';kind='Namespace';metadata=@{name=$name;uid=$global:NfsTestNamespaceUid;resourceVersion='1';labels=$labels}} | ConvertTo-Json -Depth 10)
         }
         if ($kind -in @('mutatingwebhookconfigurations','pods','deployments')) { return '{"items":[]}' }
         $name=$args[$index+2]
@@ -285,6 +286,7 @@ Get-ObjectHash (Get-ResourceObjects @{runId='render-fixture'} `$c 'public-ca-fix
     Assert-True ($plan.configuration.mountPath -eq '/mnt/shared') 'Plan preserves administrator choices'
     Assert-True (@($plan.actions | Where-Object { -not $_.Contains('action') }).Count -eq 0) 'Every previewed resource or label change has an action'
     Assert-True ($plan.canaryNamespace -eq 'scorch') 'Preview places the canary inside scorch'
+    Assert-True (@($plan.commands | Where-Object { $_ -notmatch '^pwsh -NoProfile -File ' }).Count -eq 0) 'Preview exposes only lifecycle script commands'
     $mutations=@($global:NfsTestCalls | Where-Object {
         ($_ -notcontains 'can-i') -and (($_ -contains 'patch') -or ($_ -contains 'create') -or ($_ -contains 'delete') -or
         (($_ -contains 'apply') -and $_ -notcontains '--dry-run=client'))
@@ -292,6 +294,29 @@ Get-ObjectHash (Get-ResourceObjects @{runId='render-fixture'} `$c 'public-ca-fix
     Assert-True ($mutations.Count -eq 0) 'Plan performs no cluster writes'
     Assert-True (@($global:NfsTestCalls | Where-Object { $_ -notcontains 'aks' -and $_ -contains '--context' -and $_ -notcontains '--kubeconfig' }).Count -eq 0) 'Kubernetes commands use isolated kubeconfig'
     Assert-Throws { & (Join-Path $root 'scripts\Invoke-NfsInjector.ps1') -ConfigPath $path -RunDirectory (Join-Path $temp 'planned') -Operation Deploy } 'requires explicit approval'
+    $plannedRun=Initialize-Run (Join-Path $temp 'planned')
+    $plannedLedger=Get-Ledger $plannedRun
+    Assert-True ($plannedLedger.plannedNamespaceLabel.uid -eq 'ns-uid' -and
+        $null -eq $plannedLedger.plannedNamespaceLabel.original) 'Plan persists the namespace UID and absent label'
+    foreach ($change in @('label','uid')) {
+        if ($change -eq 'label') { $global:NfsTestNamespaceLabels.scorch='false' }
+        else { $global:NfsTestNamespaceUid='replacement-uid' }
+        $global:NfsTestCalls.Clear()
+        Assert-Throws { & (Join-Path $root 'scripts\Invoke-NfsInjector.ps1') -ConfigPath $path -RunDirectory $plannedRun.directory -Operation Deploy -Approve } 'Namespace (label|UID) changed since Plan'
+        $writes=@($global:NfsTestCalls | Where-Object {
+            ($_ -notcontains 'can-i') -and (($_ -contains 'patch') -or ($_ -contains 'create') -or ($_ -contains 'delete') -or
+            (($_ -contains 'apply') -and $_ -notcontains '--dry-run=client'))
+        })
+        Assert-True ($writes.Count -eq 0) 'Namespace drift stops deployment before any cluster writes'
+        $unchangedLedger=Get-Ledger $plannedRun
+        Assert-True ($unchangedLedger.labels.Count -eq 0 -and $unchangedLedger.resources.Count -eq 0) 'Namespace drift is not adopted into the ownership ledger'
+        $global:NfsTestNamespaceLabels.Remove('scorch')
+        $global:NfsTestNamespaceUid='ns-uid'
+    }
+    $global:NfsTestNamespaceLabels.scorch='false'
+    Assert-Throws { Set-InjectionLabel $plannedRun $plannedLedger 'scorch' $false } 'Namespace label changed since Plan'
+    Assert-True ($plannedLedger.labels.Count -eq 0) 'Label drift immediately before labeling is not recorded as original'
+    $global:NfsTestNamespaceLabels.Remove('scorch')
     $deployed=& (Join-Path $root 'scripts\Invoke-NfsInjector.ps1') -ConfigPath $path -RunDirectory (Join-Path $temp 'planned') -Operation Deploy -Approve |
         ConvertFrom-Json -AsHashtable
     Assert-True ($deployed.stage -eq 'installed-canary-only') 'Approved deployment completes the canary-only stage'
@@ -338,6 +363,7 @@ Get-ObjectHash (Get-ResourceObjects @{runId='render-fixture'} `$c 'public-ca-fix
 
     Assert-Throws { Assert-Owned $run @{metadata=@{annotations=@{}}} } 'foreign resource'
     $ledger=Get-Ledger $run
+    $ledger.plannedNamespaceLabel=@{uid='ns-uid';original=$null}
     Assert-Throws { Set-InjectionLabel $run $ledger 'science' $false } 'Only the scorch namespace'
     $global:NfsTestNamespaceLabels.scorch=$null
     Set-InjectionLabel $run $ledger 'scorch' $false
