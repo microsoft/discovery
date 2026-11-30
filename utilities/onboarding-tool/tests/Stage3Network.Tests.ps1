@@ -96,6 +96,7 @@ function New-Stage3NetworkConfig {
         resourceGroup  = 'platform-rg'
         network        = [pscustomobject]@{
             networkResourceGroup = 'network-rg'
+            vnetCidr             = '10.0.0.0/8'
             outboundType         = $OutboundType
             nvaNextHop            = $NvaNextHop
             subnets              = @([pscustomobject]@{
@@ -159,7 +160,7 @@ Describe 'Stage 3 effective NSG validation' {
         $global:Stage3Nsg = [pscustomobject]@{
             securityRules = @(
                 (New-AllowRule -Name 'internet' -Direction 'Outbound' -Port '443' -Destination 'Internet'),
-                (New-AllowRule -Name 'east-west' -Direction 'Inbound' -Port '10250' -Source 'VirtualNetwork' -Destination 'VirtualNetwork')
+                (New-AllowRule -Name 'east-west' -Direction 'Inbound' -Port '*' -Source 'VirtualNetwork' -Destination 'VirtualNetwork')
             )
             defaultSecurityRules = @()
         }
@@ -185,6 +186,143 @@ Describe 'Stage 3 effective NSG validation' {
 
         $result[0].status | Should Be 'Fail'
         ($result[0].data.missingRules -contains 'Allow-Internet-Out-443') | Should Be $true
+    }
+
+    It 'accepts explicit VNet CIDRs and plural subnet CIDRs for east-west access' {
+        $config = New-Stage3NetworkConfig
+        $config.network.subnets += [pscustomobject]@{
+            role = 'managedcluster'
+            cidr = '10.0.1.0/26'
+            id = 'managedcluster-subnet'
+        }
+        $global:Stage3Subnet.networkSecurityGroup = [pscustomobject]@{ id = 'nsg' }
+        $eastWest = New-AllowRule -Name 'east-west' -Direction 'Inbound' -Source $config.network.vnetCidr -Destination $config.network.vnetCidr
+        $global:Stage3Nsg = [pscustomobject]@{
+            securityRules = @(
+                (New-AllowRule -Name 'internet' -Direction 'Outbound' -Port '443' -Destination 'Internet'),
+                $eastWest
+            )
+            defaultSecurityRules = @()
+        }
+
+        $results = @(Invoke-CheckNsgEffective -Config $config)
+        @($results | Where-Object status -ne 'Pass').Count | Should Be 0
+
+        $eastWest.sourceAddressPrefix = ''
+        $eastWest.destinationAddressPrefix = ''
+        $eastWest | Add-Member sourceAddressPrefixes @('10.0.0.0/26', '10.0.1.0/26')
+        $eastWest | Add-Member destinationAddressPrefixes @('10.0.0.0/26', '10.0.1.0/26')
+
+        $results = @(Invoke-CheckNsgEffective -Config $config)
+        @($results | Where-Object status -ne 'Pass').Count | Should Be 0
+
+        $eastWest.sourceAddressPrefixes = @('10.0.0.0/26')
+        $results = @(Invoke-CheckNsgEffective -Config $config)
+        @($results | Where-Object status -eq 'Fail').Count | Should Be 2
+    }
+
+    It 'honors explicit-CIDR denies and rejects unrelated or partial east-west prefixes' {
+        $global:Stage3Subnet.networkSecurityGroup = [pscustomobject]@{ id = 'nsg' }
+        foreach ($destination in @('10.1.0.0/26', '10.0.0.0/27', '10.0.0.0/26')) {
+            $eastWest = New-AllowRule -Name 'east-west' -Direction 'Inbound' -Source '10.0.0.0/26' -Destination $destination
+            $global:Stage3Nsg = [pscustomobject]@{
+                securityRules = @(
+                    (New-AllowRule -Name 'internet' -Direction 'Outbound' -Port '443' -Destination 'Internet'),
+                    $eastWest
+                )
+                defaultSecurityRules = @()
+            }
+            if ($destination -eq '10.0.0.0/26') {
+                $global:Stage3Nsg.securityRules += New-AllowRule -Name 'deny-east-west' -Direction 'Inbound' -Access 'Deny' -Priority 100 -Port '10250' -Source '10.0.0.0/26' -Destination '10.0.0.0/26'
+            }
+
+            $result = Invoke-CheckNsgEffective -Config (New-Stage3NetworkConfig)
+
+            $result.status | Should Be 'Fail'
+            ($result.data.missingRules -contains 'East-West-Discovery') | Should Be $true
+        }
+    }
+
+    It 'does not accept AzureCloud-only or UDP-only egress as Internet HTTPS access' {
+        $global:Stage3Subnet.networkSecurityGroup = [pscustomobject]@{ id = 'nsg' }
+        foreach ($destination in @('AzureCloud', 'Internet')) {
+            $internet = New-AllowRule -Name 'egress' -Direction 'Outbound' -Port '443' -Destination $destination
+            if ($destination -eq 'Internet') { $internet | Add-Member protocol 'Udp' }
+            $global:Stage3Nsg = [pscustomobject]@{
+                securityRules = @($internet, (New-AllowRule -Name 'east-west' -Direction 'Inbound' -Source 'VirtualNetwork'))
+                defaultSecurityRules = @()
+            }
+
+            $result = Invoke-CheckNsgEffective -Config (New-Stage3NetworkConfig)
+
+            $result.status | Should Be 'Fail'
+            ($result.data.missingRules -contains 'Allow-Internet-Out-443') | Should Be $true
+        }
+    }
+
+    It 'requires both HTTPS and kubelet ports for compute east-west traffic' {
+        $global:Stage3Subnet.networkSecurityGroup = [pscustomobject]@{ id = 'nsg' }
+        $global:Stage3Nsg = [pscustomobject]@{
+            securityRules = @(
+                (New-AllowRule -Name 'internet' -Direction 'Outbound' -Port '443' -Destination 'Internet'),
+                (New-AllowRule -Name 'east-west' -Direction 'Inbound' -Port '443' -Source 'VirtualNetwork')
+            )
+            defaultSecurityRules = @()
+        }
+
+        $result = Invoke-CheckNsgEffective -Config (New-Stage3NetworkConfig)
+
+        $result.status | Should Be 'Fail'
+        ($result.data.missingRules -contains 'East-West-Discovery') | Should Be $true
+    }
+
+    It 'fails with an explicit diagnostic when the attached NSG is unreadable' {
+        $global:Stage3Subnet.networkSecurityGroup = [pscustomobject]@{ id = 'nsg' }
+
+        $result = Invoke-CheckNsgEffective -Config (New-Stage3NetworkConfig)
+
+        $result.status | Should Be 'Fail'
+        $result.detail | Should Match 'Unable to read NSG rules'
+        $result.detail | Should Not Match 'no NSG is attached'
+    }
+
+    It 'does not treat an Azure load balancer source as VNet east-west access' {
+        $global:Stage3Subnet.networkSecurityGroup = [pscustomobject]@{ id = 'nsg' }
+        $global:Stage3Nsg = [pscustomobject]@{
+            securityRules = @(
+                (New-AllowRule -Name 'internet' -Direction 'Outbound' -Destination 'Internet'),
+                (New-AllowRule -Name 'load-balancer' -Direction 'Inbound' -Source 'AzureLoadBalancer')
+            )
+            defaultSecurityRules = @()
+        }
+
+        $result = Invoke-CheckNsgEffective -Config (New-Stage3NetworkConfig)
+
+        $result.status | Should Be 'Fail'
+        ($result.data.missingRules -contains 'East-West-Discovery') | Should Be $true
+    }
+
+    It 'requires every effective NSG to allow a path regardless of another groups priority' {
+        $global:Stage3Nics = @([pscustomobject]@{
+                id = 'nic'
+                provisioningState = 'Succeeded'
+                virtualMachine = [pscustomobject]@{ id = 'vm' }
+                ipConfigurations = @([pscustomobject]@{ subnet = [pscustomobject]@{ id = $global:Stage3Subnet.id } })
+            })
+        $global:Stage3EffectiveNsg = @(
+            [pscustomobject]@{ effectiveSecurityRules = @(
+                (New-AllowRule -Name 'internet' -Direction 'Outbound' -Priority 100 -Destination 'Internet'),
+                (New-AllowRule -Name 'east-west' -Direction 'Inbound' -Source 'VirtualNetwork')
+            ) },
+            [pscustomobject]@{ effectiveSecurityRules = @(
+                (New-AllowRule -Name 'deny-internet' -Direction 'Outbound' -Access 'Deny' -Priority 200 -Destination 'Internet'),
+                (New-AllowRule -Name 'east-west' -Direction 'Inbound' -Source 'VirtualNetwork')
+            ) }
+        )
+
+        $result = Invoke-CheckNsgEffective -Config (New-Stage3NetworkConfig)
+
+        $result.status | Should Be 'Fail'
     }
 
     It 'fails rather than falling back when a usable NIC has no readable effective rules' {
@@ -244,6 +382,135 @@ Describe 'Stage 3 effective route validation' {
         $result = @(Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig) -Profile 'supercomputer')
 
         $result[0].status | Should Be 'Fail'
+    }
+
+    It 'fails when UDR has no configured appliance IP' {
+        $global:Stage3RouteTable.routes = @([pscustomobject]@{
+                addressPrefix = '0.0.0.0/0'
+                nextHopType = 'VirtualAppliance'
+                nextHopIpAddress = '10.0.0.4'
+            })
+
+        $result = Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig -NvaNextHop '')
+
+        $result.status | Should Be 'Fail'
+    }
+
+    It 'does not assume system routing when an attached route table is unreadable' {
+        $global:Stage3RouteTable = $null
+
+        $result = Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig -OutboundType 'LoadBalancer')
+
+        $result.status | Should Be 'Fail'
+        $result.detail | Should Match 'Unable to read'
+    }
+
+    It 'checks managed-cluster Internet egress as well as its local route' {
+        $global:Stage3RouteTable.routes = @([pscustomobject]@{
+                addressPrefix = '10.0.0.0/26'
+                nextHopType = 'VnetLocal'
+            })
+
+        $result = Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig -Role 'managedcluster')
+        $result.status | Should Be 'Fail'
+
+        $global:Stage3RouteTable.routes += [pscustomobject]@{
+            addressPrefix = '0.0.0.0/0'
+            nextHopType = 'VirtualAppliance'
+            nextHopIpAddress = '10.0.0.4'
+        }
+        $result = Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig -Role 'managedcluster')
+        $result.status | Should Be 'Pass'
+    }
+
+    It 'rejects a covering appliance route for managed-cluster local traffic in LoadBalancer mode' {
+        $global:Stage3RouteTable.routes = @([pscustomobject]@{
+                addressPrefix = '10.0.0.0/8'
+                nextHopType = 'VirtualAppliance'
+                nextHopIpAddress = '10.0.0.4'
+            })
+
+        $result = Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig -Role 'managedcluster' -OutboundType 'LoadBalancer')
+
+        $result.status | Should Be 'Fail'
+    }
+
+    It 'preserves system VNet routing when a LoadBalancer user route is less specific' {
+        $config = New-Stage3NetworkConfig -Role 'managedcluster' -OutboundType 'LoadBalancer'
+        $config.network.vnetCidr = '10.0.0.0/16'
+        $global:Stage3RouteTable.routes = @(
+            [pscustomobject]@{ addressPrefix = '0.0.0.0/0'; nextHopType = 'Internet' },
+            [pscustomobject]@{ addressPrefix = '10.0.0.0/8'; nextHopType = 'VirtualAppliance'; nextHopIpAddress = '10.0.0.4' }
+        )
+
+        $result = Invoke-CheckEffectiveRoutes -Config $config
+
+        $result.status | Should Be 'Pass'
+        $result.data.managedClusterLocalHop | Should Be 'VnetLocal'
+    }
+
+    It 'fails LoadBalancer validation when effective route data cannot be read' {
+        $global:Stage3Nics = @([pscustomobject]@{
+                id = 'nic'
+                virtualMachine = [pscustomobject]@{
+                    id = '/subscriptions/sub/resourceGroups/platform-rg/providers/Microsoft.Compute/virtualMachines/vm'
+                }
+                ipConfigurations = @([pscustomobject]@{
+                    subnet = [pscustomobject]@{ id = $global:Stage3Subnet.id }
+                    privateIPAddress = '10.0.0.4'
+                })
+            })
+        Mock Get-AzJson { $null } -ParameterFilter { $Args -contains 'show-effective-route-table' -or $Args -contains 'show-next-hop' }
+
+        $result = Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig -OutboundType 'LoadBalancer')
+
+        $result.status | Should Be 'Fail'
+        $result.detail | Should Match 'Unable to read'
+    }
+
+    It 'prefers an active user default route over system routes and checks the live next hop' {
+        $global:Stage3Nics = @([pscustomobject]@{
+                id = 'nic'
+                virtualMachine = [pscustomobject]@{
+                    id = '/subscriptions/sub/resourceGroups/platform-rg/providers/Microsoft.Compute/virtualMachines/vm'
+                }
+                ipConfigurations = @([pscustomobject]@{
+                    subnet = [pscustomobject]@{ id = $global:Stage3Subnet.id }
+                    privateIPAddress = '10.0.0.5'
+                })
+            })
+        Mock Get-AzJson {
+            [pscustomobject]@{ value = @(
+                [pscustomobject]@{ addressPrefix = @('0.0.0.0/0'); nextHopType = 'Internet'; source = 'Default'; state = 'Active' },
+                [pscustomobject]@{ addressPrefix = @('0.0.0.0/0'); nextHopType = 'None'; source = 'User'; state = 'Invalid' },
+                [pscustomobject]@{ addressPrefix = @('0.0.0.0/0'); nextHopType = 'VirtualAppliance'; nextHopIpAddress = @('10.0.0.4'); source = 'User'; state = 'Active' }
+            ) }
+        } -ParameterFilter { $Args -contains 'show-effective-route-table' }
+        Mock Get-AzJson {
+            [pscustomobject]@{ nextHopType = 'VirtualAppliance'; nextHopIpAddress = '10.0.0.4' }
+        } -ParameterFilter { $Args -contains 'show-next-hop' }
+
+        $result = Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig)
+        $result.status | Should Be 'Pass'
+
+        Mock Get-AzJson {
+            [pscustomobject]@{ nextHopType = 'None' }
+        } -ParameterFilter { $Args -contains 'show-next-hop' }
+        $result = Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig)
+        $result.status | Should Be 'Fail'
+    }
+
+    It 'does not let a broad VnetLocal route hide a more specific managed-cluster black hole' {
+        $global:Stage3RouteTable.routes = @(
+            [pscustomobject]@{ addressPrefix = '0.0.0.0/0'; nextHopType = 'VirtualAppliance'; nextHopIpAddress = '10.0.0.4' },
+            [pscustomobject]@{ addressPrefix = '10.0.0.0/8'; nextHopType = 'VnetLocal' },
+            [pscustomobject]@{ addressPrefix = '10.0.0.0/26'; nextHopType = 'None' }
+        )
+
+        $result = Invoke-CheckEffectiveRoutes -Config (New-Stage3NetworkConfig -Role 'managedcluster')
+
+        $result.status | Should Be 'Fail'
+        $result.data.managedClusterLocalHop | Should Be 'None'
     }
 
     It 'passes LoadBalancer mode when no user default route overrides Azure routing' {

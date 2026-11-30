@@ -289,19 +289,31 @@ function Invoke-CheckNsgEffective {
         param([object]$Rule)
         $dir = if ($Rule.PSObject.Properties.Name -contains 'direction') { $Rule.direction } else { '' }
         if ($dir -ne 'Outbound') { return $false }
+        if ($Rule.PSObject.Properties.Name -contains 'protocol' -and $Rule.protocol -notin @('*', 'All', 'Tcp')) { return $false }
         if (-not (Test-PortCovered -Port 443 -Ranges (Get-RulePorts -Rule $Rule))) { return $false }
         $dests = Get-RuleAddrs -Rule $Rule -Single 'destinationAddressPrefix' -Plural 'destinationAddressPrefixes'
-        return ($dests -contains '*' -or $dests -contains 'Internet' -or $dests -contains 'AzureCloud')
+        return ($dests -contains '*' -or $dests -contains 'Internet' -or $dests -contains '0.0.0.0/0')
+    }
+    function Test-AddressCoversSubnet {
+        param([string[]]$Prefixes, [string]$SubnetCidr)
+        foreach ($prefix in $Prefixes) {
+            if ($prefix -in @('VirtualNetwork', '*', '0.0.0.0/0')) { return $true }
+            if ($prefix -match '^\d{1,3}(\.\d{1,3}){3}/\d{1,2}$' -and
+                (Test-CidrContains -Outer $prefix -Inner $SubnetCidr)) { return $true }
+        }
+        return $false
     }
     function Test-RuleMatchesEastWest {
-        param([object]$Rule)
+        param([object]$Rule, [int]$Port, [string]$SourceCidr, [string]$DestinationCidr)
         $dir = if ($Rule.PSObject.Properties.Name -contains 'direction') { $Rule.direction } else { '' }
         if ($dir -ne 'Inbound') { return $false }
+        if ($Rule.PSObject.Properties.Name -contains 'protocol' -and $Rule.protocol -notin @('*', 'All', 'Tcp')) { return $false }
         $ports = Get-RulePorts -Rule $Rule
-        if (-not ((Test-PortCovered -Port 443 -Ranges $ports) -or (Test-PortCovered -Port 10250 -Ranges $ports))) { return $false }
+        if (-not (Test-PortCovered -Port $Port -Ranges $ports)) { return $false }
         $src = Get-RuleAddrs -Rule $Rule -Single 'sourceAddressPrefix' -Plural 'sourceAddressPrefixes'
         $dst = Get-RuleAddrs -Rule $Rule -Single 'destinationAddressPrefix' -Plural 'destinationAddressPrefixes'
-        return (($src -contains 'VirtualNetwork') -or ($dst -contains 'VirtualNetwork') -or ($src -contains '*') -or ($dst -contains '*'))
+        return ((Test-AddressCoversSubnet -Prefixes $src -SubnetCidr $SourceCidr) -and
+            (Test-AddressCoversSubnet -Prefixes $dst -SubnetCidr $DestinationCidr))
     }
     # Evaluate effective precedence: the highest-priority (lowest number) rule that matches the
     # required path decides. A higher-priority deny therefore overrides a lower-priority allow.
@@ -313,14 +325,15 @@ function Invoke-CheckNsgEffective {
         return ($top.access -eq 'Allow')
     }
     function Test-EastWestRule {
-        param([object[]]$Rules)
-        $matching = @($Rules | Where-Object { Test-RuleMatchesEastWest -Rule $_ })
+        param([object[]]$Rules, [int]$Port, [string]$SourceCidr, [string]$DestinationCidr)
+        $matching = @($Rules | Where-Object { Test-RuleMatchesEastWest -Rule $_ -Port $Port -SourceCidr $SourceCidr -DestinationCidr $DestinationCidr })
         if (-not $matching.Count) { return $false }
         $top = $matching | Sort-Object { Get-RulePriority -Rule $_ } | Select-Object -First 1
         return ($top.access -eq 'Allow')
     }
     $rg = Get-NetworkResourceGroup -Config $Config
     $profileRoles = Get-ProfileSubnetRoles -Profile $Profile
+    $sourceSubnets = @($Config.network.subnets | Where-Object { -not $profileRoles -or $_.role -in $profileRoles })
     foreach ($sn in @($Config.network.subnets)) {
         $role = $sn.role
         if ($profileRoles -and ($role -notin $profileRoles)) { continue }
@@ -336,17 +349,28 @@ function Invoke-CheckNsgEffective {
             continue
         }
         $nic = Find-NicForSubnet -ResourceGroup $rg -SubnetId $subnet.id
-        $rules = @()
+        $ruleSets = @()
         $source = 'effective'
         if ($nic) {
             $effective = @(Get-AzJson -Args @('network', 'nic', 'list-effective-nsg', '--ids', $nic.id) -AllowFail)
-            foreach ($group in $effective) { $rules += @($group.effectiveSecurityRules) }
+            foreach ($group in $effective) { $ruleSets += [pscustomobject]@{ rules = @($group.effectiveSecurityRules) } }
         } elseif ($subnet.PSObject.Properties.Name -contains 'networkSecurityGroup' -and $subnet.networkSecurityGroup -and $subnet.networkSecurityGroup.id) {
             $nsg = Get-AzJson -Args @('network', 'nsg', 'show', '--ids', $subnet.networkSecurityGroup.id) -AllowFail
-            if ($nsg) { $rules = @($nsg.securityRules) + @($nsg.defaultSecurityRules); $source = 'subnet-nsg-fallback' }
+            $source = 'subnet-nsg-fallback'
+            if ($nsg) { $ruleSets += [pscustomobject]@{ rules = @($nsg.securityRules) + @($nsg.defaultSecurityRules) } }
         }
-        $allow443 = Test-Allow443Rule -Rules $rules
-        $eastWest = Test-EastWestRule -Rules $rules
+        # Subnet and NIC NSGs must each allow the path; their priorities are independent.
+        $allow443 = $ruleSets.Count -gt 0
+        $eastWest = $ruleSets.Count -gt 0
+        $eastWestPorts = if ($role -in @('managedcluster', 'nodepool', 'spare')) { @(443, 10250) } else { @(443) }
+        foreach ($ruleSet in $ruleSets) {
+            if (-not (Test-Allow443Rule -Rules $ruleSet.rules)) { $allow443 = $false }
+            foreach ($port in $eastWestPorts) {
+                foreach ($sourceSubnet in $sourceSubnets) {
+                    if (-not (Test-EastWestRule -Rules $ruleSet.rules -Port $port -SourceCidr $sourceSubnet.cidr -DestinationCidr $sn.cidr)) { $eastWest = $false }
+                }
+            }
+        }
         $hasSubnetNsg = $subnet.PSObject.Properties.Name -contains 'networkSecurityGroup' -and $subnet.networkSecurityGroup -and $subnet.networkSecurityGroup.id
         $noNsg = (-not $nic) -and (-not $hasSubnetNsg)
         # No NSG on the subnet means Azure's implicit defaults apply, which allow outbound
@@ -356,7 +380,7 @@ function Invoke-CheckNsgEffective {
         if (-not $allow443) { $missing += 'Allow-Internet-Out-443' }
         if (-not $eastWest) { $missing += 'East-West-Discovery' }
         $status = if ($missing.Count) { 'Fail' } else { 'Pass' }
-        $sourceNote = if ($source -eq 'subnet-nsg-fallback') { 'checked the subnet NSG rules (no NIC in the subnet yet — expected before Stage 4 deploys into it — so the NIC effective-NSG view is not available)' } elseif ($nic) { 'checked the effective NSG on a NIC in the subnet' } else { 'no NSG is attached to the subnet, so Azure default rules allow these paths' }
+        $sourceNote = if (-not $noNsg -and -not $ruleSets.Count) { "Unable to read NSG rules; source=$source" } elseif ($source -eq 'subnet-nsg-fallback') { 'checked the subnet NSG rules (no NIC in the subnet yet — expected before Stage 4 deploys into it — so the NIC effective-NSG view is not available)' } elseif ($nic) { 'checked the effective NSG on a NIC in the subnet' } else { 'no NSG is attached to the subnet, so Azure default rules allow these paths' }
         $detail = if ($missing.Count) { "missing=$($missing -join ',') source=$source; $sourceNote" } else { "required allow paths present (443 out, east-west); $sourceNote" }
         $out.Add((New-CheckResult -Id $id -Name "effective NSG $role" -Status $status -Fr 'FR3.6b' `
                     -Detail $detail -Remediation ($missing.Count ? 'NSG denies egress or UDR black-holes the route.' : '') `
@@ -419,6 +443,23 @@ function Invoke-CheckEffectiveRoutes {
         }
         return $null
     }
+    function Select-Route {
+        param([object[]]$Routes, [string]$TargetCidr)
+        $candidates = foreach ($route in $Routes) {
+            if ($route.PSObject.Properties.Name -contains 'state' -and $route.state -ne 'Active') { continue }
+            foreach ($prefix in @($route.addressPrefix)) {
+                if (Test-RouteCovers -RoutePrefix $prefix -TargetCidr $TargetCidr) {
+                    $sourcePriority = if ($route.PSObject.Properties.Name -contains 'source') {
+                        switch ($route.source) { 'User' { 0 } 'VirtualNetworkGateway' { 1 } default { 2 } }
+                    } else { 0 }
+                    [pscustomobject]@{ route = $route; prefixLength = [int]($prefix -split '/')[1]; sourcePriority = $sourcePriority }
+                }
+            }
+        }
+        $selected = $candidates | Sort-Object @{ Expression = 'prefixLength'; Descending = $true }, sourcePriority | Select-Object -First 1
+        if ($selected) { return $selected.route }
+        return $null
+    }
     function Get-NicPrivateIp {
         param([object]$Nic, [string]$SubnetId)
         foreach ($ipcfg in @($Nic.ipConfigurations)) {
@@ -459,18 +500,12 @@ function Invoke-CheckEffectiveRoutes {
         $nextHopType = ''
         $nextHopIp = ''
         $nwNextHop = $null
+        $readable = $true
+        $flatRoutes = @()
         if ($nic) {
             $routes = @(Get-AzJson -Args @('network', 'nic', 'show-effective-route-table', '--ids', $nic.id) -AllowFail)
             $flatRoutes = @($routes | Where-Object { $_.PSObject.Properties.Name -contains 'value' } | ForEach-Object { $_.value } | ForEach-Object { $_ })
-            if ($role -eq 'managedcluster') {
-                $match = $flatRoutes | Where-Object { @($_.addressPrefix | Where-Object { Test-RouteCovers -RoutePrefix $_ -TargetCidr $sn.cidr }).Count -gt 0 -and $_.nextHopType -eq 'VnetLocal' } | Select-Object -First 1
-            } else {
-                $match = $flatRoutes | Where-Object { @($_.addressPrefix) -contains '0.0.0.0/0' } | Select-Object -First 1
-            }
-            if ($match) {
-                $nextHopType = $match.nextHopType
-                $nextHopIp = if ($match.PSObject.Properties.Name -contains 'nextHopIpAddress') { $match.nextHopIpAddress } else { '' }
-            }
+            $readable = $flatRoutes.Count -gt 0
             $vm = if ($nic.PSObject.Properties.Name -contains 'virtualMachine' -and $nic.virtualMachine) { Get-VmParts -VmId $nic.virtualMachine.id } else { $null }
             if ($vm) {
                 $sourceIp = Get-NicPrivateIp -Nic $nic -SubnetId $subnet.id
@@ -480,36 +515,48 @@ function Invoke-CheckEffectiveRoutes {
         } else {
             $source = 'route-table-fallback'
             $rt = Get-RouteTableFromSubnet -Subnet $subnet
-            if ($rt) {
-                $routes = @($rt.routes)
-                if ($role -eq 'managedcluster') {
-                    $match = $routes | Where-Object { $_.addressPrefix -eq $sn.cidr -and $_.nextHopType -eq 'VnetLocal' } | Select-Object -First 1
-                } else {
-                    $match = $routes | Where-Object { $_.addressPrefix -eq '0.0.0.0/0' } | Select-Object -First 1
-                }
-                if ($match) {
-                    $nextHopType = $match.nextHopType
-                    $nextHopIp = if ($match.PSObject.Properties.Name -contains 'nextHopIpAddress') { $match.nextHopIpAddress } else { '' }
-                }
-            }
+            $hasRouteTable = $subnet.PSObject.Properties.Name -contains 'routeTable' -and $subnet.routeTable -and $subnet.routeTable.id
+            $readable = (-not $hasRouteTable) -or ($null -ne $rt)
+            if ($rt) { $flatRoutes = @($rt.routes) }
         }
-        $ok = if ($role -eq 'managedcluster') {
-            # Managed cluster subnet keeps VnetLocal for its own CIDR regardless of egress model.
-            if ($isUdr) { $nextHopType -eq 'VnetLocal' } else { $nextHopType -in @('', 'VnetLocal') }
-        } elseif ($isUdr) {
-            $nextHopType -eq 'VirtualAppliance' -and ((-not $nvaNextHop) -or $nextHopIp -eq $nvaNextHop)
+        $defaultRoute = Select-Route -Routes $flatRoutes -TargetCidr '0.0.0.0/0'
+        if ($defaultRoute) {
+            $nextHopType = $defaultRoute.nextHopType
+            $nextHopIp = if ($defaultRoute.PSObject.Properties.Name -contains 'nextHopIpAddress') { $defaultRoute.nextHopIpAddress } else { '' }
+        }
+        $ok = if ($isUdr) {
+            $nvaNextHop -and $nextHopType -eq 'VirtualAppliance' -and $nextHopIp -eq $nvaNextHop
         } else {
-            # LoadBalancer egress: Azure system routes govern 0.0.0.0/0 (nextHop Internet, or no UDR at all).
-            $nextHopType -in @('', 'Internet')
+            $nextHopType -eq 'Internet' -or (-not $nic -and -not $defaultRoute)
         }
+        $localHop = ''
+        if ($role -eq 'managedcluster') {
+            $localRoutes = $flatRoutes
+            if (-not $nic -and -not $isUdr -and $Config.network.PSObject.Properties.Name -contains 'vnetCidr') {
+                $localRoutes += [pscustomobject]@{ addressPrefix = $Config.network.vnetCidr; nextHopType = 'VnetLocal'; source = 'Default' }
+            }
+            $localRoute = Select-Route -Routes $localRoutes -TargetCidr $sn.cidr
+            if ($localRoute) { $localHop = $localRoute.nextHopType }
+            $localOk = $localHop -eq 'VnetLocal' -or (-not $nic -and -not $isUdr -and -not $localRoute)
+            $ok = $ok -and $localOk
+        }
+        if ($nic -and $nwNextHop) {
+            $expectedHop = if ($role -eq 'managedcluster') { 'VnetLocal' } elseif ($isUdr) { 'VirtualAppliance' } else { 'Internet' }
+            $ok = $ok -and $nwNextHop.nextHopType -eq $expectedHop
+            if ($expectedHop -eq 'VirtualAppliance') { $ok = $ok -and $nwNextHop.nextHopIpAddress -eq $nvaNextHop }
+        } elseif ($nic) {
+            $readable = $false
+        }
+        $ok = $ok -and $readable
         $status = if ($ok) { 'Pass' } else { 'Fail' }
-        $hopText = if ($nextHopType) { "nextHopType=$nextHopType$(if ($nextHopIp) { " nextHopIp=$nextHopIp" })" } elseif ($role -eq 'managedcluster') { 'no user route for the managed-cluster CIDR (system VnetLocal route applies)' } else { 'no user 0.0.0.0/0 route (Azure system route to Internet applies)' }
+        $hopText = if (-not $readable) { 'Unable to read the attached route table, effective routes, or Network Watcher next hop' } elseif ($nextHopType) { "nextHopType=$nextHopType$(if ($nextHopIp) { " nextHopIp=$nextHopIp" })" } elseif ($isUdr -or $nic) { 'required default route is missing' } else { 'no user 0.0.0.0/0 route (Azure system route to Internet applies)' }
+        if ($role -eq 'managedcluster') { $hopText += "; managedClusterLocalHop=$localHop" }
         $sourceNote = if ($source -eq 'route-table-fallback') { 'checked the subnet route table (no NIC in the subnet yet — expected before Stage 4 deploys into it — so the effective-route view is not available)' } else { 'checked the effective routes on a NIC in the subnet' }
         $detail = "$hopText; outboundType=$outboundType; $sourceNote"
-        $remediation = if ($ok) { '' } elseif ($role -eq 'managedcluster') { 'Managed cluster routed via NVA, AKS NotReady -> Set managed cluster subnet to VnetLocal; delete+recreate route.' } elseif ($isUdr) { 'NSG denies egress or UDR black-holes the route.' } else { 'A user route overrides LoadBalancer egress; remove the 0.0.0.0/0 UDR or set network.outboundType=UserDefinedRouting with network.nvaNextHop.' }
+        $remediation = if ($ok) { '' } elseif (-not $readable) { 'Verify Reader access to the attached route table; for NIC effective checks, verify Network Contributor access to the NIC and Network Watcher, then re-run Stage 3.' } elseif ($role -eq 'managedcluster' -and -not $localOk) { 'Restore VnetLocal for the managed-cluster CIDR without removing its required Internet egress route.' } elseif ($isUdr) { 'Set network.nvaNextHop to the appliance private IP and ensure the subnet default route uses VirtualAppliance with that IP.' } else { 'A user route overrides LoadBalancer egress; remove the 0.0.0.0/0 UDR or set network.outboundType=UserDefinedRouting with network.nvaNextHop.' }
         $out.Add((New-CheckResult -Id $id -Name "effective routes $role" -Status $status -Fr 'FR3.6c' `
                     -Detail $detail -Remediation $remediation `
-                    -Data ([pscustomobject]@{ role = $role; subnetId = $subnet.id; nicId = if ($nic) { $nic.id } else { $null }; nextHop = $nextHopType; nextHopIp = $nextHopIp; networkWatcher = $nwNextHop; source = $source; managedCidr = $managedCidr })))
+                    -Data ([pscustomobject]@{ role = $role; subnetId = $subnet.id; nicId = if ($nic) { $nic.id } else { $null }; nextHop = $nextHopType; nextHopIp = $nextHopIp; networkWatcher = $nwNextHop; source = $source; managedCidr = $managedCidr; managedClusterLocalHop = $localHop })))
     }
     return $out.ToArray()
 }

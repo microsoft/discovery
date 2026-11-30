@@ -53,11 +53,12 @@ Read each Discovery subnet and compare its delegation to the FR1.2 requirement (
 - Wrong delegation: set the required delegation (Stage 2 network_provision).
 
 ### check_nsg_effective — FR3.6b
-Use `az network nic list-effective-nsg` to confirm the effective rules include the FR2.3 set, especially Allow-Internet-Out 443 and the east-west path (read-only). Before a NIC exists, check the subnet NSG rules. A subnet with no NSG passes, because the Azure defaults allow both paths.
+Use `az network nic list-effective-nsg` to check outbound Internet TCP 443 and inbound VNet TCP 443, plus TCP 10250 for compute subnets (read-only). Evaluate each effective NSG independently; an allow in one group cannot override a deny in another. AzureCloud-only and UDP-only rules do not satisfy Internet HTTPS access. Before a NIC exists, check the subnet NSG rules. A subnet with no NSG passes, because the Azure defaults allow both paths. Unreadable attached NSGs fail. The supercomputer profile includes the spare management subnet.
 - Missing rule: add it in Stage 2 nsg_rules (or your own NSG for byo-existing) and re-validate.
+Explicit VNet or subnet CIDRs are accepted in singular or plural address fields when they cover the configured source and destination subnets. Each profile subnet's inbound paths are checked from every subnet in that profile, with rule priority evaluated per path.
 
 ### check_effective_routes — FR3.6c
-Use `az network nic show-effective-route-table` and `az network watcher show-next-hop` where a NIC/VM is available; otherwise inspect the subnet route table. In UDR mode, the managedcluster check verifies VnetLocal for its own CIDR and other subnet checks verify the default route points to the configured NVA. In LoadBalancer mode, checks allow system routing without those UDRs. These checks do not prove NVA reachability or working Internet egress.
+Use `az network nic show-effective-route-table` and `az network watcher show-next-hop` where a NIC/VM is available; otherwise inspect the subnet route table. In UDR mode, every subnet, including managedcluster, must have a default route to the configured NVA private IP. The managedcluster check also verifies VnetLocal for its own CIDR using the longest covering active route, with user routes preferred over system routes at equal prefix length. In LoadBalancer mode, checks allow system routing without those UDRs, but reject appliance routes that override managedcluster local routing. The no-NIC fallback includes the configured VNet CIDR's system route when evaluating local routing in this mode. Unreadable attached route tables, effective routes or next-hop results fail instead of assuming system routing. These checks do not prove NVA reachability or working Internet egress.
 - Managedcluster local traffic via NVA: restore VnetLocal for its own CIDR; do not remove its required UDR Internet egress route.
 
 ### check_dns_and_pe — FR3.6d
