@@ -15,7 +15,8 @@ Other implementations' tests and unrelated images provide no qualification.
 
 | Scope | Recorded identity | Qualification boundary |
 |---|---|---|
-| Current source | `575590584831aee7b8486f6f122bd1594665b3d359369f324ad054082c18fd77` | Includes the reviewed CLI/private-store path guards, generic residual/jump diagnostics and read-only advice; this code has not replaced the installed runtime or image. |
+| Current source | `bd1ecc5f81f46ac4b8b04a34f843475dfefbd695dc263ee314fb1d2f3704f4f6` | Adds checked pinned-file hashing, guarded execution slots and replayable detached creation failures to the earlier source; not an installed runtime or image update. |
+| Earlier path-guard source | `575590584831aee7b8486f6f122bd1594665b3d359369f324ad054082c18fd77` | CLI/private lock/key guards and generic diagnostics before the pinned-file, slot and detached-launch corrections; earlier results do not qualify the later source. |
 | Earlier source candidate | `1ffef00abb8dd4d38a97c7e6805e1c70555411249802d2cf7227a76449a061c6` | Source-only software evidence predating the path-guard corrections; not qualification of the corrected code. |
 | Older installed build | `e412bdf099be896fd03ff813708a56e1095a6e7fcc3998370da8073a4dc39566` | Historical host installation, application visibility and the local affine-block smoke below apply to this code, not to the newer source. |
 | Historical local worker image | `6ad76bfe6490e87195277c14e0d30180dfbaadaa078ef8a8694263b7c7b9f88e` | Matching older installed-build bytes and recorded local child controls; not a current-source rebuild, Azure deployment or public image release. |
@@ -56,7 +57,7 @@ exact content, not a longer inferred prompt. Separate regressions retain the
 shared proposal/approval, single-execution, results-routing and scope limits,
 and the actual no-silent-route-substitution guidance in Usage.
 
-The PR path-guard follow-up adds disposable CLI input and private lock/key
+The first PR path-guard follow-up added disposable CLI input and private lock/key
 controls, including real Windows junctions. Corrected baseline controls exposed
 $28$ failures against the original implementation; focused path/CLI/contract
 and real Windows process-integrity checks then passed $546$ tests with $3$
@@ -66,6 +67,22 @@ component validation now refuses the junction before looking up its child.
 No test changes host symlink privilege, reparse attributes or security policy.
 Native POSIX symlink controls remain unexecuted on this Windows host; simulated
 link metadata and native Windows junction results do not replace them.
+
+The next review follow-up covers pinned-file metadata before hashing, opened
+descriptor identity, safe shared-slot directory/sidecar handling and replayable
+detached process-creation failures. Baseline controls exposed $22$ failures in
+the previously published code; focused artifact/slot/lifecycle/path and real
+Windows process-integrity checks passed $250$ tests with $5$ POSIX-only skips.
+The negative-control result and its interrupted final preservation scan are
+retained separately; later complete checks do not erase that interruption.
+Real Windows junction refusal, ordinary slot saturation/reacquisition and
+existing crash-release controls execute without altering host link privileges.
+Synthetic launch failures distinguish a proven no-child creation failure from
+unknown ownership or an error after a child is returned. A separate explicit
+request may retry the former with unchanged frozen inputs/budget; no scientific
+verdict, extra worker allowance, automatic retry or owner-loss qualification
+is inferred. Read-only replay rejects malformed or unrelated queue-failure
+events and preserves earlier logs.
 
 Run the full software regression from an exact source mirror with explicit
 results-contained temporary stores and bytecode/cache suppression. The recorded

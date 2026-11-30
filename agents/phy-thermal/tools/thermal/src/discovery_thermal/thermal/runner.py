@@ -399,7 +399,7 @@ def verified(run_id: str) -> dict:
     st = {"path": path, "records": records, "prepared": prep, "bundle": bundle, "plan": plan,
           "pending": list(prep.get("pending_assumptions", [])), "started": False, "queued": False,
             "children": [], "assessment": None, "evidence": None, "assessed": None, "ruling": None, "final": None,
-            "execution_unconfirmed": None}
+                        "execution_unconfirmed": None, "queue_request": None, "queue_failure": None}
     for event in records[1:]:
         kind = event["event"]
         if kind == "assumptions_confirmed":
@@ -413,10 +413,24 @@ def verified(run_id: str) -> dict:
             if st["queued"] or st["started"] or st["pending"]:
                 raise IntegrityError("invalid duplicate or unconfirmed queue request")
             st["queued"] = True
+            st["queue_request"] = event["seq"]
+            st["queue_failure"] = None
+        elif kind == "execution_queue_failed":
+            if (not st["queued"] or st["started"] or st["assessed"]
+                    or type(event.get("queue_seq")) is not int
+                    or event["queue_seq"] != st["queue_request"]
+                    or event.get("child_created") is not False
+                    or event.get("failure_stage") not in {"log_open", "process_create"}
+                    or event.get("launch_error") != "OSError"):
+                raise IntegrityError("invalid detached process-creation failure")
+            st["queued"] = False
+            st["queue_request"] = None
+            st["queue_failure"] = event
         elif kind == "execution_started":
             if st["started"] or st["pending"]:
                 raise IntegrityError("duplicate or unconfirmed execution")
             st["started"] = True
+            st["queue_failure"] = None
         elif kind == "execution_unconfirmed":
             host = event.get("runtime_host")
             if (not st["started"] or st["assessed"] or st["execution_unconfirmed"] is not None
@@ -667,12 +681,26 @@ def execute(run_id: str, *, detach: bool = False, _queued: bool = False, _platfo
         if detach:
             if _platform:
                 raise ValueError("platform actions cannot detach their owned child worker")
-            integrity.append(path, "execution_queued")
-            with (path / "execute.log").open("xb") as log:
-                flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0
-                child = subprocess.Popen([sys.executable, "-m", "discovery_thermal.cli", "execute", run_id, "--_queued"],
-                                         stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                                         creationflags=flags, start_new_session=os.name != "nt", close_fds=True)
+            queued = integrity.append(path, "execution_queued")
+            prior_requests = any(row["event"] == "execution_queued" for row in st["records"])
+            log_path = path / (f"execute-queue-{queued['seq']}.log" if prior_requests else "execute.log")
+            child, failure_stage = None, "log_open"
+            try:
+                with log_path.open("xb") as log:
+                    failure_stage = "process_create"
+                    flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0
+                    child = subprocess.Popen([sys.executable, "-m", "discovery_thermal.cli", "execute", run_id, "--_queued"],
+                                             stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                                             creationflags=flags, start_new_session=os.name != "nt", close_fds=True)
+            except OSError:
+                # Only a failed creation with no returned child permits this
+                # replayable rollback. Never unqueue uncertain child ownership.
+                if child is not None:
+                    raise
+                integrity.append(path, "execution_queue_failed", queue_seq=queued["seq"],
+                    failure_stage=failure_stage, launch_error="OSError", child_created=False)
+                _state(path, "queue_failed")
+                raise
             _state(path, "queued", pid=child.pid)
             return {"run_id": run_id, "state": "queued", "pid": child.pid,
                     "note": "Inspect status on demand. A saved queue label does not prove a live process."}
@@ -730,6 +758,10 @@ def summary(run_id: str) -> dict:
            "estimate": st["prepared"].get("estimate")}
     if st["pending"]:
         out["state"] = "awaiting_confirmation"
+    if st["queue_failure"] is not None:
+        out.update(state="queue_failed", queue_failure={key: st["queue_failure"][key]
+            for key in ("queue_seq", "failure_stage", "launch_error", "child_created")},
+            liveness={"running": False, "note": "detached executor creation failed; a new explicit request is required"})
     if st["queued"] and not st["started"]:
         out.update(state="queued", liveness={"running": None, "note": "saved queue request only"})
     if st["started"] and not st["assessed"]:

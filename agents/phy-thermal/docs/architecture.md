@@ -170,6 +170,14 @@ state or keys. Honor every participant's configured capacity; a shared directory
 alone does not reconcile different caps. Report conflicting capacities for
 operator alignment rather than reconfiguring any runtime.
 
+The slot allocator checks the selected directory before creation, then checks
+each persistent `slot-i.lock` pathname before opening it. Symlinks, junctions,
+reparse points and nonregular sidecars refuse rather than redirect capacity.
+Descriptor/path identity is checked before nonblocking lock acquisition and
+again before yielding a slot. The existing OS lock protocol, names, capacity,
+wait callbacks, queue deadline and release-on-close/process-exit behavior are
+preserved; this is not a switch to an independent concurrency namespace.
+
 | Budget item | Meaning | Not a claim of |
 |---|---|---|
 | `wall_seconds` | Launcher wait on the runtime `run` command from `Popen` launch, including container/worker startup, imports, assembly, solve, extraction and writes | Total host elapsed time, prelaunch metadata inspection/queueing, or exact cleanup completion at the cap |
@@ -178,6 +186,19 @@ operator alignment rather than reconfiguring any runtime.
 | Time horizon / nonlinear iterations | Frozen numerical limits | Convergence merely because the limit is reached |
 | `max_output_mb` | Assessment of output size after execution | Live filesystem quota or maximum peak storage |
 | Attempt allowance | An upper bound, not an instruction to retry | Hidden pilots or automatic continuation |
+
+For detached execution, the host records the queue request while holding the
+run's mutation lock. If log opening or process creation raises `OSError` before
+a child object is returned, a matching `execution_queue_failed` journal event
+clears only that queue request. Read-only replay reports `queue_failed`, no
+worker execution, no assessment and no scientific verdict. A separate explicit
+caller request may try again with the same frozen plan/budget; no automatic
+retry or extra worker attempt is introduced. Every later queue request uses a
+fresh log filename and preserves earlier logs. Unknown launch exceptions,
+errors after a child is returned, owner loss and an unrecorded failure are not
+silently treated as proof that no executor exists: the active queue remains
+blocked pending separate inspection. This rollback does not repair historical
+or ambiguous queue records by editing their journals.
 
 The worker's cooperative monotonic deadline spans numerical imports, assembly,
 solve, extraction and output, not a fresh solve-only allowance. The launcher
@@ -234,6 +255,15 @@ artifact hashes and recomputed checks before trusting a decision. Serialized
 state, assessment, report, and service result JSON are convenience views, not
 authority to mint a passing result. Keep raw worker evidence distinct from a
 host-enriched view; do not rewrite raw packets during assessment or reporting.
+
+Pinned bundles, plans and artifacts must be existing regular files on checked
+unlinked paths before hashing. Missing, symbolic, reparse and nonregular
+metadata produces an integrity failure, not a successful comparison of bytes
+read from a redirected location. The raw-byte hasher opens with no-follow and
+nonblocking flags where available, compares the descriptor to pre-open and
+current path identity before reading, and rechecks identity/size/modification
+time after hashing. Digests do not normalize or rewrite evidence bytes. These
+checks do not replace trusted directory ownership or external key custody.
 
 Lock and signing-key paths are made absolute without resolving away their
 selected parent spelling. Every existing component is checked for links/reparse

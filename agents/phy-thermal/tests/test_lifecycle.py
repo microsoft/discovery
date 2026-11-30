@@ -820,6 +820,172 @@ def test_internal_queued_flag_without_record_is_not_an_authorization(isolated, t
     assert _snapshot(isolated.root) == before and transport.calls == []
 
 
+def test_detached_spawn_oserror_is_replayable_without_consuming_a_worker_attempt(isolated, transport):
+    created = []
+    sentinel = "PRIVATE-DETACH-LAUNCH-ERROR-MUST-NOT-BE-JOURNALED"
+
+    def fail(argv, **kwargs):
+        created.append(list(argv))
+        raise OSError(sentinel)
+
+    isolated.monkeypatch.setattr(runner.subprocess, "Popen", fail)
+    run_id = runner.prepare(_case(attempts=1))["run_id"]
+    path = runner.run_dir(run_id)
+    frozen = {name: (path / name).read_bytes() for name in ("bundle.json", "plan.json")}
+    with pytest.raises(OSError):
+        runner.execute(run_id, detach=True)
+    status = runner.summary(run_id)
+    state = runner.verified(run_id)
+    assert status["state"] == "queue_failed" and state["queued"] is False
+    assert status["liveness"]["running"] is False
+    assert state["started"] is False and state["assessed"] is None
+    assert status["assessment"] is None and status["final"] is None
+    assert status["metrics"] == {} and runner.verify(run_id)["ok"] is True
+    assert len(created) == 1 and transport.calls == [] and not (path / "output").exists()
+    assert not isolated.slots.exists() and isolated.inspections == []
+    records = state["records"]
+    assert [row["event"] for row in records] == ["prepared", "execution_queued", "execution_queue_failed"]
+    assert records[-1]["queue_seq"] == records[-2]["seq"]
+    assert records[-1]["child_created"] is False and records[-1]["failure_stage"] == "process_create"
+    assert sentinel not in (path / "journal.jsonl").read_text(encoding="utf-8")
+    assert state["plan"]["attempt"] == 1 and state["plan"]["budget"]["max_attempts"] == 1
+    for action in (lambda: runner.execute(run_id, _queued=True), lambda: runner.finalize(run_id),
+                   lambda: runner.propose(run_id, _proposal("ACCEPT"))):
+        with pytest.raises(PermissionError):
+            action()
+    # A failed creation has no worker to duplicate. Only a separate, explicit
+    # request may try again; it must not overwrite the first attempt's log.
+    log_before = (path / "execute.log").read_bytes()
+    logs = []
+
+    def success(argv, **kwargs):
+        created.append(list(argv))
+        logs.append(Path(kwargs["stdout"].name))
+        return SimpleNamespace(pid=123456)
+
+    isolated.monkeypatch.setattr(runner.subprocess, "Popen", success)
+    queued = runner.execute(run_id, detach=True)
+    assert queued["state"] == "queued" and len(created) == 2
+    assert len(logs) == 1 and logs[0] != path / "execute.log"
+    assert (path / "execute.log").read_bytes() == log_before
+    assert {name: (path / name).read_bytes() for name in frozen} == frozen
+    assert runner.verified(run_id)["started"] is False
+    with pytest.raises(PermissionError):
+        runner.execute(run_id, detach=True)
+    assert len(created) == 2 and transport.calls == []
+
+
+def test_detached_spawn_log_open_failure_does_not_leave_an_active_queue(isolated, transport):
+    run_id = runner.prepare(_case())["run_id"]
+    path = runner.run_dir(run_id)
+    log = path / "execute.log"
+    log.write_bytes(b"preserve pre-existing log")
+    with pytest.raises(FileExistsError):
+        runner.execute(run_id, detach=True)
+    st = runner.verified(run_id)
+    assert st["queued"] is False and st["started"] is False
+    assert runner.summary(run_id)["state"] == "queue_failed"
+    assert st["records"][-1]["failure_stage"] == "log_open"
+    assert log.read_bytes() == b"preserve pre-existing log" and transport.calls == []
+
+
+def test_detached_spawn_unknown_failure_does_not_clear_the_queue(isolated, transport):
+    def unknown(*args, **kwargs):
+        raise RuntimeError("synthetic unknown ownership, not a proven OSError")
+
+    isolated.monkeypatch.setattr(runner.subprocess, "Popen", unknown)
+    run_id = runner.prepare(_case())["run_id"]
+    with pytest.raises(RuntimeError):
+        runner.execute(run_id, detach=True)
+    assert runner.summary(run_id)["state"] == "queued"
+    assert runner.verified(run_id)["queued"] is True
+    with pytest.raises(PermissionError):
+        runner.execute(run_id)
+    assert transport.calls == []
+
+
+def test_detached_spawn_close_error_after_returned_child_keeps_active_queue(isolated, transport):
+    run_id = runner.prepare(_case())["run_id"]
+    path = runner.run_dir(run_id)
+    original = Path.open
+
+    class CloseFailure:
+        def __init__(self, stream):
+            self.stream = stream
+
+        def __enter__(self):
+            return self.stream
+
+        def __exit__(self, *args):
+            self.stream.close()
+            raise OSError("synthetic parent log-close failure after a child was returned")
+
+    def opened(self, *args, **kwargs):
+        stream = original(self, *args, **kwargs)
+        return CloseFailure(stream) if self == path / "execute.log" else stream
+
+    isolated.monkeypatch.setattr(Path, "open", opened)
+    isolated.monkeypatch.setattr(runner.subprocess, "Popen", lambda *a, **k: SimpleNamespace(pid=123456))
+    with pytest.raises(OSError):
+        runner.execute(run_id, detach=True)
+    assert runner.summary(run_id)["state"] == "queued"
+    assert [row["event"] for row in runner.verified(run_id)["records"]] == ["prepared", "execution_queued"]
+    with pytest.raises(PermissionError):
+        runner.execute(run_id)
+    assert transport.calls == []
+
+
+def test_detached_spawn_failed_creation_allows_only_explicit_same_budget_execution(isolated, transport):
+    calls = []
+
+    def failed(*args, **kwargs):
+        calls.append(True)
+        raise OSError("synthetic process creation failure")
+
+    isolated.monkeypatch.setattr(runner.subprocess, "Popen", failed)
+    run_id = runner.prepare(_case(attempts=1))["run_id"]
+    before = runner.verified(run_id)["plan"]
+    with pytest.raises(OSError):
+        runner.execute(run_id, detach=True)
+    assert calls == [True] and transport.calls == []
+    # This separate caller request, not the failed launch, starts the only
+    # permitted worker using the original frozen plan and allowance.
+    status = runner.execute(run_id)
+    assert status["assessment"] is not None and transport.calls == [run_id]
+    assert runner.verified(run_id)["plan"] == before
+    assert [row["event"] for row in runner.verified(run_id)["records"]].count("execution_started") == 1
+    with pytest.raises(PermissionError):
+        runner.execute(run_id)
+    assert calls == [True] and transport.calls == [run_id]
+
+
+@pytest.mark.parametrize("change", [
+    {"queue_seq": 999}, {"queue_seq": True}, {"child_created": True},
+    {"failure_stage": "worker"}, {"launch_error": "unknown"},
+])
+def test_detached_spawn_failure_must_match_the_active_request(isolated, change):
+    isolated.monkeypatch.setattr(runner.subprocess, "Popen", lambda *a, **k: SimpleNamespace(pid=123456))
+    run_id = runner.prepare(_case())["run_id"]
+    runner.execute(run_id, detach=True)
+    queue = runner.verified(run_id)["records"][-1]
+    event = {"queue_seq": queue["seq"], "child_created": False,
+             "failure_stage": "process_create", "launch_error": "OSError", **change}
+    integrity.append(runner.run_dir(run_id), "execution_queue_failed", **event)
+    assert runner.verify(run_id)["ok"] is False
+
+
+@pytest.mark.parametrize("event", [
+    {"queue_seq": 1, "child_created": False, "failure_stage": "process_create", "launch_error": "OSError"},
+    {"queue_seq": -1, "child_created": False, "failure_stage": "process_create", "launch_error": "OSError"},
+    {"queue_seq": 1, "child_created": True, "failure_stage": "process_create", "launch_error": "OSError"},
+    {"queue_seq": 1, "child_created": False, "failure_stage": "worker", "launch_error": "OSError"},
+])
+def test_detached_spawn_failure_replay_requires_its_active_queue(isolated, event):
+    run_id = runner.prepare(_case())["run_id"]
+    integrity.append(runner.run_dir(run_id), "execution_queue_failed", **event)
+    assert runner.verify(run_id)["ok"] is False
+
+
 def test_direct_status_and_verify_unknown_run_do_not_create_native_directories(isolated):
     run_id = "20990101T000000Z-deadbeef"
     before = _snapshot(isolated.root)

@@ -118,11 +118,41 @@ def _mac(digest: str, *, key: bytes | None = None) -> str:
     return hmac.new(_key() if key is None else key, digest.encode("ascii"), hashlib.sha256).hexdigest()
 
 
+def _regular_file(path: Path) -> tuple[Path, os.stat_result]:
+    """Check every component before a pinned file can be opened or hashed."""
+    try:
+        path = private_path(path)
+        info = path.lstat()
+    except OSError as exc:
+        raise IntegrityError("pinned file is missing or has an unsafe linked path") from exc
+    if not stat.S_ISREG(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+        raise IntegrityError("pinned file must be regular, not a symlink or reparse point")
+    return path, info
+
+
 def file_sha256(path: Path) -> str:
+    path, before = _regular_file(path)
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+    flags |= getattr(os, "O_NONBLOCK", 0)
     h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
+    try:
+        fd = os.open(path, flags)
+        with os.fdopen(fd, "rb") as fh:
+            opened = os.fstat(fh.fileno())
+            _, current = _regular_file(path)
+            if (not stat.S_ISREG(opened.st_mode) or not os.path.samestat(before, opened)
+                    or not os.path.samestat(opened, current)):
+                raise IntegrityError("pinned file identity changed while opening it")
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+            _, after = _regular_file(path)
+            final = os.fstat(fh.fileno())
+            if (not os.path.samestat(opened, after) or not os.path.samestat(opened, final)
+                    or (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns)
+                    or (opened.st_size, opened.st_mtime_ns) != (final.st_size, final.st_mtime_ns)):
+                raise IntegrityError("pinned file changed while hashing it")
+    except OSError as exc:
+        raise IntegrityError("pinned file could not be safely opened or read") from exc
     return h.hexdigest()
 
 
@@ -214,5 +244,6 @@ def last(records: list[dict], *events: str) -> dict | None:
 def require_file(path: Path, expected: str | None, what: str) -> None:
     if expected is None:
         raise IntegrityError(f"{what} has no journaled digest")
-    if not path.exists() or file_sha256(path) != expected:
+    path, _ = _regular_file(path)
+    if file_sha256(path) != expected:
         raise IntegrityError(f"{what} changed after it was journaled")
