@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0",
+  "entry": "agents/phy-thermal",
+  "scope": "Entry-local component and licensing inventory. Exact source hashes and development change history are retained in validation receipts, not presented as scientific qualification.",
+  "identities": {
+    "agent": "phy-thermal",
+    "distribution": "discovery-physics-thermal",
+    "namespace": "discovery_thermal",
+    "cli": "discovery-thermal",
+    "adapter": "scikit-fem12",
+    "solver": "heat",
+    "version": "0.1.0"
+  },
+  "license": {
+    "source": "MIT",
+    "copyright": "Copyright (c) Microsoft Corporation.",
+    "notice": "LICENSE",
+    "third_party_notices": "THIRD_PARTY_NOTICES.md",
+    "requirements": "Retain all applicable copyright, permission and warranty notices in original and adapted source. Dependencies retain their own licenses."
+  },
+  "components": [
+    {
+      "path": "tools/thermal/src/discovery_thermal/core",
+      "role": "Typed records, deterministic checks and policy, units, derived quantities, hashing, HMAC journals, OS locks, execution slots, GCI and advisory design helpers.",
+      "license": "MIT"
+    },
+    {
+      "path": "tools/thermal/src/discovery_thermal/thermal",
+      "role": "Data-only thermal inputs, conforming mesh checks, finite-element assembly and solve, metric catalog, editable examples, frozen lifecycle and studies.",
+      "license": "MIT"
+    },
+    {
+      "path": "tools/thermal/src/discovery_thermal",
+      "role": "Package identity, local CLI, bounded service transport and isolated keyless numerical worker.",
+      "license": "MIT"
+    },
+    {
+      "path": "skills/phy-thermal",
+      "role": "Scientific workflow, local companion, project-results destination policy and offline evidence reporting.",
+      "license": "MIT"
+    },
+    {
+      "path": "scripts",
+      "role": "Separate workspace/runtime installers, local public-schema validation and contribution-source checks.",
+      "license": "MIT"
+    },
+    {
+      "path": "tests",
+      "role": "Development numerical references and synthetic integrity, lifecycle, worker, study, packaging and reporting controls; not production sandbox evidence.",
+      "license": "MIT"
+    }
+  ],
+  "dependencies": [
+    {"name": "scikit-fem", "version": "12.0.2", "license": "BSD-3-Clause", "role": "Finite-element assembly and mesh/basis primitives."},
+    {"name": "NumPy", "version": ">=2.0,<3", "license": "BSD-3-Clause", "role": "Numerical arrays."},
+    {"name": "SciPy", "version": ">=1.14,<2", "license": "BSD-3-Clause", "role": "Sparse linear algebra and geometric validation."},
+    {"name": "pydantic", "version": ">=2.9,<3", "license": "MIT", "role": "Strict data-only schema validation."}
+  ],
+  "evidence_boundary": "Component identity, source reuse and licensing do not establish numerical accuracy, native execution, resource enforcement, application dispatch or physical validation. See docs/validation.md for the precise executed and pending scopes.",
+  "receipt_policy": "Record exact source revision/content hashes, commands, dependency/image identities, expected and observed results, failures, skips and unexecuted coverage in fresh marked project-results receipts. Preserve historical records and signing keys in their original locations."
+}

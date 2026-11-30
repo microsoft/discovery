@@ -1,0 +1,18 @@
+name: phy-thermal
+type: agent
+version: 0.1.0
+associated_tools:
+  - agents/phy-thermal/tools/thermal
+publisher:
+  name: Microsoft
+  contact: discovery-catalog@microsoft.com
+  support_url: https://techcommunity.microsoft.com/category/azure/discussions/microsoft-discovery-discussions
+description: >
+  Evidence-gated solid heat transfer using data-only scikit-fem 12 inputs.
+  Authors a frozen scientific contract for steady or transient conduction,
+  fitted multiple materials, convection, and reservoir radiation. Deterministic
+  native-evidence checks decide acceptance; local and deployed qualification
+  remain separate gates.
+tags:
+  - simulation
+  - engineering

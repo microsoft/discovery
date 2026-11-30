@@ -1,0 +1,114 @@
+name: phy-thermal
+description: >
+  Data-only solid heat-transfer worker using scikit-fem 12.0.2. Measures native
+  finite-element evidence for steady/transient conduction, fitted materials,
+  prescribed convection and gray reservoir radiation. Deterministic frozen
+  contracts decide acceptance. Actual child-container isolation and limits
+  require route-specific qualification; this source definition is not proof.
+version: 0.1.0
+category: Physics-Based Simulations
+# Aggregate application summary, not an exhaustive base-image license inventory.
+license: MIT AND BSD-3-Clause
+infra:
+  - name: worker
+    infra_type: container
+    image:
+      acr: "{name}.azurecr.io/phy-thermal:0.1.0"
+    compute:
+      min_resources:
+        cpu: 2
+        ram: 8Gi
+        storage: 20Gi
+        gpu: 0
+      max_resources:
+        cpu: 8
+        ram: 32Gi
+        storage: 64Gi
+        gpu: 0
+      recommended_sku:
+        - Standard_E4as_v6
+      pool_type: static
+      pool_size: 1
+actions:
+  - name: evaluate
+    description: >
+      Lint, freeze, solve, measure and assess one data-only thermal bundle using
+      only supplied human confirmations and the frozen budget. No continuation
+      or automatic retry is promised. /output/result.json is an unsigned,
+      untrusted convenience summary; verify journals and pinned native evidence.
+      A temporary per-job HMAC key is not durable cloud verification or a public
+      signature. Durable key custody, evidence retention, no-network/read-only
+      nonroot execution and actual child CPU/memory/PID enforcement are separate
+      deployment gates. wall_seconds covers the launcher wait including child
+      startup and the worker process; prelaunch queueing/metadata are separate
+      and cleanup has no exact deadline. max_output_mb is post-run assessment,
+      not a live quota.
+    infra_node: worker
+    command: "python -m discovery_thermal.service evaluate --bundle-b64gz {{ bundle_b64gz }} --confirmations-b64 {{ confirmations_b64 }}"
+    input_schema:
+      type: object
+      required: [bundle_b64gz, confirmations_b64]
+      properties:
+        bundle_b64gz:
+          type: string
+          minLength: 1
+          maxLength: 65536
+          pattern: "^[A-Za-z0-9+/=]+$"
+          description: gzip-compressed, base64-encoded CaseBundle JSON; see discovery-thermal schema bundle.
+        confirmations_b64:
+          type: string
+          minLength: 1
+          maxLength: 65536
+          pattern: "^[A-Za-z0-9+/=]*$"
+          description: Base64 of a JSON list of actual user confirmations; W10= means none.
+    output_mount_configurations:
+      - mount_path: /output
+        auto_promote: true
+        output_name: thermal-evaluation
+        output_description: Journals and pinned artifacts; unsigned convenience summaries, reports and logs.
+  - name: study
+    description: >
+      Execute a pre-registered thermal study only when no member has a
+      needs_confirmation assumption. This action has no member-confirmation
+      transport: refuse pending assumptions before staging any member or study.
+      Use the separately authorized local study-prepare/confirm workflow when
+      human interaction is required; never auto-confirm or silently reroute.
+      /output/result.json is an unsigned convenience summary. Verify journals,
+      pinned evidence and uncertainty criteria. Durable key custody and actual
+      child-container enforcement remain separate deployment gates.
+    infra_node: worker
+    command: "python -m discovery_thermal.service study --spec-b64gz {{ spec_b64gz }}"
+    input_schema:
+      type: object
+      required: [spec_b64gz]
+      properties:
+        spec_b64gz:
+          type: string
+          minLength: 1
+          maxLength: 65536
+          pattern: "^[A-Za-z0-9+/=]+$"
+          description: gzip-compressed, base64-encoded Study JSON; see discovery-thermal schema study.
+    output_mount_configurations:
+      - mount_path: /output
+        auto_promote: true
+        output_name: thermal-study
+        output_description: Member and study journals/pinned artifacts; unsigned convenience summary and reports.
+  - name: lint
+    description: Validate data-only inputs, supported physics, objective/check binding and budget without solving.
+    infra_node: worker
+    command: "python -m discovery_thermal.service lint --bundle-b64gz {{ bundle_b64gz }}"
+    input_schema:
+      type: object
+      required: [bundle_b64gz]
+      properties:
+        bundle_b64gz:
+          type: string
+          minLength: 1
+          maxLength: 65536
+          pattern: "^[A-Za-z0-9+/=]+$"
+          description: gzip-compressed, base64-encoded CaseBundle JSON.
+    output_mount_configurations:
+      - mount_path: /output
+        auto_promote: false
+        output_name: thermal-lint
+        output_description: Input lint result; not scientific acceptance.
