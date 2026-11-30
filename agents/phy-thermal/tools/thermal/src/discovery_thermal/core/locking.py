@@ -73,14 +73,39 @@ if hasattr(os, "register_at_fork"):
     os.register_at_fork(after_in_child=_after_fork)
 
 
+def private_path(value: Path) -> Path:
+    """Check the original absolute spelling, never resolve linked components.
+
+    Missing components may be created by an authorized caller only after this
+    preflight. Existing parents must be directories, and every existing
+    component, including the final file, must be free of links/reparse points.
+    This is not a substitute for trusted ownership of the private directory.
+    """
+    path = Path(value).expanduser()
+    if ".." in path.parts or any(ord(char) < 32 or ord(char) == 127 for char in str(path)):
+        raise OSError("private paths must not contain traversal or control characters")
+    path = Path(os.path.abspath(path))
+    for component in (*reversed(path.parents), path):
+        try:
+            info = component.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+            raise OSError("private paths must not traverse symlinks, junctions or reparse points")
+        if component != path and not stat.S_ISDIR(info.st_mode):
+            raise OSError("private path parents must be directories")
+    return path
+
+
 @contextmanager
 def file_lock(path: Path, *, shared: bool = False) -> Iterator[None]:
     """Lock a stable sidecar; close/exit releases ownership, not its pathname.
 
     All cooperating readers and writers must use the same sidecar. The parent
-    directory must already exist. Symlinks/nonregular lock files are refused.
+    directory must already exist. Linked/reparse components and nonregular
+    lock files are refused without resolving the selected private pathname.
     """
-    path = path.parent.resolve() / path.name
+    path = private_path(path)
     name = os.path.normcase(str(path))
     with _registry_guard:
         guard = _thread_locks.get(name)
@@ -88,6 +113,7 @@ def file_lock(path: Path, *, shared: bool = False) -> Iterator[None]:
             guard = threading.Lock()
             _thread_locks[name] = guard
     with guard:
+        private_path(path)  # Recheck after a potentially blocking thread wait.
         try:
             before = path.lstat()
         except FileNotFoundError:
@@ -99,6 +125,7 @@ def file_lock(path: Path, *, shared: bool = False) -> Iterator[None]:
         fd = os.open(path, flags, 0o600)
         try:
             opened = os.fstat(fd)
+            private_path(path)
             current = path.lstat()
             if (not stat.S_ISREG(opened.st_mode)
                     or not stat.S_ISREG(current.st_mode)

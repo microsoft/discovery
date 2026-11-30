@@ -48,6 +48,15 @@ surrogate for solver output. Reject arbitrary Python, expression strings,
 shell commands, external model loading and coded BCs. A harmless-looking name
 is not permission to load another backend or substitute a simpler problem.
 
+CLI file inputs use the same path guard as output paths **before** file metadata
+or contents are read. The guard checks existing components from root to leaf
+without resolving them, refusing traversal, control characters, symlinks,
+junctions and reparse points. Study `bundle_file` entries must be relative to
+the study directory and remain beneath it; normal nested files and inline
+member bundles remain supported. The caller's results wrapper still owns the
+complete selected-project/results boundary: a valid explicit absolute CLI input
+is not, by itself, proof that a project authorized that file.
+
 ## Scientific lifecycle
 
 1. **Scope and author.** Define objectives with units, sources of assumptions,
@@ -225,6 +234,17 @@ artifact hashes and recomputed checks before trusting a decision. Serialized
 state, assessment, report, and service result JSON are convenience views, not
 authority to mint a passing result. Keep raw worker evidence distinct from a
 host-enriched view; do not rewrite raw packets during assessment or reporting.
+
+Lock and signing-key paths are made absolute without resolving away their
+selected parent spelling. Every existing component is checked for links/reparse
+points, and parents must be directories. Key-directory creation is preceded by
+that guard. Lock acquisition rechecks after the thread wait and file open;
+key reads also recheck before content is read. Final-file no-follow flags where
+available and opened-file identity checks remain in force. Persistent lock
+names, shared/exclusive semantics, key permissions and missing-key refusal are
+unchanged. This cooperative preflight requires trusted directory ownership; it
+does not provide an atomic directory-handle walk against hostile same-user
+replacement of ancestor directories between checks.
 
 HMAC is a **symmetric local authentication mechanism**, not a public digital
 signature. A process using the same OS identity may read the key; a retained

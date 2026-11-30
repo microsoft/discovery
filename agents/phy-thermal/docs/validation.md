@@ -15,7 +15,8 @@ Other implementations' tests and unrelated images provide no qualification.
 
 | Scope | Recorded identity | Qualification boundary |
 |---|---|---|
-| Current source | `1ffef00abb8dd4d38a97c7e6805e1c70555411249802d2cf7227a76449a061c6` | Generic residual/jump diagnostics and read-only refinement advice are present; this code has not replaced the installed runtime or image. |
+| Current source | `575590584831aee7b8486f6f122bd1594665b3d359369f324ad054082c18fd77` | Includes the reviewed CLI/private-store path guards, generic residual/jump diagnostics and read-only advice; this code has not replaced the installed runtime or image. |
+| Earlier source candidate | `1ffef00abb8dd4d38a97c7e6805e1c70555411249802d2cf7227a76449a061c6` | Source-only software evidence predating the path-guard corrections; not qualification of the corrected code. |
 | Older installed build | `e412bdf099be896fd03ff813708a56e1095a6e7fcc3998370da8073a4dc39566` | Historical host installation, application visibility and the local affine-block smoke below apply to this code, not to the newer source. |
 | Historical local worker image | `6ad76bfe6490e87195277c14e0d30180dfbaadaa078ef8a8694263b7c7b9f88e` | Matching older installed-build bytes and recorded local child controls; not a current-source rebuild, Azure deployment or public image release. |
 
@@ -54,6 +55,17 @@ and treats its plain-text example blocks as canonical. Download checks require
 exact content, not a longer inferred prompt. Separate regressions retain the
 shared proposal/approval, single-execution, results-routing and scope limits,
 and the actual no-silent-route-substitution guidance in Usage.
+
+The PR path-guard follow-up adds disposable CLI input and private lock/key
+controls, including real Windows junctions. Corrected baseline controls exposed
+$28$ failures against the original implementation; focused path/CLI/contract
+and real Windows process-integrity checks then passed $546$ tests with $3$
+POSIX-only skips. An initial test-spy harness failure and the first focused
+Windows junction child-lookup failure are retained separately. Root-first
+component validation now refuses the junction before looking up its child.
+No test changes host symlink privilege, reparse attributes or security policy.
+Native POSIX symlink controls remain unexecuted on this Windows host; simulated
+link metadata and native Windows junction results do not replace them.
 
 Run the full software regression from an exact source mirror with explicit
 results-contained temporary stores and bytecode/cache suppression. The recorded

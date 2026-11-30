@@ -68,6 +68,7 @@ def _loads(data: bytes | str, *, maximum: int = MAX_JSON_BYTES) -> Any:
 
 
 def _json(path: Path) -> Any:
+    path = _data_path(path)
     info = path.stat()
     if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_JSON_BYTES:
         raise _InputError("input must be a regular JSON file of at most 64 MiB")
@@ -87,7 +88,7 @@ def _data_path(value: Path) -> Path:
     if ".." in path.parts or any(ord(c) < 32 or ord(c) == 127 for c in str(path)):
         raise _InputError("data paths must not contain traversal or control characters")
     path = Path(os.path.abspath(path))
-    for item in (path, *path.parents):
+    for item in (*reversed(path.parents), path):
         try:
             info = item.lstat()
         except FileNotFoundError:
@@ -147,6 +148,7 @@ def _error(exc: Exception) -> dict:
 
 def _study_spec(path: Path) -> dict:
     """Resolve baseline bundle_file inputs using the same bounded JSON reader."""
+    path = _data_path(path)
     data = _object(_json(path))
     members = data.get("members")
     if not isinstance(members, list) or not 2 <= len(members) <= 32:
@@ -158,7 +160,13 @@ def _study_spec(path: Path) -> dict:
             filename = member.pop("bundle_file")
             if not isinstance(filename, str) or not filename:
                 raise _InputError("bundle_file must be a nonempty data-file path")
-            member["bundle"] = _object(_json(path.parent / filename))
+            reference = Path(filename)
+            if reference.is_absolute() or reference.drive or reference.root:
+                raise _InputError("bundle_file must be relative to the study directory")
+            selected = _data_path(path.parent / reference)
+            if not selected.is_relative_to(path.parent):
+                raise _InputError("bundle_file must stay within the study directory")
+            member["bundle"] = _object(_json(selected))
     return data
 
 

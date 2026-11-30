@@ -26,7 +26,7 @@ from typing import Any
 
 from . import config
 from .hashing import canonical_json, sha256_text
-from .locking import file_lock
+from .locking import file_lock, private_path
 
 GENESIS = "0" * 64
 
@@ -51,6 +51,7 @@ def _validate_key_stat(info: os.stat_result, *, posix: bool) -> None:
 
 
 def _read_key(path: Path) -> bytes:
+    path = private_path(path)
     try:
         before = path.lstat()
     except FileNotFoundError as exc:
@@ -62,6 +63,7 @@ def _read_key(path: Path) -> bytes:
     with os.fdopen(fd, "rb") as stream:
         opened = os.fstat(stream.fileno())
         _validate_key_stat(opened, posix=os.name == "posix")
+        private_path(path)
         current = path.lstat()
         _validate_key_stat(current, posix=os.name == "posix")
         if not os.path.samestat(before, opened) or not os.path.samestat(opened, current):
@@ -73,7 +75,7 @@ def _read_key(path: Path) -> bytes:
 
 
 def _key(*, create: bool = True) -> bytes:
-    path = key_path()
+    path = private_path(key_path())
     if create:
         path.parent.mkdir(parents=True, exist_ok=True)
     elif not path.parent.is_dir():
