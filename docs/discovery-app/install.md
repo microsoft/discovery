@@ -1,6 +1,6 @@
 # Install Microsoft Discovery
 
-This guide walks through installing the Microsoft Discovery app. For the conceptual tour, see the [Quick Start](quickstart.md).
+This guide walks through installing the Microsoft Discovery app.
 
 The Microsoft Discovery app is a self-contained application available for Windows x64, Windows Arm64, macOS ARM, and Red Hat (Enterprise Linux) x64. The installer bundles everything it needs to run; you don't have to separately install an SDK, an IDE, or a runtime.
 
@@ -44,10 +44,6 @@ The Microsoft Discovery app is a self-contained application available for Window
    ```
 
    `dx doctor` walks every dependency, model route, and provider and tells you exactly what is and isn't ready. A few yellow warnings are normal on a fresh install — for example, `dx` will report no LLM route configured until you've signed in to Copilot or pointed it at Azure OpenAI.
-
-## Step 4 — First run
-
-Continue with the [Quick Start](quickstart.md) to build your first Bookshelf and ask Copilot a domain question.
 
 ## Upgrading
 
