@@ -1,4 +1,4 @@
-FROM r-base:4.5.3@sha256:881cf9bc036d399aafe32954e16de5bf5663d9a7aae4a68a3d87222a573a28c9
+FROM r-base:4.6.1@sha256:bf52c87f47ab45bd5f6b46b5a7cd8b381e240fd496e3b0523d0068a822de4eaf
 
 COPY packages.csv install-packages.R /tmp/
 RUN Rscript --vanilla /tmp/install-packages.R \
