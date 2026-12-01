@@ -1,27 +1,27 @@
 {
   "ring": "stable",
-  "latestVersion": "1.0.0",
+  "latestVersion": "1.0.1",
   "minimumVersion": "1.0.0",
   "schemaVersion": 1,
   "platforms": {
     "osx-arm64": {
       "installerUrl": "https://aka.ms/discovery/download/stable/osx/current",
-      "sha256": "0f9cba550ce51b90537906f50b1fc7c68096e2d9d8ab5f9242e9433598a174a0"
+      "sha256": "c753c7bb4bde70ecfe06c636208274b06e600b6a92c0213dfd651d965a22371d"
     },
     "rhel-x64": {
       "installerUrl": "https://aka.ms/discovery/download/stable/rhel/current",
-      "sha256": "ee68ca81b7ab978cfab3a765001eab92facc0aa47e6a91b0a34519325bece390"
+      "sha256": "3051fc7a9bf7ad65b810b5794f518c871d369e6b1ea0eb99e461e210e55c2bf9"
     },
     "win-arm64": {
       "installerUrl": "https://aka.ms/discovery/download/stable/arm64/current",
-      "sha256": "863edeabfd42530ee0dd47e83bf738d38596e5a7ba7dbd2a9c5577e808b16e74"
+      "sha256": "5f0a4c27ffc1e7e723b570b991841f15abcedb10a3b851d3ea87e7dd2d16a58f"
     },
     "win-x64": {
       "installerUrl": "https://aka.ms/discovery/download/stable/x64/current",
-      "sha256": "4e05dbdcff5c38803dfbcbd73d0b3c7671d07163e9f7eaddc2d2a9cfd4795943"
+      "sha256": "a12de36a1dfcaaa1db0763b9ec61da5edfa04b371d720f7bf043dfb61f1e4e57"
     }
   },
   "releaseNotesUrl": "",
   "releaseNotesSummary": "",
-  "releasedAt": "2026-11-17T02:33:48Z"
+  "releasedAt": "2026-12-01T05:50:25.7724485Z"
 }
