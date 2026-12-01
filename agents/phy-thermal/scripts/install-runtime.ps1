@@ -44,7 +44,8 @@ foreach ($otherRoot in $protectedHomes) {
 $tool = Join-Path $entry 'tools/thermal'
 foreach ($required in @('tools/thermal/pyproject.toml', 'tools/thermal/Dockerfile',
         'tools/thermal/entrypoint.sh', 'tools/thermal/src/discovery_thermal/cli.py',
-        'tools/thermal/src/discovery_thermal/worker.py', 'LICENSE', 'THIRD_PARTY_NOTICES.md')) {
+        'tools/thermal/src/discovery_thermal/worker.py', 'LICENSE', 'THIRD_PARTY_NOTICES.md',
+        'tools/thermal/LICENSE', 'tools/thermal/THIRD_PARTY_NOTICES.md')) {
     if (-not (Test-Path -LiteralPath (Join-Path $entry $required) -PathType Leaf)) {
         throw "Complete reviewed source is required; no installation performed: $required"
     }
@@ -152,8 +153,8 @@ if ($LASTEXITCODE) { throw 'Installed dependencies are inconsistent.' }
 
 $imageId = $null
 if (-not $SkipImage) {
-    # Entry-root context includes the original MIT and third-party notices.
-    & $selected build --platform linux/amd64 --tag $selectedImage --file (Join-Path $tool 'Dockerfile') $entry
+    # Match the catalog deployer: send only the tool directory to the builder.
+    & $selected build --platform linux/amd64 --tag $selectedImage --file (Join-Path $tool 'Dockerfile') $tool
     if ($LASTEXITCODE) { throw 'Thermal worker image build failed.' }
     $imageId = (& $selected image inspect $selectedImage --format '{{.Id}}' | Out-String).Trim()
     if ($LASTEXITCODE -or -not $imageId) { throw 'Built image identity could not be inspected.' }

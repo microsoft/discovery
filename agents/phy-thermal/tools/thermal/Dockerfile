@@ -1,4 +1,4 @@
-# Build context: the complete agents/phy-thermal entry, not tools/thermal alone.
+# Build context: this tool directory, for both catalog and local builds.
 # This tag is not an immutable digest; record the actual base and image identity.
 FROM docker.io/library/python:3.12-slim
 
@@ -20,9 +20,9 @@ ENV PYTHONUNBUFFERED=1 \
     NUMEXPR_NUM_THREADS=1
 
 COPY LICENSE THIRD_PARTY_NOTICES.md /usr/share/licenses/phy-thermal/
-COPY tools/thermal/pyproject.toml /opt/thermal-src/pyproject.toml
-COPY tools/thermal/src /opt/thermal-src/src
-COPY tools/thermal/entrypoint.sh /opt/thermal-entrypoint.sh
+COPY pyproject.toml /opt/thermal-src/pyproject.toml
+COPY src /opt/thermal-src/src
+COPY entrypoint.sh /opt/thermal-entrypoint.sh
 
 # Dependencies are obtained only during an operator-authorized build. Normal
 # worker execution must be launched with --network none by the trusted executor.

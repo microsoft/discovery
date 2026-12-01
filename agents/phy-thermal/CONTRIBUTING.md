@@ -47,7 +47,8 @@ The workspace installer preflights the complete source and selected destinations
 refuses missing helpers/collisions, excludes caches, preserves unrelated
 customizations and does not install a runtime. The runtime installer is a
 separate explicit action: non-editable package, isolated thermal data root,
-entry-root image-build context, no host/VM/engine repair or automatic campaign.
+tool-directory image-build context, no host/VM/engine repair or automatic campaign.
+Keep the tool's license and third-party notices identical to the entry copies.
 Test installer behavior only in isolated disposable targets; do not install
 into the active workspace as a packaging test.
 
