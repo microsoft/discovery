@@ -4,7 +4,7 @@
   <tr>
     <td align="center" width="320">
       <img src="includes/media/windows.svg" width="96" height="96" alt="Windows logo"><br>
-      <a href="https://aka.ms/discovery/download/preview/x64/current"><img src="includes/media/windows-download-card.svg" width="220" height="80" alt="Download Windows 11"></a><br>
+      <a href="https://aka.ms/discovery/download/stable/x64/current"><img src="includes/media/windows-download-card.svg" width="220" height="80" alt="Download Windows 11"></a><br>
       <strong>User Installer</strong>
       <a href="https://aka.ms/discovery/download/stable/x64/current"><strong>x64</strong></a>
       <a href="https://aka.ms/discovery/download/stable/arm64/current"><strong>Arm64</strong></a>
