@@ -5,7 +5,7 @@
 The original phy-thermal code, documentation, scripts, agent, and skill are
 licensed under the [MIT License](LICENSE), copyright (c) Microsoft Corporation.
 Original and adapted MIT-licensed components retain that copyright, permission
-and warranty notice. The [component inventory](docs/provenance.json) identifies
+and warranty notice. The component inventory (`docs/provenance.json` in the source entry) identifies
 the package boundaries; development receipts retain source hashes and change
 history. Reuse does not transfer scientific qualification.
 

@@ -294,7 +294,8 @@ only in disposable, explicit isolated targets. Missing helpers, collisions,
 linked parents and unrelated customizations need all-or-none preflight tests;
 unchanged bytes should remain unchanged. Never install into the active project
 just to test a packaging change. Wheel/sdist tests need complete notices and
-imports outside the checkout; the worker build context is the whole entry.
+imports outside the checkout. Verify a clean worker image build from the
+[tool directory](../tools/thermal/), the same context the catalog deployer sends.
 
 The complete skill requires parent-integrated project-results and report
 helpers. Test strict `--project-root`/marked-results routing, child-only thermal

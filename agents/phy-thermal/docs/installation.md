@@ -49,9 +49,10 @@ an unenforced-limit option. Configuration writes are limited to the selected
 thermal installation root; configure an external policy file manually rather
 than using the installer to overwrite it. No editable-install switch is supplied.
 
-The [Dockerfile](../tools/thermal/Dockerfile) uses the **complete entry as build
-context**, so both original license/notices and tool source are retained. The
-recipe installs the package normally, runs dependency/import checks, uses UID
+The local installer and the catalog deployer both build the [worker image](../tools/thermal/Dockerfile)
+from the [tool directory](../tools/thermal/). It contains the package sources and
+copies of the entry's license and third-party notices. The recipe installs the
+package normally, runs dependency/import checks, uses UID
 and GID 10001, and records Python/Debian package inventories. It does not install
 Matplotlib unless separately requested for optional plotting; safe SVG output
 does not need it. The Python base tag and transitive ranges are not immutable
