@@ -1,0 +1,1 @@
+"""Thermal finite-element adapter, newly authored for phy-thermal."""

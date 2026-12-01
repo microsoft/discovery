@@ -1,0 +1,15 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools/thermal/src", "."]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: requires a separately installed container runtime and thermal image",
+    "scientific_researcher: requires an explicitly authorized native Discovery workflow",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

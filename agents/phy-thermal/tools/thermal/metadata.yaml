@@ -1,0 +1,22 @@
+# Descriptive package inventory, not a second Discovery registration manifest.
+# The public tool-definition schema applies to tool.yaml; the public agent
+# metadata schema applies to the entry-root metadata.yaml, not this inventory.
+name: phy-thermal
+version: 0.1.0
+description: Data-only solid-conduction worker and deterministic thermal evidence tooling.
+license: MIT AND BSD-3-Clause
+distribution: discovery-physics-thermal
+namespace: discovery_thermal
+cli: discovery-thermal
+service: discovery_thermal.service
+adapter: scikit-fem12
+solver: heat
+image: localhost/phy-thermal:0.1.0
+python: "3.12"
+worker_uid: 10001
+dependencies:
+  - scikit-fem==12.0.2
+  - numpy>=2.0,<3
+  - scipy>=1.14,<2
+  - pydantic>=2.9,<3
+validation: pending execution
