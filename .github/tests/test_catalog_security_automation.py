@@ -191,7 +191,12 @@ def test_dependabot_monitors_each_supported_ecosystem():
                 "version-update:semver-patch",
             ],
         }]
-        assert "ignore" not in update
+        # Only Docker runtime-image minor bumps may be ignored. Conditions that
+        # set only update-types never apply to security updates.
+        for condition in update.get("ignore", []):
+            assert update["package-ecosystem"] == "docker"
+            assert condition.keys() == {"dependency-name", "update-types"}
+            assert condition["update-types"] == ["version-update:semver-minor"]
         assert update.get("rebase-strategy", "auto") != "disabled"
         groups = update["groups"]
         assert any(
@@ -1013,6 +1018,26 @@ def test_dependabot_covers_all_conventional_dockerfiles():
 
     assert dockerfiles, "Expected at least one conventional Dockerfile"
     assert not uncovered, f"Dockerfiles missing Dependabot coverage: {uncovered}"
+
+
+def test_dependabot_leaves_attested_flowblind_dockerfiles_to_owner():
+    dockerfiles = sorted(
+        path.relative_to(REPO_ROOT).as_posix()
+        for path in REPO_ROOT.glob("agents/*/tools/*/Dockerfile")
+    )
+    patterns = dependabot_update("docker")["exclude-paths"]
+    # Mirrors Dependabot's recursive "directory/**" exclusion matching.
+    assert all(pattern.endswith("/**") for pattern in patterns)
+    excluded = [
+        path for path in dockerfiles
+        if any(path.startswith(pattern[:-2]) for pattern in patterns)
+    ]
+
+    assert excluded == [
+        path for path in dockerfiles
+        if path.startswith("agents/flowblind-research-teammate-v2/")
+    ]
+    assert excluded, "Expected FlowBlind's attested tool Dockerfiles"
 
 
 def test_workflow_executables_are_immutable_and_dependency_managed():

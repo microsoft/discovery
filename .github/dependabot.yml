@@ -108,11 +108,35 @@ updates:
       time: "08:15"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 1
+    # FlowBlind's tool Dockerfiles must match their attested package copies,
+    # so its owner makes base-image changes (see the agent README).
+    exclude-paths:
+      - "agents/flowblind-research-teammate-v2/**"
     allow:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-minor"
           - "version-update:semver-patch"
+    # Minor tags on these images change the runtime or OS, such as Python
+    # 3.12 -> 3.15, CUDA 13.4 -> 13.5 or R 4.5 -> 4.6, so owners make those
+    # upgrades. Patch updates continue, and update-types-only ignores never
+    # apply to security updates. Wildcards cover image path prefixes.
+    ignore:
+      - dependency-name: "*python"
+        update-types:
+          - "version-update:semver-minor"
+      - dependency-name: "*ubuntu"
+        update-types:
+          - "version-update:semver-minor"
+      - dependency-name: "nvidia/cuda"
+        update-types:
+          - "version-update:semver-minor"
+      - dependency-name: "pytorch/pytorch"
+        update-types:
+          - "version-update:semver-minor"
+      - dependency-name: "r-base"
+        update-types:
+          - "version-update:semver-minor"
     cooldown:
       default-days: 7
     groups:
