@@ -4,7 +4,10 @@ Covers _build_read_directives and _is_safe_filename, added by DX-190.
 """
 import os
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
+from subprocess import CompletedProcess
 
 # Ensure the tool directory is importable.
 sys.path.insert(0, os.path.dirname(__file__))
@@ -15,6 +18,131 @@ from formal_verification_utils import (
     _VALID_VHDL_STDS,
     _unreached_cover_names,
 )
+import formal_verification_utils as utils
+
+
+class TestNativeVerdictValidation(unittest.TestCase):
+    def run_scenario(self, scenario, log, returncode, folded_log=None, mode="bmc"):
+        with tempfile.TemporaryDirectory() as root:
+            output = os.path.join(root, "output")
+            work = os.path.join(root, "work")
+            os.makedirs(output)
+            os.makedirs(work)
+            if folded_log is not None:
+                solver_dir = os.path.join(work, "formal" if scenario == "prove" else "cover")
+                os.makedirs(solver_dir)
+                with open(os.path.join(solver_dir, "logfile.txt"), "w") as stream:
+                    stream.write(folded_log)
+            with patch.object(utils, "_OUTPUT_DIR", output), \
+                    patch.object(utils, "_WORK_DIR", work), \
+                    patch.object(utils.shutil, "which", return_value="/tools/sby"), \
+                    patch.object(utils, "_yosys_version", return_value="test yosys"), \
+                    patch.object(utils, "_persist_solver_evidence"), \
+                    patch.object(utils.subprocess, "run", return_value=CompletedProcess(
+                        ["sby"], returncode, stdout=log, stderr="")):
+                result = utils.dispatch({
+                    "scenario": scenario, "top": "m", "depth": 4, "mode": mode,
+                    "rtl": "module m; always @* begin assert(1); cover(1); end endmodule",
+                })
+                log_name = "formal.log" if scenario == "prove" else "cover.log"
+                self.assertTrue(os.path.isfile(os.path.join(output, log_name)))
+                return result
+
+    def test_missing_or_malformed_terminal_never_passes(self):
+        for scenario in ("prove", "cover"):
+            for log in ("", "DONE (PASS", "DONE (PASS, rc=0) trailing text\n",
+                        "SBY 12:00:00 [formal] engine_0: DONE (PASS, rc=0)\n"):
+                with self.subTest(scenario=scenario, log=log):
+                    result = self.run_scenario(scenario, log, 0)
+                    self.assertEqual("failed", result["status"])
+                    self.assertEqual("fail", result["validation"]["verdict"])
+                    self.assertIn("terminal verdict", result["error"])
+                    self.assertNotIn("failing_properties", result["results"])
+                    self.assertNotIn("cover_targets_unreached", result["results"])
+
+    def test_exit_code_disagreement_never_passes(self):
+        for scenario in ("prove", "cover"):
+            for log, code in (("DONE (PASS, rc=0)\n", 1),
+                              ("DONE (PASS, rc=1)\n", 1),
+                              ("DONE (FAIL, rc=0)\n", 0)):
+                with self.subTest(scenario=scenario, log=log, code=code):
+                    result = self.run_scenario(scenario, log, code)
+                    self.assertEqual("failed", result["status"])
+                    self.assertEqual("fail", result["validation"]["verdict"])
+                    self.assertIn("exit code", result["error"])
+
+    def test_conflicting_folded_log_never_passes(self):
+        for scenario in ("prove", "cover"):
+            for folded_log in ("DONE (FAIL, rc=2)\n", "DONE (ERROR, rc=16)\n",
+                               "DONE (PASS, rc=1)\n"):
+                with self.subTest(scenario=scenario, folded_log=folded_log):
+                    result = self.run_scenario(
+                        scenario, "DONE (PASS, rc=0)\n", 0, folded_log)
+                    self.assertEqual("failed", result["status"])
+                    self.assertIn("conflicting", result["error"])
+
+    def test_pass_cannot_hide_malformed_terminal_evidence(self):
+        for scenario in ("prove", "cover"):
+            with self.subTest(scenario=scenario):
+                result = self.run_scenario(
+                    scenario, "DONE (PASS, rc=0)\n", 0,
+                    "SBY 12:00:00 [formal] DONE (FAIL\n")
+                self.assertEqual("failed", result["status"])
+                self.assertIn("malformed", result["error"])
+
+    def test_duplicate_native_pass_preserves_success(self):
+        for scenario in ("prove", "cover"):
+            with self.subTest(scenario=scenario):
+                log = "SBY 12:00:00 [/workdir/formal] DONE (PASS, rc=0)\n"
+                result = self.run_scenario(scenario, log, 0, log)
+                self.assertEqual("completed", result["status"])
+                self.assertEqual("pass", result["validation"]["verdict"])
+                if scenario == "prove":
+                    self.assertEqual(0, result["results"]["failing_properties"]["value"])
+                    self.assertIn("bounded depth 4", result["validation"]["note"])
+                else:
+                    self.assertEqual(0, result["results"]["cover_targets_unreached"]["value"])
+
+    def test_native_counterexamples_remain_hard_failures(self):
+        logs = {
+            "prove": "summary:   failed assertion m.p at dut.sv:1 step 2\n",
+            "cover": "unreached cover statements:\n  m.p at dut.sv:1\n",
+        }
+        for scenario, summary in logs.items():
+            with self.subTest(scenario=scenario):
+                result = self.run_scenario(scenario, summary + "DONE (FAIL, rc=2)\n", 2)
+                self.assertEqual("completed", result["status"])
+                self.assertEqual("fail", result["validation"]["verdict"])
+                metric = "failing_properties" if scenario == "prove" else "cover_targets_unreached"
+                self.assertEqual(1, result["results"][metric]["value"])
+
+    def test_native_unbounded_proof_preserves_scope(self):
+        result = self.run_scenario("prove", "DONE (PASS, rc=0)\n", 0, mode="prove")
+        self.assertEqual("pass", result["validation"]["verdict"])
+        self.assertIn("proven unbounded", result["validation"]["note"])
+        self.assertFalse(result["signoff_evidence"]["diagnostics"]["bounded"])
+
+    def test_failed_cover_without_names_does_not_invent_zero(self):
+        result = self.run_scenario("cover", "DONE (FAIL, rc=2)\n", 2)
+        self.assertEqual("review", result["validation"]["verdict"])
+        self.assertIsNone(result["results"]["cover_targets_unreached"]["value"])
+
+    def test_unknown_does_not_invent_zero_failures(self):
+        for scenario in ("prove", "cover"):
+            with self.subTest(scenario=scenario):
+                result = self.run_scenario(scenario, "DONE (UNKNOWN, rc=4)\n", 4)
+                self.assertEqual("review", result["validation"]["verdict"])
+                metric = "failing_properties" if scenario == "prove" else "cover_targets_unreached"
+                self.assertIsNone(result["results"][metric]["value"])
+
+    def test_native_tool_errors_remain_failures(self):
+        for scenario in ("prove", "cover"):
+            for status, code in (("ERROR", 16), ("TIMEOUT", 8), ("CANCELLED", 32)):
+                with self.subTest(scenario=scenario, status=status):
+                    result = self.run_scenario(scenario, f"DONE ({status}, rc={code})\n", code)
+                    self.assertEqual("failed", result["status"])
+                    self.assertEqual("fail", result["validation"]["verdict"])
+                    self.assertIn(status, result["error"])
 
 
 class TestUnreachedCoverSummary(unittest.TestCase):
