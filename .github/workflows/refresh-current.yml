@@ -23,11 +23,13 @@ on:
         type: string
       previous_version:
         description: "Immediately preceding version, e.g. v0.15.13"
-        required: true
+        required: false
+        default: ""
         type: string
       previous_date:
         description: "Release date (UTC) of the previous version, YYYY-MM-DD"
-        required: true
+        required: false
+        default: ""
         type: string
       dry_run:
         description: "Patch README in the workspace and print intended mutations, but don't retag, rerelease, or open a PR."

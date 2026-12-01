@@ -4,29 +4,20 @@
   <tr>
     <td align="center" width="320">
       <img src="includes/media/windows.svg" width="96" height="96" alt="Windows logo"><br>
-      <a href="https://aka.ms/discovery/download/preview/x64/current"><img src="includes/media/windows-download-card.svg" width="220" height="80" alt="Download Windows 11"></a><br>
+      <a href="https://aka.ms/discovery/download/stable/x64/current"><img src="includes/media/windows-download-card.svg" width="220" height="80" alt="Download Windows 11"></a><br>
       <strong>User Installer</strong>
-      <a href="https://aka.ms/discovery/download/preview/x64/current"><strong>x64</strong></a>
-      <a href="https://aka.ms/discovery/download/preview/arm64/current"><strong>Arm64</strong></a>
-      <a href="https://aka.ms/discovery/download/preview/osx/current"><strong>macOS</strong></a>
-      <a href="https://aka.ms/discovery/download/preview/rhel/current"><strong>RHEL</strong></a>
+      <a href="https://aka.ms/discovery/download/stable/x64/current"><strong>x64</strong></a>
+      <a href="https://aka.ms/discovery/download/stable/arm64/current"><strong>Arm64</strong></a>
+      <a href="https://aka.ms/discovery/download/stable/osx/current"><strong>macOS</strong></a>
+      <a href="https://aka.ms/discovery/download/stable/rhel/current"><strong>RHEL</strong></a>
     </td>
     <td valign="middle">
-      A self-contained desktop app - no SDK, no cloud setup. Current release: <strong>v0.15.21</strong>.<br>
+      A self-contained desktop app - no SDK, no cloud setup. Current release: <strong>v1.0.1</strong>.<br>
       <sub>Windows x64, Windows ARM64, macOS, and RHEL x64 (RPM) installers are available today.</sub><br><br>
       🛠️ <a href="docs/discovery-app/install.md">Install guide</a> - setup, verification, and upgrade steps.
     </td>
   </tr>
 </table>
-
-**Previous release** — this repo keeps only the current and the immediately preceding version available for download.
-
-| Version | Date | Platform | Installer |
-| --- | --- | --- | --- |
-| v0.15.20 _(previous)_ | 2026-10-20 | Windows x64 | [`Discovery-app-0.15.20-preview-win-x64.exe`](https://aka.ms/discovery/download/preview/x64/previous) |
-| v0.15.20 _(previous)_ | 2026-10-20 | Windows Arm64 | [`Discovery-app-0.15.20-preview-win-arm64.exe`](https://aka.ms/discovery/download/preview/arm64/previous) |
-| v0.15.20 _(previous)_ | 2026-10-20 | macOS | [`Discovery-app-0.15.20-preview-osx-arm64.dmg`](https://aka.ms/discovery/download/preview/osx/previous) |
-| v0.15.20 _(previous)_ | 2026-10-20 | RHEL x64 | [`discovery-app-preview-0.15.20-1.el9.x86_64.rpm`](https://aka.ms/discovery/download/preview/rhel/previous) |
 
 ---
 
@@ -40,7 +31,7 @@ Microsoft Discovery is offered in two complementary experiences: an enterprise-g
 
 | Experience | What it is | Where to start |
 | --- | --- | --- |
-| 🖥️ **Microsoft Discovery app** | A local, desktop client for individual evaluation. **Distributed from this repository.** | [`docs/discovery-app/`](docs/discovery-app/) — install, quickstart, feedback |
+| 🖥️ **Microsoft Discovery app** | A local, desktop client for individual evaluation. **Distributed from this repository.** | [Microsoft Learn](https://learn.microsoft.com/azure/microsoft-discovery/concept-discovery-and-discovery-app) — install, quickstart, feedback |
 | ☁️ **Microsoft Discovery** | The cloud-hosted, team-scale experience on Azure. | [Microsoft Learn](https://learn.microsoft.com/en-us/azure/microsoft-discovery/) — full reference |
 
 In addition, this repository hosts the **public Discovery Catalog** — the canonical metadata catalog of AI research **agents** and **starter kits** contributed by Microsoft and ecosystem partners. Agent code, container images, and model weights live in each contributor's own infrastructure; the metadata and documentation that describe them live here, where they are PR-reviewed, schema-validated, and surfaced to every Discovery user.
@@ -87,8 +78,6 @@ The canonical conceptual reference for both the app and the services is [Microso
 - [Bookshelf and Knowledge Bases](https://learn.microsoft.com/azure/microsoft-discovery/concept-bookshelf-knowledge-bases) — how indexing and retrieval work
 - [Tasks and investigations](https://learn.microsoft.com/azure/microsoft-discovery/concept-tasks-investigations) — the task-graph model
 
-For an app-specific 15-minute hands-on tour, see [`docs/discovery-app/quickstart.md`](docs/discovery-app/quickstart.md).
-
 ---
 
 ## 📦 What's in this repository
@@ -110,7 +99,7 @@ For an app-specific 15-minute hands-on tour, see [`docs/discovery-app/quickstart
 
 ### Install and use the Discovery app
 
-The Microsoft Discovery app is a **self-contained desktop application** — no SDK, no cloud setup, no IT ticket. Download the latest release installer and follow the [Quickstart guide](docs/discovery-app/quickstart.md) to get started.
+The Microsoft Discovery app is a **self-contained desktop application** — no SDK, no cloud setup, no IT ticket. Download the latest release installer and follow the [Install guide](docs/discovery-app/install.md) to get started.
 
 **Have feedback?** See [`docs/discovery-app/feedback.md`](docs/discovery-app/feedback.md).
 
@@ -211,7 +200,6 @@ discovery/
 ├── docs/
 │   ├── discovery-app/                        ← End-user docs for the Discovery app
 │   │   ├── install.md
-│   │   ├── quickstart.md
 │   │   └── feedback.md
 │   ├── discovery-services/                   ← Pointer to Microsoft Learn (services live there)
 │   ├── authoring-guides/                     ← How to author and submit catalog content
