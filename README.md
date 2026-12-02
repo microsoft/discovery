@@ -45,8 +45,8 @@ Breakthrough science happens where disciplines, data, and computing meet. Micros
 <table>
   <tr>
     <td align="center" valign="top" width="33%">
-      <a href="agents/wiley-nexus/"><img src="https://avatars.githubusercontent.com/u/37445193?s=192" width="96" height="96" alt="Wiley logo"></a><br>
-      <a href="agents/wiley-nexus/"><strong>Wiley Nexus</strong></a><br>
+      <a href="agents/wiley-research-agent/"><img src="https://avatars.githubusercontent.com/u/37445193?s=192" width="96" height="96" alt="Wiley logo"></a><br>
+      <a href="agents/wiley-research-agent/"><strong>Wiley Research Agent</strong></a><br>
       <sub>Citation-backed answers from Wiley's peer-reviewed scholarly literature.</sub>
     </td>
     <td align="center" valign="top" width="33%">

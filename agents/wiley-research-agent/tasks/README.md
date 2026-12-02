@@ -3,7 +3,7 @@
 An optional three-agent pipeline that turns one research question into a grounded, citation-backed
 answer, reading **each shortlisted paper in its own parallel task**.
 
-This is an alternative to chatting with `NexusResearcher` directly (see
+This is an alternative to chatting with Wiley Research Agent directly (see
 [`../README.md`](../README.md)). Use it when you want an autonomous, multi-paper review where every
 paper gets a full read in an isolated context, instead of the two-paper cap of an interactive session.
 
@@ -13,12 +13,16 @@ Three stages: search broadly, read the most relevant papers in full, then write 
 stage is split into one task per paper.
 
 ```mermaid
-flowchart LR
-    S["Task 1 · Gather Literature Evidence<br/>(NexusSearch)"]
-    A["Task 2 · Analyze Each Shortlisted Paper<br/>(one task per paper, in parallel)"]
-    W["Task 3 · Compose the Response<br/>(NexusWriter)"]
+---
+config:
+  htmlLabels: false
+---
+flowchart TB
+    S["Task 1 · Gather<br/>Literature Evidence<br/>(NexusSearch)"]
+    A["Task 2 · Analyze Each<br/>Shortlisted Paper<br/>(one task per paper,<br/>in parallel)"]
+    W["Task 3 · Compose<br/>the Response<br/>(NexusWriter)"]
     S -->|"evidence_passages.md<br/>fulltext_shortlist.json"| A
-    A -->|"analysis_&lt;doi&gt;.json per paper"| W
+    A -->|"analysis_*.json<br/>one file per paper"| W
     S -->|evidence_passages.md| W
     W -->|research_response.md| D(["Answer"])
 ```

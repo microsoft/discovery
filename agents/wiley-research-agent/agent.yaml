@@ -1,6 +1,6 @@
 kind: prompt
-name: NexusResearcher
-displayName: Nexus Researcher
+name: WileyResearchAgent
+displayName: Wiley Research Agent
 description: >-
   Performs end-to-end research over peer-reviewed scholarly literature and prepares grounded,
   citation-backed answers to scientific and technical questions. Surveys published evidence from

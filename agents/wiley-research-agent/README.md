@@ -1,4 +1,4 @@
-# Wiley Nexus — Scholarly Research Agents
+# Wiley Research Agent
 
 Research agents grounded in Wiley's peer-reviewed scholarly corpus, reached through the
 [Wiley Nexus](https://nexus.wiley.com/playground/docs/v1/getting-started/overview) MCP server. The agent is
@@ -7,7 +7,7 @@ than in model memory, and to end with IEEE-numbered references linked to Wiley O
 
 ## Overview
 
-**NexusResearcher** is the agent defined in this folder's `agent.yaml`. It answers a scientific or technical
+**Wiley Research Agent** is the agent defined in this folder's `agent.yaml`. It answers a scientific or technical
 question end to end: it plans the query, searches the Nexus corpus from several distinct angles
 (letting each result set sharpen the next), optionally reads the most on-point papers in full, and
 returns a citation-backed synthesis. It then stays in the conversation to handle follow-ups from the
@@ -26,22 +26,30 @@ parallel task. See [`tasks/`](tasks/README.md).
 
 ## Architecture
 
-`NexusResearcher` is a prompt agent — no containerized tools, no custom compute. It calls two remote
+Wiley Research Agent is a prompt agent — no containerized tools, no custom compute. It calls two remote
 tools over the Wiley Nexus MCP server, plus Discovery's built-in resource tools to persist its
 finished answer.
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+---
 flowchart LR
-    U(["Research question"]) --> R["NexusResearcher<br/>(prompt agent)"]
+    U(["Research question"]) --> R["Wiley Research Agent<br/>(prompt agent)"]
     R -->|search_publications| N[("Wiley Nexus<br/>MCP server")]
     R -->|download_publication| N
-    R --> A(["IEEE-cited answer<br/>(saved as an asset for substantive reviews)"])
+    R --> A(["IEEE-cited answer<br/>(saved as an asset for<br/>substantive reviews)"])
 ```
 
 The optional pipeline splits the same work across three specialists so that each paper is read in an
 isolated context, in parallel:
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+---
 flowchart LR
     S["NexusSearch<br/>gather evidence"] --> F["NexusFullTextAnalyzer<br/>one task per paper"]
     F --> W["NexusWriter<br/>compose the answer"]
@@ -88,10 +96,10 @@ repository.
 
 ## Usage
 
-Once the MCP tool is connected, address the agent in a Discovery Studio session:
+Once the MCP tool is connected, address Wiley Research Agent by its handle, `@WileyResearchAgent`, in a Discovery Studio session:
 
 ```text
-@NexusResearcher What is the evidence on influenza vaccine effectiveness for preventing
+@WileyResearchAgent What is the evidence on influenza vaccine effectiveness for preventing
 influenza illness in adults?
 ```
 
@@ -107,7 +115,7 @@ Give me the full text of #2.
 Ask for papers rather than prose and you get a table instead:
 
 ```text
-@NexusResearcher Find recent papers on microplastic toxicity in freshwater invertebrates.
+@WileyResearchAgent Find recent papers on microplastic toxicity in freshwater invertebrates.
 ```
 
 For autonomous, multi-paper literature reviews driven by the Discovery Engine, use the pipeline in
