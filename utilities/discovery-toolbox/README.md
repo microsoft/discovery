@@ -4,7 +4,7 @@
 
 Microsoft Discovery is the AI for Science platform that enables agentic-driven scientific research and development. Discovery Toolbox provides an end-to-end deployment and management experience — including instantiation of agents, tools, models, knowledge bases (Bookshelves), and the supercomputer compute pool — plus subscription-wide resource inventory with cascade tear-down, declarative validation plans, live agent chat, and a `@discovery` chat participant for natural-language operations.
 
-**Current version:** `v1.11.66`
+**Current version:** `v1.11.99`
 
 ---
 
@@ -38,7 +38,7 @@ update does not rewrite existing Azure resources or deployed agent instructions.
 
 - **Onboarding Journey** — Guided 6-step path (Discover → Evaluate → Engage → Triage → Onboard → Deploy & Build) with curated links to the Azure announcement, MS Learn docs, and solutions page.
 - **Dashboard** — At-a-glance health of every section with colored status tiles, KPI/hybrid metric tiles, and completion tracking.
-- **Chat Progress** — One pane for live deploy / teardown / validation runs, a past-run history selector, and an editable plan the `@discovery` participant executes.
+- **Chat Progress** — Current Discovery tool calls, paged reads and live tracked operations, separate from the latest deployment/validation rail, durable run history and the editable `@discovery` plan. A returned call is not a passed check or verified cleanup; other extensions and Copilot reasoning are not observed.
 - **Starter Kits** — One-click deploy of official Microsoft Discovery starter kits (curated domain agent bundles — chemistry, silicon, life sciences, physics) from the public `microsoft/discovery` registry, in a gallery page or in chat.
 - **Tenant & Subscription Switcher** — Switch the toolbox's target by picking a tenant, then a subscription under it, or find a subscription's owning tenant from just its id.
 - **Guided Quota Requests** — A quota-request builder that pre-checks the required resource providers (a model-quota request stalls until Microsoft.CognitiveServices is registered), offers one-click registration, and drives a semi-automated portal form filler.
@@ -53,6 +53,8 @@ update does not rewrite existing Azure resources or deployed agent instructions.
 - **Checklist** — The end-to-end Validation Checklist: one dense, linear table that walks a whole deployment top-to-bottom (every pre-flight check, then every validation stage) with live status, collapsible detail, and an Input column of the resource names each stage will create. Reflects both chat- and UI-driven runs.
 - **Pre-flight** — One consolidated page over the whole check catalogue, in a prescriptive run order, with per-check age (a freshly-run check never makes the rest look fresh), a blockers-first report you can export as Markdown or HTML, and **Export to PowerShell** — a standalone bundle generated from the same declarative specs the in-product checkers use, so it cannot drift into a second implementation. Checks that would create Azure resources are opt-in and are named when skipped, because a skipped check is not a passing one.
 - **Run Manifest** — Export, hand-edit and re-validate the exact manifest an end-to-end run will execute, so a run can be reviewed before it costs hours.
+- **Environment Validator** — Under Operations, select an existing workspace and customize Inspect, Smoke or Deep presets over an explicit checklist. Choose deployed agents and your own grounding fact; review the plan before active tests. Results retain uncertainty, suggested next steps and local history/export.
+- **Repair Center** — Separate read-only workspace re-PUT eligibility assessment. Applicable findings link here; execution is not enabled until a supported procedure and safe original configuration are established. Validation is never repair authorization.
 - **Bicep Deployment** — Validate, configure, and deploy the bundled template with real-time terminal output and a live Infra Status bar.
 - **Inventory** — Subscription-wide scan of every Discovery resource group, workspace, project, agent, supercomputer, storage account, container, UAMI, ACR, MRG, and Bookshelf — with inline per-leaf delete and cascade tear-down (project / workspace / supercomputer) when `mdToolbox.enableCleanup` is on. The scan also sweeps for **orphaned foundations** — Discovery infrastructure that outlived its workspace, which a workspace-rooted scan cannot see at all — and labels every resource group it finds with an ownership verdict. Only genuinely spent foundations are offered for teardown; a group holding a live workspace, or Discovery records beside somebody's running workload, is reported for completeness and never proposed for deletion.
 - **Bookshelf Status** — Indexing progress and knowledge-base health for every bookshelf, including the per-KB failures that otherwise surface only as an empty answer.
@@ -81,6 +83,123 @@ grant Azure permissions or bypass per-action approval. Discovery project
 administration does not automatically grant Entra tenant administration.
 Do not reload VS Code while an operation is running.
 
+### Bounded JANUS validation default
+
+New E2E plans include the complete `janus-smoke-v1` script: fixed seeds, five
+generations, population 30, one shard and a simple molecular-weight fitness,
+without a drug-like rejection filter. A 300-second isolated-worker deadline
+is enforced in code. Five distinct parseable non-seed structures are required;
+worker errors, timeouts or insufficient results fail without invented output.
+
+The parent launcher treats platform-supplied command arguments as inert data,
+never shell commands or workload overrides. Its private worker arguments stay
+strict. `JANUS_SMOKE_RESULT` records the ignored argument count, actual script
+SHA-256 and output directory alongside the worker result. Compare the actual
+tool call and receipt, not only the agent's final answer.
+
+This is runtime/infrastructure smoke testing, not scientific novelty, drug
+quality or safety certification. Scheduling/response budgets remain separate,
+and the existing single verifier re-ask may still occur. Single-shard worker
+count follows the runtime's visible CPUs; this is not a new CPU cap or a
+node-pool change. Saved/custom plans retain their original questions and
+assertions. Review a newly generated plan to adopt the default; installing a
+build does not rewrite an existing campaign or its historical failures.
+
+### Investigation names
+
+Investigation IDs use 3-24 letters, digits or hyphens. The chat tool and
+Interactions page validate that shared rule before authentication or requests;
+the REST/MCP service boundaries enforce it too. Invalid explicit names are
+not silently shortened. With `discovery_askAgent`, an omitted
+`investigationName` defaults to `conversationName`, so a longer conversation
+name needs a separate valid investigation ID.
+
+A local name rejection means no prompt was submitted, not a failed JANUS
+execution or a successful runtime test. It does not refund a campaign attempt
+or authorize a retry. Preserve the recorded allowance and obtain any required
+approval before submitting a corrected request.
+
+### Agent response timeouts
+
+An agent still `in_progress` at the polling deadline did not return a verified
+empty answer. Toolbox preserves its response/conversation IDs, last observed
+status and poll count. Required verification is **NOT RUN**, and the run cannot
+pass. A completed empty answer still fails its verifier.
+
+Validation may use one available recovery action for at most two minutes of
+read-only polling of that same response, retaining the original timeout.
+It does not resend the question or use REST-to-MCP fallback after a polling
+failure. Token acquisition and in-flight reads are deadline-bounded.
+Local polling timeout/cancellation does not cancel server work: inspect the
+identified conversation in Interactions or Studio before resending or cleanup.
+Use `discovery_inspectResponse` or **Validation > Interactions > Inspect an
+existing response (read-only)** for an exact-ID read. Supply paired tenant and
+subscription IDs, workspace ARM ID, project, conversation ID and response ID;
+the optional investigation name is checked too. No dropdown selection or
+deployment-setting change is required.
+
+Successful REST `discovery_askAgent` replies include the service `responseId`
+when available, alongside `conversationName`, so inspection does not require
+opening a local conversation log. MCP replies may not expose a response ID.
+
+The inspector uses existing VS Code sign-in silently and has a one-minute
+overall deadline. It returns observed state, pending confirmations, provider
+errors, output-item summaries and redacted response evidence. Reads are capped
+at 2 MiB, text excerpts at 32,000 characters, and summaries at 20 output items;
+truncation is explicit. It never sends, approves or cancels a prompt and performs
+no deployment, role change or cleanup. A terminal response does not independently
+prove every child job stopped. Review copied evidence before sharing; it can
+include prompts, generated code and tool outputs.
+The response's last status does not establish a backend root cause.
+
+JSON reads are parsed before redaction, so secret-like text does not corrupt
+JSON delimiters or turn malformed input into success. Known credential echoes,
+including escaped values and property names, are masked without changing the
+outgoing request. Environment Validator's workspace, ARM-list and agent-detail
+reads, plus exact-response inspection, share their 2 MiB per-body limit with
+the Activity Log clone. Exceeding it reports unavailable evidence; the HTTP
+status remains the status actually received.
+
+### Testing an existing environment
+
+Use **Operations > Environment Validator** or `discovery_validateEnvironment`.
+Inspect is read-only. Smoke adds a selected-agent response assertion; Deep also
+selects repeatability and grounding checks. Profiles only set the visible
+checkboxes: change them and select up to five deployed agents before previewing.
+Grounding needs a known expected fact from your own KB. Passed assertions are
+not proof of scientific correctness or independent tool execution.
+
+Active plans require approval and the deployment opt-in. They may execute
+agent tools, incur charges and create retained test conversations; no automatic
+cleanup, role grants or environment redeployment occur. Review the full impact
+and tool-confirmation choice up front. Stop affects local orchestration, not
+server-side agent work. Reports are local and are not automatically uploaded.
+`discovery_assessEnvironmentRepair` exposes the separate read-only Repair Center
+assessment; a recommendation does not authorize or perform workspace re-PUT.
+Its workspace detail cards show available lifecycle timestamps, placement,
+connections, linked resources, identity, network/encryption settings and
+redacted tags. Missing values stay explicit. The public workspace ARM schema
+does not expose deployed software versions; API versions and ETags are labeled
+separately. Recommendations follow the observed verdict, not a generic repair
+checklist.
+
+### Optional AI grading before unattended validation
+
+For advisory response grades, choose **Prerequisites > AI Language Model >
+Prepare AI grading** while present. The same action is available through
+confirmed `discovery_runAction({ handler: "prepareValidationGrading" })`.
+It sends a short Copilot request so VS Code can ask for consent up front.
+The grader uses `mdToolbox.scorecard.defaultJudgeModel`, separately from the
+description model picker.
+
+Preparation is local to the current editor session/model preference and is
+cleared by model-access changes or a failed/timed-out request. Without it,
+requested grades are recorded as **Not graded**, not zero, and background
+validation does not start a consent-bearing request. An agent's
+`scoreResponse: false` opts out entirely. Declared deterministic verifiers
+still decide pass/fail; a missing or low advisory grade cannot change them.
+Judge selection, request and streaming share a five-minute deadline.
+
 ### Catalog instructions and access
 
 Catalog agents retain the complete YAML instruction text, including paragraphs,
@@ -93,9 +212,23 @@ The known public catalog may recover anonymously after an eligible authenticated
 401/403. Access details retain the observed GitHub response and request IDs;
 they do not assume an expired token or missing organization consent. This
 fallback does not apply to private/custom repositories or explicit backoff.
+It covers recursive tool-image build-source downloads as well as registry and
+YAML reads. GitHub download failures identify that boundary and do not recommend
+Azure reauthentication as a fix. Incomplete source downloads stop before
+queuing an image build.
 
 ### Review the evidence before acting
 
+The optional internal-only campaign controller is not included in this customer
+extension. Its automation reuses the public validation, probe and cleanup
+services; it does not bypass their gates or authorize customer telemetry upload.
+
+- `discovery_getConfig.regionPlanning` lists configured region candidates and
+	explicit exclusions with `readiness="unverified"`, not a live capacity or
+	quota verdict. For new marathon matrices, `crossRegionNonHomeOnly=true`
+	excludes every known Discovery home from cross-region compute without
+	removing same-region slots. Standalone planning defaults false; approved
+	manifests and past cross-region classifications are unchanged.
 - An unreadable Graph identity is unverified, not proof of a missing service
 	principal or role. Silent diagnostics do not grant permissions or request
 	consent. Existing authentication, policy, quota and safety gates still apply.
@@ -104,11 +237,56 @@ fallback does not apply to private/custom repositories or explicit backoff.
 	export, import and offline validation share count checks. Explicit zero and
 	legacy omissions remain supported. Overlap does not authorize parallel runs,
 	extra cleanup, or weaker capacity checks.
+- Large `discovery_exportE2EManifest` replies use `tool-response-page` envelopes.
+	Follow each `next` with only `resultId` and `page`, one page at a time, and
+	concatenate all `text` fragments before reviewing the complete plan. No host
+	file reader is needed. Pages never rewrite the export or reflect later file
+	edits; expiry or eviction is explicit, not permission to repeat an action.
+	Run Manifest edits live settings, not the saved export; review that file
+	and Validation Setup's agent workloads separately. Updating settings or
+	Toolbox does not rewrite approved manifests. Discovery and managed resource-
+	group records remain in the home region; managed workloads use the compute region.
+- For a fresh saved-file read, call `discovery_exportE2EManifest` with only
+	`manifestPath` and optional `expectedSha256`, or use **Inspect saved manifest**
+	on Run Manifest. Selected UTF-8 v1.0 JSON files may be up to 1 MiB. The result
+	carries complete original text, `fileBytes`, `fileSha256`, `readAt` and
+	`matchesExpected` (null without an expected hash). Compare the file hash,
+	not the page-envelope digest; complete one file's pages before the next.
+	An optional UTF-8 BOM is preserved in returned text and the file hash;
+	only the parsing copy omits it.
+	The read never regenerates files or changes settings. A matching fingerprint
+	does not clear policy, prerequisite, quota, capacity or approval gates.
+- E2E preflight and Validation Setup check the executable plan's resource group
+	and VNet, not an unrelated configured RG. A changed network target needs
+	fresh evidence. Existing VNets still block a fresh foundation; unreadable
+	lookups are warnings, not absence proof. Workspace reuse is explicitly
+	not applicable to this creation-only check. General preflight remains
+	settings-scoped.
 - Probe readiness and cleanup are different results. A DELETE accepted by Azure
 	is not confirmed absence. Subnet-association diagnosis uses observed link
 	properties and bounded owner reads; incomplete evidence stays unverified.
 	Preserve provider errors and correlation IDs for supported investigation.
 	Do not force-delete or patch an association to bypass a cleanup blocker.
+- Agent-injection cleanup is tracked separately: it verifies account deletion,
+	permanent purge, association release and normal RG deletion. Follow the
+	cleanup correlation ID; do not start a competing teardown or reload while
+	it runs. For older owned probes, preview with
+	`discovery_teardownFoundation(dryRun=true)` in the original tenant/subscription.
+	Supply `probeRegion` if the group is absent but its account may be retained.
+	Unexpected resources or unreadable state block probe-specific deletion.
+	An exact retained-account GET's `404 NotFound` must name the selected
+	account to establish that record's absence. Live account, subnet links and
+	group are checked separately; ambiguous/mismatched 404s and denied reads
+	still block. Preview and Activity Log preserve the provider correlation.
+	For failed probes, **Preview remaining cleanup** obtains a fresh plan in
+	the saved scope and requires confirmation again. UI and chat use the same
+	tracked runner; an account absent from the approved delete phases is never
+	purged merely because it appears later.
+	Probe previews have one 30-second budget including silent authentication
+	and response bodies. Failed previews retain the unfinished read stage,
+	per-read timestamps and observed HTTP/correlation IDs, never a false
+	zero-delete result. Cleanup progress keeps actual DELETE receipts separate
+	from absence verification. No timeout extension or new purge is implied.
 
 The **About** and **Chat Assistant** pages, `@discovery /help` and
 `discovery_listCapabilities` use one capability catalogue. It covers pre-flight
@@ -146,4 +324,4 @@ Found a bug, want a feature, or have general feedback? Open an issue on the [mic
 
 ---
 
-<sub>Package version **v1.11.66** &middot; built from `ed3b0a3` on 2026-11-13T18:45:33.204Z.</sub>
+<sub>Package version **v1.11.99** &middot; built from `6e11e85` on 2026-12-02T00:15:50.416Z.</sub>

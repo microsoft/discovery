@@ -97,12 +97,45 @@ Default location: `%USERPROFILE%\.md-toolbox\` (Windows),
 | `conversations/*.jsonl` | One file per conversation thread you've held with a deployed agent. **Includes the full text of every prompt you sent and every response the agent returned.** Includes workspace ARM id, project, investigation, conversation, and agent names. |
 | `agent-scorecards/*.jsonl` | One file per scorecard run. **Includes the full prompt sent to each agent, the full response, the LLM judge's rationale, and the judge's confidence bucket.** Includes workspace ARM id, project, and agent names. |
 | `validations/*.jsonl` | Stage events/payloads, resource and scope IDs, source-host/build/plan identity, errors and recovery accounting; interaction-related payloads may contain prompts or responses. |
+| `environment-validations/` | Existing-workspace validation plans, selected agents, questions/assertions, response previews, findings, resource/conversation IDs, activity and local Markdown reports. Workspace snapshots can include lifecycle timestamps and creator/modifier identities, endpoints, linked resource IDs, network settings and redacted tags. These are separate from deployment-run logs and are not automatically uploaded. Active tests also create retained investigations/conversations in the selected Discovery environment. |
 | `manifests/` | Human-reviewable deployment inputs, names, scopes, agent instructions/questions and verification expectations. |
 | `reports/` | Exported preflight and diagnostic evidence, including scope and service identifiers. |
 
 Feature-specific caches, run records and explicit output paths can contain
 additional local artifacts. Use the displayed artifact path when reviewing or
 removing a particular result.
+
+Large manifest chat replies are delivered as bounded continuation pages.
+The extension temporarily keeps up to 4 immutable text snapshots, each
+limited to 8 MiB, in memory for up to 15 minutes or until eviction/reload.
+They contain the same scope, paths and plan content as the original reply.
+Retrieval accepts opaque result IDs, not file paths, and does not create
+another file, rerun the original action or upload the snapshot. The original
+export still writes its explicitly reported manifest file as described above.
+
+Saved-manifest inspection reads one explicitly selected UTF-8 JSON file up to
+1 MiB and returns its complete text, file path, byte count, SHA-256 and read time
+to the chat or native Run Manifest page. Chat uses the same transient paging
+cache above. The reader does not browse directories, rewrite the file, request
+authentication, execute its content or upload it. An optional expected hash
+compares bytes only; it is not permission to deploy. Manifest contents may
+include operator-provided prompts and scope details; review before sharing.
+
+The read-only response inspector displays bounded, redacted provider response
+evidence through the Interactions page or chat tool. It can include prompts,
+generated scripts, tool arguments/outputs, resource identities and correlation
+IDs. Inspection does not create a conversation, submit a prompt, cancel server
+work or automatically upload a report. Its API reads use the existing activity
+log; copying or sharing an inspection is an explicit action. Review that content
+before sharing, since redaction does not make diagnostic evidence anonymous.
+
+Structured JSON is decoded before known-credential and secret-string redaction,
+including credential-bearing property names. Malformed JSON remains a read
+failure, and parser errors do not quote the unredacted body. The same 2 MiB
+per-body limit applies to exact-response inspection and Environment Validator's
+workspace, ARM-list and agent-detail reads, including their Activity Log copies;
+this is not a total-memory limit. Outgoing requests are not rewritten by
+diagnostic redaction.
 
 Stop active operations before removing their files. Retain required evidence
 and review the selected paths before deletion. Missing directories may be
@@ -190,6 +223,6 @@ pre-filled body before submitting — the GitHub issue is public.
 
 ---
 
-<sub>Privacy notice for Discovery Toolbox **v1.11.66** · built from `ed3b0a3` on 2026-11-13T18:45:33.204Z.</sub>
+<sub>Privacy notice for Discovery Toolbox **v1.11.99** · built from `6e11e85` on 2026-12-02T00:15:50.416Z.</sub>
 
 <sub>This public Toolbox notice is distributed in the [`microsoft/discovery`](https://github.com/microsoft/discovery/tree/main/utilities/discovery-toolbox) release folder. Other installed extensions have their own policies; for VS Code's privacy practices see the [VS Code privacy statement](https://code.visualstudio.com/license).</sub>
