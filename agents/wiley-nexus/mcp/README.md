@@ -1,6 +1,6 @@
 # Connecting the Wiley Nexus MCP tool
 
-`NexusResearcher` — and the optional pipeline agents in [`../tasks/`](../tasks/README.md) — reach the
+Wiley Research Agent — and the optional pipeline agents in [`../tasks/`](../tasks/README.md) — reach the
 [Wiley Nexus](https://nexus.wiley.com/playground/docs/v1/getting-started/overview) corpus through an
 **MCP tool**: a connection to a remote Model Context Protocol server, registered in the Microsoft
 Foundry project that backs your Discovery workspace.

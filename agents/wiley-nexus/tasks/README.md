@@ -3,7 +3,7 @@
 An optional three-agent pipeline that turns one research question into a grounded, citation-backed
 answer, reading **each shortlisted paper in its own parallel task**.
 
-This is an alternative to chatting with `NexusResearcher` directly (see
+This is an alternative to chatting with Wiley Research Agent directly (see
 [`../README.md`](../README.md)). Use it when you want an autonomous, multi-paper review where every
 paper gets a full read in an isolated context, instead of the two-paper cap of an interactive session.
 
