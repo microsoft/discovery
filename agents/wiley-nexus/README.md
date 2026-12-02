@@ -88,10 +88,10 @@ repository.
 
 ## Usage
 
-Once the MCP tool is connected, address Wiley Research Agent by its handle, `@NexusResearcher`, in a Discovery Studio session:
+Once the MCP tool is connected, address Wiley Research Agent by its handle, `@WileyResearchAgent`, in a Discovery Studio session:
 
 ```text
-@NexusResearcher What is the evidence on influenza vaccine effectiveness for preventing
+@WileyResearchAgent What is the evidence on influenza vaccine effectiveness for preventing
 influenza illness in adults?
 ```
 
@@ -107,7 +107,7 @@ Give me the full text of #2.
 Ask for papers rather than prose and you get a table instead:
 
 ```text
-@NexusResearcher Find recent papers on microplastic toxicity in freshwater invertebrates.
+@WileyResearchAgent Find recent papers on microplastic toxicity in freshwater invertebrates.
 ```
 
 For autonomous, multi-paper literature reviews driven by the Discovery Engine, use the pipeline in

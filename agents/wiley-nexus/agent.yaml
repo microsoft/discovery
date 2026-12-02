@@ -1,5 +1,5 @@
 kind: prompt
-name: NexusResearcher
+name: WileyResearchAgent
 displayName: Wiley Research Agent
 description: >-
   Performs end-to-end research over peer-reviewed scholarly literature and prepares grounded,
