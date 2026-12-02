@@ -31,17 +31,25 @@ tools over the Wiley Nexus MCP server, plus Discovery's built-in resource tools 
 finished answer.
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+---
 flowchart LR
     U(["Research question"]) --> R["Wiley Research Agent<br/>(prompt agent)"]
     R -->|search_publications| N[("Wiley Nexus<br/>MCP server")]
     R -->|download_publication| N
-    R --> A(["IEEE-cited answer<br/>(saved as an asset for substantive reviews)"])
+    R --> A(["IEEE-cited answer<br/>(saved as an asset for<br/>substantive reviews)"])
 ```
 
 The optional pipeline splits the same work across three specialists so that each paper is read in an
 isolated context, in parallel:
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+---
 flowchart LR
     S["NexusSearch<br/>gather evidence"] --> F["NexusFullTextAnalyzer<br/>one task per paper"]
     F --> W["NexusWriter<br/>compose the answer"]

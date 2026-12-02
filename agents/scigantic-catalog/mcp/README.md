@@ -6,7 +6,7 @@ Discovery workspace.
 
 Discovery Studio does not yet expose MCP tool registration, so this is done in Foundry. You register
 the tool **once per project**, then attach it to each agent that needs it. The steps mirror the
-[Wiley Nexus walkthrough](../../wiley-nexus/mcp/README.md), which has a screenshot of each dialog;
+[Wiley Nexus walkthrough](../../wiley-research-agent/mcp/README.md), which has a screenshot of each dialog;
 only the connection values differ.
 
 **Before you start:** create the agent in Discovery Studio from `agent.yaml` and **save** it. The
