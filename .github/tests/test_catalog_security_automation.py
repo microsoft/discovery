@@ -631,10 +631,47 @@ def test_registry_refresh_batches_current_main_without_push_triggers():
     assert workflow["concurrency"]["cancel-in-progress"] == "false"
     diff = next(step for step in job["steps"] if step.get("id") == "diff")
     assert "registry_refresh.py" in diff["run"]
-    for name in ("Check for App secrets", "Commit updated registry to a PR",
-                 "Report missing App credentials"):
+    for name in ("Check for App secrets", "Commit and push updated registry",
+                 "Open registry refresh PR", "Report missing App credentials"):
         step = next(step for step in job["steps"] if step.get("name") == name)
         assert "steps.diff.outputs.publish == 'true'" in step["if"]
+
+
+def test_registry_refresh_uses_separate_push_and_pr_tokens():
+    workflow = load_workflow(
+        REPO_ROOT / ".github" / "workflows" / "update-registry.yml"
+    )
+    job = workflow["jobs"]["update-registry"]
+    assert job["permissions"] == {
+        "contents": "write",
+        "pull-requests": "read",
+    }
+    steps = job["steps"]
+    app_token = next(step for step in steps if step.get("id") == "app_token")
+    assert app_token["with"]["permission-contents"] == "read"
+    assert app_token["with"]["permission-pull-requests"] == "write"
+
+    push = next(
+        step for step in steps
+        if step.get("name") == "Commit and push updated registry"
+    )
+    create_pr = next(
+        step for step in steps
+        if step.get("name") == "Open registry refresh PR"
+    )
+    assert push["env"] == {"GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"}
+    assert "gh auth setup-git" in push["run"]
+    assert 'git push --set-upstream origin "$BRANCH"' in push["run"]
+    assert "gh pr create" not in push["run"]
+    assert create_pr["env"] == {"GH_TOKEN": "${{ steps.app_token.outputs.token }}"}
+    assert "gh pr create" in create_pr["run"]
+    assert '--head "$(git branch --show-current)"' in create_pr["run"]
+    assert '--title "$(git log -1 --format=%s)"' in create_pr["run"]
+    assert "git push" not in create_pr["run"]
+    assert steps.index(push) < steps.index(create_pr)
+    for step in (push, create_pr):
+        assert "steps.app_check.outputs.configured == 'true'" in step["if"]
+        assert "continue-on-error" not in step
 
 
 def test_registry_refresh_cannot_rewrite_or_self_approve_generated_prs():
@@ -653,12 +690,6 @@ def test_registry_refresh_cannot_rewrite_or_self_approve_generated_prs():
     assert "gh auth setup-git" in source
     assert "chore/registry-refresh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" in source
     assert "git push --set-upstream" in source
-    app_token = next(
-        step for step in workflow["jobs"]["update-registry"]["steps"]
-        if step.get("name") == "Generate App installation token"
-    )
-    assert app_token["with"]["permission-contents"] == "write"
-    assert app_token["with"]["permission-pull-requests"] == "write"
     assert "A human CODEOWNER must approve this PR" in source
     assert "A maintainer must merge it or enable GitHub auto-merge" in source
     assert not (
