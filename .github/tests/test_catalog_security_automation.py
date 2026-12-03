@@ -197,6 +197,10 @@ def test_dependabot_monitors_each_supported_ecosystem():
             assert update["package-ecosystem"] == "docker"
             assert condition.keys() == {"dependency-name", "update-types"}
             assert condition["update-types"] == ["version-update:semver-minor"]
+        if update.get("ignore"):
+            assert {c["dependency-name"] for c in update["ignore"]} == {
+                "*python", "*ubuntu", "nvidia/cuda", "pytorch/pytorch", "r-base",
+            }
         assert update.get("rebase-strategy", "auto") != "disabled"
         groups = update["groups"]
         assert any(
