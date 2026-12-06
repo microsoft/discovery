@@ -1,0 +1,123 @@
+name: webrouter
+description: >
+  Keyless web search, page extraction and read-only calls to open science and health data APIs
+  (Europe PMC, PubMed, arXiv, OpenAlex, Crossref, Semantic Scholar, ClinicalTrials.gov and others)
+  through the open-source WebRouter library. No API key is needed.
+version: 1.0.0
+category: Data Source
+license: Apache-2.0
+infra:
+  - name: worker
+    infra_type: container
+    image:
+      acr: '{name}.azurecr.io/webrouter:1.0.0'
+    compute:
+      min_resources:
+        cpu: 1
+        ram: '2Gi'
+        storage: '8Gi'
+        gpu: 0
+      max_resources:
+        cpu: 2
+        ram: '4Gi'
+        storage: '16Gi'
+        gpu: 0
+      recommended_sku:
+        - Standard_D2s_v6
+      pool_type: static
+      pool_size: 1
+actions:
+  - name: search_web
+    description: "Search the web for a query and save ranked results (title, URL, snippet) to search_results.json."
+    infra_node: worker
+    input_schema:
+      type: object
+      properties:
+        input_directory:
+          type: string
+          description: "Directory containing input files (unused by this action)."
+        output_directory:
+          type: string
+          description: "Directory where results are written."
+        query:
+          type: string
+          description: "Search query in plain words, without quotes or shell characters."
+        max_results:
+          type: integer
+          description: "Number of results, 1 to 20 (default 8)."
+        include_domains:
+          type: string
+          description: "Optional comma-separated domains to restrict to, e.g. nature.com,science.org."
+        recency:
+          type: string
+          description: "Optional freshness filter: day, week, month or year."
+      required:
+        - input_directory
+        - output_directory
+        - query
+    command: "python3 /app/webrouter_tool.py --action search_web --input {{input_directory}} --output {{output_directory}} --query {{query}} {{#if max_results}}--max_results {{max_results}}{{/if}} {{#if include_domains}}--include_domains {{include_domains}}{{/if}} {{#if recency}}--recency {{recency}}{{/if}}"
+  - name: extract_pages
+    description: "Fetch up to 10 public web pages and save each as Markdown, plus an index in extracted_pages.json."
+    infra_node: worker
+    input_schema:
+      type: object
+      properties:
+        input_directory:
+          type: string
+          description: "Directory that may contain urls.txt (one URL per line)."
+        output_directory:
+          type: string
+          description: "Directory where results are written."
+        urls:
+          type: string
+          description: "Comma-separated http(s) URLs (optional if urls.txt is provided)."
+      required:
+        - input_directory
+        - output_directory
+    command: "python3 /app/webrouter_tool.py --action extract_pages --input {{input_directory}} --output {{output_directory}} {{#if urls}}--urls {{urls}}{{/if}}"
+  - name: find_data_endpoints
+    description: "List keyless science and health data API endpoints that match a task, with their parameters, in data_endpoints.json."
+    infra_node: worker
+    input_schema:
+      type: object
+      properties:
+        input_directory:
+          type: string
+          description: "Directory containing input files (unused by this action)."
+        output_directory:
+          type: string
+          description: "Directory where results are written."
+        query:
+          type: string
+          description: "What you need, in plain words, e.g. search biomedical papers or clinical trials by condition."
+        limit:
+          type: integer
+          description: "Number of endpoints, 1 to 25 (default 10)."
+      required:
+        - input_directory
+        - output_directory
+        - query
+    command: "python3 /app/webrouter_tool.py --action find_data_endpoints --input {{input_directory}} --output {{output_directory}} --query {{query}} {{#if limit}}--limit {{limit}}{{/if}}"
+  - name: call_data_api
+    description: "Call one keyless, read-only science or health data API endpoint and save its JSON answer to data_api_response.json."
+    infra_node: worker
+    input_schema:
+      type: object
+      properties:
+        input_directory:
+          type: string
+          description: "Directory containing input files (unused by this action)."
+        output_directory:
+          type: string
+          description: "Directory where results are written."
+        endpoint:
+          type: string
+          description: "Endpoint id from find_data_endpoints, e.g. europepmc.search or openalex.works.list."
+        params:
+          type: string
+          description: "JSON object of the endpoint's parameters, e.g. {\"query\": \"CRISPR base editing\", \"pageSize\": 10, \"format\": \"json\"}. Avoid single quotes inside values."
+      required:
+        - input_directory
+        - output_directory
+        - endpoint
+    command: "python3 /app/webrouter_tool.py --action call_data_api --input {{input_directory}} --output {{output_directory}} --endpoint {{endpoint}} {{#if params}}--params '{{params}}'{{/if}}"
