@@ -1,4 +1,4 @@
-name: physical-integrity-checker
+name: physical-integrity
 description: |
   Aggregates physical-signoff reports/metrics and performs deterministic OpenROAD, OpenDB, and netlist checks where inputs permit. Emits per-check verdicts and total critical violations in a fail-closed Common Design Envelope.
 version: 1.0.1
