@@ -30,6 +30,16 @@ exception.
 
 ## Quick start
 
+**Minimum for agent submissions:** A new agent or a change to agent behavior must
+ship at least one runnable case for the submitted behavior: the exact prompt,
+concrete public or synthetic inputs, checkable expected outputs, and the native
+tool result or artifact to inspect when applicable. See the [case format and
+worked example](docs/authoring-guides/agent-authoring-guide.md#required-runnable-case).
+Each container tool must also be **deployable as submitted**: a Dockerfile that
+builds the image you tested (no scaffold gate, unconditional `exit 1`, or install
+steps left as comments) and a tool name of 3-24 letters, digits or hyphens.
+This is a forward-looking submission requirement, not a backfill request.
+
 1. **Fork this repository** on GitHub. Clone your fork and create a branch,
    replacing `YOUR-USERNAME` with your GitHub username:
 

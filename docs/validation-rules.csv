@@ -59,6 +59,9 @@ DOC-102,README tools section,Requires a Tools section when an agent has a tools 
 DOC-103,README configuration section,Requires a Configuration or Parameters section.,.github/scripts/catalog_validation/documentation.py
 DOC-104,README limitations section,Requires a Known Limitations or Limitations section.,.github/scripts/catalog_validation/documentation.py
 DOC-105,README contributing guidance,Requires a Contributing section or a reference to CONTRIBUTING.md.,.github/scripts/catalog_validation/documentation.py
+DOC-106,Runnable agent case,Requires a static test case (one or more) for a changed agent definition or metadata or tool implementation or test inputs or case file; listed input files must be committed under test-inputs/ and one case prompt must appear in the README.,.github/scripts/catalog_validation/agent_cases.py
+DOC-107,Deployable tool name,Requires a changed tool's name to be 3-24 letters digits or hyphens (Azure Discovery limit).,.github/scripts/catalog_validation/tool_builds.py
+DOC-108,Buildable tool Dockerfile,Requires a changed container tool to include a Dockerfile that is not a placeholder (no scaffold gate unconditional exit 1 or commented-out install steps).,.github/scripts/catalog_validation/tool_builds.py
 TAG-001,Controlled tag vocabulary,Requires declared metadata tags to exist in the controlled vocabulary.,.github/scripts/rules/tag_001.py; .github/policy/tag-taxonomy.yaml
 TAG-002,Reserved computed tag namespaces,Prevents authors from declaring tags in namespaces computed by CI.,.github/scripts/rules/tag_002.py; .github/policy/tag-taxonomy.yaml
 SKT-SCH-001,Starter-kit manifest schema,Validates kit.json against the starter-kit JSON schema.,.github/scripts/validate_starter_kits.py; .github/scripts/catalog_validation/schemas.py; docs/schemas/starter-kit-schema.json; .github/workflows/validate-starter-kits.yml

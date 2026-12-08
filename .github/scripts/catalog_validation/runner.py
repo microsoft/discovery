@@ -43,6 +43,8 @@ from pathlib import Path
 from rules.registry import build_context, discover_rules, run_rules
 
 from .contribution import ContributionSummary, classify_contribution
+from .agent_cases import check_agent_cases
+from .tool_builds import check_tool_builds
 from .documentation import check_documentation
 from .findings import Failure
 from .policy_checks import check_policy
@@ -62,7 +64,7 @@ LEGACY_RULE_IDS = frozenset({
     "SCH-036", "SCH-037",
     "POL-004", "POL-005", "POL-009", "POL-010", "POL-011", "POL-012",
     "DOC-001", "DOC-002", "DOC-003", "DOC-004", "DOC-005", "DOC-006",
-    "DOC-101", "DOC-102", "DOC-103", "DOC-104", "DOC-105",
+    "DOC-101", "DOC-102", "DOC-103", "DOC-104", "DOC-105", "DOC-106", "DOC-107", "DOC-108",
 })
 
 
@@ -182,6 +184,8 @@ def run_validation(
         head_ref=head_ref,
     ))
     failures.extend(check_documentation(repo, context.agent_folders))
+    failures.extend(check_agent_cases(repo, changed_files))
+    failures.extend(check_tool_builds(repo, changed_files))
 
     # A policy file that could not be loaded as a mapping is a blocking config
     # error, not an empty policy: a malformed source-allowlist / base-images /
