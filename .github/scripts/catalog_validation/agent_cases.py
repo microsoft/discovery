@@ -27,7 +27,7 @@ def check_agent_cases(repo: Path, changed_files: list[str]) -> list[Failure]:
         if (len(parts) < 3 or parts[0] != 'agents' or parts[1] == 'tmp'
                 or not re.fullmatch(r'[a-z0-9-]+', parts[1])):
             continue
-        if (parts[2:] in (['agent.yaml'], [CASE]) or
+        if (parts[2:] in (['agent.yaml'], ['metadata.yaml'], [CASE]) or
                 (parts[2] == 'tools' and not parts[-1].lower().endswith('.md'))):
             agents.add(parts[1])
 

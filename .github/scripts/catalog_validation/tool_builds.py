@@ -25,8 +25,26 @@ SCAFFOLD = re.compile(
     r'install a pinned, compatible .* runtime here',
     re.IGNORECASE,
 )
-# A RUN step whose last command is an unconditional `exit 1` always fails the build.
-GATE = re.compile(r'^\s*RUN\b(?:(?!\|\|).)*;\s*exit\s+1\s*$', re.IGNORECASE | re.MULTILINE)
+# A RUN step ending in `exit 1` always fails the build unless that exit is the
+# fallback of `||` (a legitimate dependency probe). Braced fallbacks such as
+# `|| { echo missing; exit 1; }` end with `}` and are therefore not matched.
+FINAL_EXIT = re.compile(r'(?:^|(\|\||&&|;|\|))\s*exit\s+1\s*;?\s*$', re.IGNORECASE)
+
+
+def _run_bodies(text: str):
+    joined = re.sub(r'\\[ \t]*\r?\n', ' ', text)  # Dockerfile line continuations.
+    for line in joined.splitlines():
+        match = re.match(r'\s*RUN\s+(.*)$', line, re.IGNORECASE)
+        if match:
+            yield match.group(1).strip()
+
+
+def _always_fails(text: str) -> bool:
+    for body in _run_bodies(text):
+        match = FINAL_EXIT.search(body)
+        if match and match.group(1) != '||':
+            return True
+    return False
 
 
 def _read(path: Path) -> str:
@@ -84,7 +102,7 @@ def check_tool_builds(repo: Path, changed_files: list[str]) -> list[Failure]:
             failures.append(Failure('DOC-108', rel + '/Dockerfile',
                                     'Dockerfile must be a regular UTF-8 file of at most 256 KiB.'))
             continue
-        if SCAFFOLD.search(text) or GATE.search(text):
+        if SCAFFOLD.search(text) or _always_fails(text):
             failures.append(Failure(
                 'DOC-108', rel + '/Dockerfile',
                 'Dockerfile is a placeholder (scaffold gate, unconditional exit 1, or install steps left '

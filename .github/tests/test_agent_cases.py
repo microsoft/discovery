@@ -17,14 +17,14 @@ def folder(tmp_path):
     return result
 
 
-@pytest.mark.parametrize('change', ['agent.yaml', 'tools/x/Dockerfile', 'tools/x/tool.yaml', CASE])
+@pytest.mark.parametrize('change', ['agent.yaml', 'metadata.yaml', 'tools/x/Dockerfile', 'tools/x/tool.yaml', CASE])
 def test_missing_case_blocks(tmp_path, folder, change):
     findings = check_agent_cases(tmp_path, [AGENT + change, AGENT + change])
     assert [(f.rule_id, f.file) for f in findings] == [('DOC-106', AGENT + CASE)]
 
 
 def test_only_material_changes(tmp_path, folder):
-    assert not check_agent_cases(tmp_path, [AGENT + 'README.md', AGENT + 'metadata.yaml',
+    assert not check_agent_cases(tmp_path, [AGENT + 'README.md',
         AGENT + 'tools/x/README.md', 'agents/tmp/agent.yaml', 'agents/removed/agent.yaml',
         'agents/../agent.yaml', 'skills/example/agent.yaml'])
 

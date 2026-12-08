@@ -34,7 +34,10 @@ def test_scaffold_dockerfile_blocks(tmp_path):
     assert ids(tmp_path) == ['DOC-108']
 
 
-@pytest.mark.parametrize('line', ["RUN echo not ready; exit 1", "RUN apt-get update && echo stop ; exit 1   "])
+@pytest.mark.parametrize('line', ["RUN echo not ready; exit 1", "RUN apt-get update && echo stop ; exit 1   ",
+                                  "RUN exit 1", "run exit 1;", "RUN echo stop && exit 1",
+                                  "RUN apt-get update \\\n    && echo stop \\\n    && exit 1"],
+                         ids=['semicolon', 'chain-semicolon', 'bare', 'lowercase', 'and', 'continued'])
 def test_unconditional_exit_blocks(tmp_path, line):
     make(tmp_path, dockerfile=GOOD + line + '\n')
     assert ids(tmp_path) == ['DOC-108']
@@ -43,6 +46,8 @@ def test_unconditional_exit_blocks(tmp_path, line):
 def test_conditional_exit_is_allowed(tmp_path):
     # Probes that fail only when a dependency is missing are legitimate build checks.
     make(tmp_path, dockerfile=GOOD + 'RUN command -v python3 >/dev/null || { echo missing; exit 1; }\n'
+                                     'RUN test -f /app/run.py || exit 1\n'
+                                     'RUN openroad -version \\\n    || exit 1\n'
                                      'CMD iverilog -V >/dev/null 2>&1 || exit 1\n')
     assert ids(tmp_path) == []
 
