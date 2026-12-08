@@ -21,6 +21,8 @@ metadata:
 
 # add-example-agents
 
+**Catalog submissions only:** When preparing a new agent or material behavior change for upstream, include `agents/<name>/test-case.json` with an exact prompt, concrete public or synthetic inputs, checkable expected outputs, and the native evidence to inspect (or why response-only evidence suffices). See the [runnable-case example](../../docs/authoring-guides/agent-authoring-guide.md#required-runnable-case). Copy the case with the agent; do not execute it as part of installation or deployment. Older agents without a case can still be installed.
+
 Add agents from the public `microsoft/discovery` repository to this
 workspace, then deploy each selected agent to exactly one of two targets:
 

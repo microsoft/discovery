@@ -6,6 +6,8 @@
 
 For starter-kit authoring, see [`starter-kit-authoring-guide.md`](./starter-kit-authoring-guide.md).
 
+**Submission minimum:** Include a [runnable case](#required-runnable-case) for every new agent or material behavior change. A usage suggestion alone is not a test.
+
 ---
 
 ## Table of contents
@@ -48,6 +50,7 @@ agents/
     ├── metadata.yaml       ← Required
     ├── agent.yaml          ← Required
     ├── README.md           ← Required
+    ├── test-case.json      ← Required for new agents and behavior changes
     └── tools/              ← Optional; only if your agent uses custom containerised tools
         └── <tool-name>/
             ├── tool.yaml
@@ -61,6 +64,23 @@ agents/
 - Maximum 64 characters.
 - Must equal the `name:` value inside `metadata.yaml`.
 - Must be unique across `agents/`.
+
+### Required runnable case
+
+Place `test-case.json` beside `agent.yaml`. Give a reviewer enough information to repeat a representative task and decide whether it passed without relying on the agent's opinion. Use the submitted agent, satisfy its documented prerequisites, supply the listed inputs, and send the prompt verbatim. For example, a CSV statistics agent could use:
+
+```json
+{
+  "inputs": "Attach readings.csv as UTF-8 text with these exact contents: value\n2\n4\n6\n",
+  "prompt": "Use the statistics tool on readings.csv. Report the row count and arithmetic mean of value.",
+  "expected": "Exactly 3 data rows; arithmetic mean = 4 (absolute tolerance 0.000001).",
+  "evidence": "Inspect the statistics tool's result for count=3 and mean=4; compare both with the final answer."
+}
+```
+
+Use concrete values, small redistributable fixtures, or stable public identifiers (pin the version if results depend on it). Specify required setup or attachments in `inputs`. In `expected`, state what would fail: values and units, tolerances, required records, or another observable invariant. In `evidence`, name the native output, trace, or artifact and the assertion to make against it. For a response-only task, explain why no native artifact applies and what to inspect in the answer. Never commit credentials, customer data, private links, or raw sensitive traces.
+
+Keep the case aligned with the changed behavior. The static check requires four nonempty text fields (UTF-8 JSON, at most 64 KiB) for changes to `agent.yaml`, non-Markdown files under `tools/`, or the case itself. Documentation-only edits, removals of entire agents, and untouched agents do not require backfill. For behavior changes elsewhere (for example a dependency binding in metadata), the same submission requirement applies at review. Static validation does not invoke the agent or establish that it passed. In the PR, separate the expected result from what you actually observed; if not run, give the blocker. Only run cases separately in an authorized environment.
 
 ---
 
