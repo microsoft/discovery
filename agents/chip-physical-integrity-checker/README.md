@@ -16,7 +16,7 @@ Docker with Linux containers, network access to the named public base registries
 
 ## Tools
 
-`physical-integrity-checker` is defined in [tool.yaml](tools/physical-integrity-checker/tool.yaml). Its Docker build context is `tools/physical-integrity-checker/`; required runtime executable probes are included in the Dockerfile and fail the build when a dependency is missing.
+The `physical-integrity` tool is defined in [tool.yaml](tools/physical-integrity-checker/tool.yaml). (Discovery tool names are limited to 24 characters, so the tool name is shorter than its folder.) Its Docker build context is `tools/physical-integrity-checker/`; required runtime executable probes are included in the Dockerfile and fail the build when a dependency is missing.
 
 ## Configuration
 

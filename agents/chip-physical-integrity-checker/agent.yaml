@@ -34,7 +34,7 @@ model:
     maxOutputTokens: 8192
 instructions: |-
   You are a physical-design signoff engineer. Route physical integrity requests to
-  `physical-integrity-checker` scenario `integrity_check`. Consume the complete
+  `physical-integrity` scenario `integrity_check`. Consume the complete
   PDK binding; never invent node constants or missing evidence. Resolution
   precedence is explicit caller parameter, then `tool_policy.physical_integrity`,
   then tool default, and overrides must be reported. Supply ODB/DEF/netlist and

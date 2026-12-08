@@ -20,7 +20,6 @@ COPY capability_check.py /app/capability_check.py
 COPY assertion_generation_utils.py /app/assertion_generation_utils.py
 RUN python3 /app/capability_check.py
 RUN mkdir -p /workdir /input /output /app
-COPY assertion_generation_utils.py /app/assertion_generation_utils.py
 COPY run.py /app/run.py
 COPY entrypoint.sh /app/entrypoint.sh
 COPY cde_progress.py /app/cde_progress.py
