@@ -6,7 +6,7 @@
 
 For starter-kit authoring, see [`starter-kit-authoring-guide.md`](./starter-kit-authoring-guide.md).
 
-**Submission minimum:** Include a [runnable case](#required-runnable-case) for every new agent or material behavior change. A usage suggestion alone is not a test.
+**Submission minimum:** Include a [runnable case](#required-runnable-case) for every new agent or material behavior change. A usage suggestion alone is not a test. Every container tool must also be deployable as submitted: its Dockerfile builds the image you tested from the tool folder (no scaffold gate, unconditional `exit 1`, or install steps left as comments), and its `tool.yaml` name is 3-24 letters, digits or hyphens, the Azure Discovery limit.
 
 ---
 
