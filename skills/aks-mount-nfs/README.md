@@ -84,9 +84,10 @@ push to the selected ACR; resolve the published digest before planning.
 
 ## Source and deliberate differences
 
-Adapted from
-[microsoft/siphy-s2r/k8s/nfs-injection](https://github.com/microsoft/siphy-s2r/tree/4d421509ba3536feca214c61ce499685e53b1af6/k8s/nfs-injection)
-under the retained [MIT license](LICENSE).
+Adapted from an MIT-licensed NFS admission webhook at source commit
+`4d421509ba3536feca214c61ce499685e53b1af6`. The upstream repository requires
+separate access; this skill includes the [adapted source](webhook/app/server.py)
+and retained [MIT license](LICENSE).
 
 Defaults follow the upstream Python injector's volume `mount` at `/mount`,
 rather than the conflicting `/mnt/shared` README examples. Fresh CA/server
