@@ -207,7 +207,14 @@ def create_app(config: Configuration | None = None) -> Flask:
             LOG.info("Admission uid=%s outcome=%s", uid, "mutated" if patch else "unchanged")
         except (ValueError, TypeError, AttributeError) as error:
             LOG.error("Admission uid=%s denied: %s", uid, error)
-            response = {"uid": uid, "allowed": False, "status": {"message": str(error), "code": 422}}
+            response = {
+                "uid": uid,
+                "allowed": False,
+                "status": {
+                    "message": "NFS injection denied: invalid request or volume/mount conflict. See webhook logs for details.",
+                    "code": 422,
+                },
+            }
         return jsonify({"apiVersion": "admission.k8s.io/v1", "kind": "AdmissionReview", "response": response})
 
     return app

@@ -84,6 +84,11 @@ post-activation verification failure can leave `scorch` enabled while marking
 verification incomplete. Show the exact Disable command rather than silently
 rolling back shared changes or weakening policy.
 
+Admission denials return a fixed diagnostic message rather than exception
+details. Use the AdmissionReview request UID to find the detailed denial in
+the webhook logs. The HTTPS health probe requires TLS 1.2 or newer and verifies
+both the CA and Service DNS hostname.
+
 Generated private keys are deleted locally after Secret installation. The
 private kubeconfig retains public connection metadata but no command-issued
 bearer token. Never put credentials, Secret payloads or generated certificates

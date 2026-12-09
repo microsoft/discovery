@@ -8,6 +8,7 @@ import ssl
 
 def verify(host: str, connect_host: str, port: int, ca_file: str) -> None:
     context = ssl.create_default_context(cafile=ca_file)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
     with socket.create_connection((connect_host, port), timeout=5) as connection:
         with context.wrap_socket(connection, server_hostname=host) as secured:
             secured.sendall(f"GET /healthz HTTP/1.0\r\nHost: {host}\r\n\r\n".encode("ascii"))

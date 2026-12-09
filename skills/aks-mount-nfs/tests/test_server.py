@@ -11,6 +11,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 
 import jsonpatch
 
@@ -153,6 +154,21 @@ class InjectionTests(unittest.TestCase):
                 self.assertNotIn("patch", response)
                 self.assertIn("conflict", response["status"]["message"])
 
+    def test_denials_keep_exception_details_in_logs_only(self):
+        detail = "private webhook diagnostic"
+        for error_type in (ValueError, TypeError, AttributeError):
+            with self.subTest(error=error_type.__name__):
+                with patch("server.mutation", side_effect=error_type(detail)), self.assertLogs(
+                    "server", level=logging.ERROR
+                ) as logs:
+                    response = self.admit()
+                self.assertFalse(response["allowed"])
+                self.assertEqual(response["uid"], "test-request")
+                self.assertEqual(response["status"]["code"], 422)
+                self.assertNotIn("patch", response)
+                self.assertIn(detail, "\n".join(logs.output))
+                self.assertNotIn(detail, json.dumps(response))
+
     def test_malformed_envelopes_and_arrays_fail_explicitly(self):
         with self.assertLogs(level=logging.ERROR):
             response = create_app(self.config).test_client().post("/mutate", json={})
@@ -202,6 +218,8 @@ class HttpsProbeTests(unittest.TestCase):
 
             server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
             context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context.minimum_version = ssl.TLSVersion.TLSv1_2
+            context.maximum_version = ssl.TLSVersion.TLSv1_2
             context.load_cert_chain(str(Path(directory) / "tls.crt"), str(Path(directory) / "tls.key"))
             server.socket = context.wrap_socket(server.socket, server_side=True)
             thread = threading.Thread(target=server.serve_forever, daemon=True)
