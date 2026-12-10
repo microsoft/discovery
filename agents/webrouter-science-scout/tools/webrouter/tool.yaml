@@ -41,16 +41,23 @@ actions:
           description: "Directory where results are written."
         query:
           type: string
-          description: "Search query in plain words, without quotes or shell characters."
+          description: "Search query in plain words: letters, digits, spaces and . , : + _ / - only."
+          pattern: "^[A-Za-z0-9 .,:+_/-]+$"
+          maxLength: 300
         max_results:
           type: integer
           description: "Number of results, 1 to 20 (default 8)."
+          minimum: 1
+          maximum: 20
         include_domains:
           type: string
           description: "Optional comma-separated domains to restrict to, e.g. nature.com,science.org."
+          pattern: "^[A-Za-z0-9.,-]+$"
+          maxLength: 500
         recency:
           type: string
           description: "Optional freshness filter: day, week, month or year."
+          enum: ["day", "week", "month", "year"]
       required:
         - input_directory
         - output_directory
@@ -68,13 +75,15 @@ actions:
         output_directory:
           type: string
           description: "Directory where results are written."
-        urls:
+        urls_b64:
           type: string
-          description: "Comma-separated http(s) URLs (optional if urls.txt is provided)."
+          description: "Base64 of comma- or newline-separated public http(s) URLs (optional if urls.txt is provided)."
+          pattern: "^[A-Za-z0-9+/=_-]+$"
+          maxLength: 8192
       required:
         - input_directory
         - output_directory
-    command: "python3 /app/webrouter_tool.py --action extract_pages --input {{input_directory}} --output {{output_directory}} {{#if urls}}--urls {{urls}}{{/if}}"
+    command: "python3 /app/webrouter_tool.py --action extract_pages --input {{input_directory}} --output {{output_directory}} {{#if urls_b64}}--urls_b64 {{urls_b64}}{{/if}}"
   - name: find_data_endpoints
     description: "List keyless science and health data API endpoints that match a task, with their parameters, in data_endpoints.json."
     infra_node: worker
@@ -89,10 +98,14 @@ actions:
           description: "Directory where results are written."
         query:
           type: string
-          description: "What you need, in plain words, e.g. search biomedical papers or clinical trials by condition."
+          description: "What you need, in plain words, e.g. search biomedical papers or clinical trials by condition. Letters, digits, spaces and . , : + _ / - only."
+          pattern: "^[A-Za-z0-9 .,:+_/-]+$"
+          maxLength: 300
         limit:
           type: integer
           description: "Number of endpoints, 1 to 25 (default 10)."
+          minimum: 1
+          maximum: 25
       required:
         - input_directory
         - output_directory
@@ -113,11 +126,15 @@ actions:
         endpoint:
           type: string
           description: "Endpoint id from find_data_endpoints, e.g. europepmc.search or openalex.works.list."
-        params:
+          pattern: "^[a-z0-9-]+([.][A-Za-z0-9_-]+)+$"
+          maxLength: 128
+        params_b64:
           type: string
-          description: "JSON object of the endpoint's parameters, e.g. {\"query\": \"CRISPR base editing\", \"pageSize\": 10, \"format\": \"json\"}. Avoid single quotes inside values."
+          description: "Base64 of a JSON object with the endpoint's parameters, e.g. the base64 of {\"query\": \"CRISPR base editing\", \"pageSize\": 10}."
+          pattern: "^[A-Za-z0-9+/=_-]+$"
+          maxLength: 8192
       required:
         - input_directory
         - output_directory
         - endpoint
-    command: "python3 /app/webrouter_tool.py --action call_data_api --input {{input_directory}} --output {{output_directory}} --endpoint {{endpoint}} {{#if params}}--params '{{params}}'{{/if}}"
+    command: "python3 /app/webrouter_tool.py --action call_data_api --input {{input_directory}} --output {{output_directory}} --endpoint {{endpoint}} {{#if params_b64}}--params_b64 {{params_b64}}{{/if}}"

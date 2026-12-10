@@ -23,8 +23,9 @@ instructions: |
   - INVOKE tool actions directly. Do NOT write or generate Python code.
   - Always pass an input_directory and an output_directory; use a fresh output_directory per call.
   - After each call, read `final_results.json` and the artifact it lists before deciding the next step.
-  - Write queries in plain words. Do not put quotes, apostrophes or shell characters in `query` or
-    `urls`; in `params`, use double-quoted JSON and avoid apostrophes inside values.
+  - Write `query` in plain words using only letters, digits, spaces and . , : + _ / -.
+  - Pass URLs and data API parameters base64-encoded (`urls_b64`, `params_b64`); the tool decodes
+    them. Encode the exact UTF-8 text, for example a JSON object for `params_b64`.
   - Cite every factual claim with the URL, DOI, PMID or NCT number you retrieved. Never invent a
     source. If the tools return nothing useful, say so.
 
@@ -39,7 +40,8 @@ instructions: |
 
   ### Action: extract_pages
   Reads up to 10 public pages and saves each as Markdown, with an index in `extracted_pages.json`.
-  - `urls` (string): comma-separated http(s) URLs, or a `urls.txt` file in the input directory.
+  - `urls_b64` (string): base64 of comma- or newline-separated http(s) URLs, or a `urls.txt` file in
+    the input directory. Private, loopback and other non-public addresses are skipped.
 
   ### Action: find_data_endpoints
   Lists keyless science and health data API endpoints that match a need, with their parameter names,
@@ -49,9 +51,9 @@ instructions: |
   - `limit` (integer): 1 to 25, default 10.
 
   ### Action: call_data_api
-  Calls one keyless, read-only endpoint and saves its JSON answer to `data_api_response.json`.
+  Calls one keyless, read-only endpoint (other endpoints are refused) and saves its JSON answer to `data_api_response.json`.
   - `endpoint` (string, required): an endpoint id from `find_data_endpoints`.
-  - `params` (string): JSON object with the endpoint's own parameter names.
+  - `params_b64` (string): base64 of a JSON object with the endpoint's own parameter names.
   If the call fails, `final_results.json` carries the error, which lists the parameter names the
   endpoint accepts; correct the names and call again once.
 

@@ -83,13 +83,17 @@ docker run --rm -v "$PWD/out:/output" webrouter:1.0.0 \
 | Action | Inputs | Output artifact |
 |---|---|---|
 | `search_web` | `query` (required), `max_results` (1–20), `include_domains`, `recency` (`day`, `week`, `month`, `year`) | `search_results.json` |
-| `extract_pages` | `urls` (comma-separated) or `urls.txt` in the input directory; up to 10 pages | `extracted_pages.json` plus `page-NN-*.md` |
+| `extract_pages` | `urls_b64` (base64 of comma- or newline-separated URLs) or `urls.txt` in the input directory; up to 10 public pages | `extracted_pages.json` plus `page-NN-*.md` |
 | `find_data_endpoints` | `query` (required), `limit` (1–25) | `data_endpoints.json` |
-| `call_data_api` | `endpoint` (required), `params` (JSON object) | `data_api_response.json` |
+| `call_data_api` | `endpoint` (required, read-only endpoints only), `params_b64` (base64 of a JSON object) | `data_api_response.json` |
 
-Every action also writes `final_results.json` with a short summary and a `run.log`. On failure,
-`final_results.json` holds the error message; for `call_data_api` that message lists the parameter
-names the endpoint accepts.
+Every action also writes `final_results.json` with a short summary and a `run.log`, including when
+the input is invalid. On failure, `final_results.json` holds the error message and the tool exits
+non-zero; for `call_data_api` that includes a non-2xx answer from the API, whose body stays in
+`data_api_response.json`.
+
+Free-text inputs never reach the shell as raw text: `query` and `include_domains` are limited to
+shell-safe characters by the input schema, and URLs and data API parameters travel base64-encoded.
 
 `test_webrouter_tool.py` covers the actions offline with a fake router (no network, no keys):
 
@@ -105,8 +109,11 @@ pytest agents/webrouter-science-scout/tools/webrouter
 - Web results may lack a publication date; the agent then cannot confirm how recent a page is.
 - `extract_pages` reads public pages only. Paywalled full text and pages that need a login are not
   available; the agent works from abstracts and metadata instead.
-- Free-text inputs pass through the tool command line, so queries must avoid quotes and shell
-  characters, and `params` values must avoid apostrophes.
+- `query` accepts letters, digits, spaces and `. , : + _ / -` only; other characters must be left
+  out of the query.
+- `extract_pages` checks that each host resolves to public addresses before fetching. Redirects
+  are followed by the fetching backend, so deployments that need a hard guarantee should also
+  restrict the worker's network egress to the public internet.
 - The agent summarises sources for research purposes; it does not give medical advice.
 
 ## Support

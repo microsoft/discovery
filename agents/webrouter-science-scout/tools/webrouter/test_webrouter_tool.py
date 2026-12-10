@@ -1,5 +1,6 @@
 """Offline tests for the WebRouter tool entrypoint (no network, no keys)."""
 
+import base64
 import json
 import sys
 from pathlib import Path
@@ -10,10 +11,42 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 import webrouter_tool  # noqa: E402
 
+PUBLIC_HOSTS = {"example.org": ["93.184.215.14"], "rebind.example": ["10.0.0.5"]}
+
+
+@pytest.fixture(autouse=True)
+def fake_dns(monkeypatch):
+    def resolve(host):
+        if host in PUBLIC_HOSTS:
+            return PUBLIC_HOSTS[host]
+        try:
+            return [str(webrouter_tool.ipaddress.ip_address(host))]
+        except ValueError:
+            raise OSError("unknown host")
+
+    monkeypatch.setattr(webrouter_tool, "_resolve_host", resolve)
+
+
+def b64(text):
+    return base64.b64encode(text.encode()).decode()
+
+
+def endpoint(id_, kind="read", writes=False, params=None):
+    return SimpleNamespace(id=id_, vendor=id_.split(".", 1)[0], kind=kind, writes=writes,
+                           name="Search", summary="Papers", params=params or {},
+                           docs_url="https://www.ebi.ac.uk/")
+
 
 class FakeRouter:
-    def __init__(self):
+    def __init__(self, status_code=200):
         self.calls = []
+        self.status_code = status_code
+        param = SimpleNamespace(required=True, type="string", description="Keywords", example="x")
+        self.endpoints = {
+            "tavily.search": endpoint("tavily.search"),
+            "europepmc.search": endpoint("europepmc.search", params={"query": param}),
+            "europepmc.delete": endpoint("europepmc.delete", kind="write", writes=True),
+        }
 
     def search(self, query, **kwargs):
         self.calls.append(("search", query, kwargs))
@@ -34,16 +67,16 @@ class FakeRouter:
         ]
 
     def find_data_api_endpoints(self, query, **kwargs):
-        param = SimpleNamespace(required=True, type="string", description="Keywords", example="x")
-        return [
-            SimpleNamespace(id="tavily.search", name="Search", summary="", params={}, docs_url=None),
-            SimpleNamespace(id="europepmc.search", name="Search publications", summary="Papers",
-                            params={"query": param}, docs_url="https://www.ebi.ac.uk/"),
-        ]
+        return list(self.endpoints.values())
 
-    def call_data_api(self, endpoint, params):
-        self.calls.append(("call_data_api", endpoint, params))
-        return SimpleNamespace(status_code=200, url="https://api.example/x",
+    def data_api_endpoint(self, endpoint_id):
+        if endpoint_id not in self.endpoints:
+            raise LookupError(f"Unknown vendor endpoint {endpoint_id!r}")
+        return self.endpoints[endpoint_id]
+
+    def call_data_api(self, endpoint_id, params):
+        self.calls.append(("call_data_api", endpoint_id, params))
+        return SimpleNamespace(status_code=self.status_code, url="https://api.example/x",
                                data={"hitCount": 1}, text="")
 
 
@@ -91,33 +124,77 @@ def test_extract_pages_reads_urls_file_and_writes_markdown(tmp_path):
     assert (out / page).read_text().startswith("# Heading")
 
 
-def test_find_data_endpoints_keeps_only_keyless_science_vendors(tmp_path):
+def test_extract_pages_decodes_base64_urls_and_skips_internal_hosts(tmp_path):
+    urls = ",".join(["https://example.org/a?x=1&y=2", "http://127.0.0.1:8080/admin",
+                     "http://169.254.169.254/latest/meta-data", "http://rebind.example/",
+                     "http://[::1]/"])
+    router = FakeRouter()
+    code, out, final = run(tmp_path, ["--action", "extract_pages", "--urls_b64", b64(urls)],
+                           router)
+    assert code == 0
+    assert router.calls[0][1] == ["https://example.org/a?x=1&y=2"]
+    assert final["summary"] == {"requested": 5, "extracted": 1, "failed": 4}
+
+
+def test_extract_pages_with_only_internal_urls_fails_with_final_results(tmp_path):
+    router = FakeRouter()
+    code, out, final = run(tmp_path, ["--action", "extract_pages", "--urls_b64",
+                                      b64("http://localhost/")], router)
+    assert code == 1
+    assert router.calls == []
+    assert "public" in final["summary"]["error"]
+
+
+def test_find_data_endpoints_keeps_only_keyless_science_read_endpoints(tmp_path):
     code, out, final = run(tmp_path, ["--action", "find_data_endpoints", "--query", "papers"],
                            FakeRouter())
     assert code == 0
     assert final["summary"]["endpoints"] == ["europepmc.search"]
 
 
-def test_call_data_api_passes_json_params(tmp_path):
+def test_call_data_api_decodes_base64_json_params(tmp_path):
     router = FakeRouter()
+    params = b64('{"query": "Alzheimer\'s disease & tau", "pageSize": 2}')
     code, out, final = run(tmp_path, ["--action", "call_data_api", "--endpoint",
-                                      "europepmc.search", "--params",
-                                      '{"query": "CRISPR base editing", "pageSize": 2}'], router)
+                                      "europepmc.search", "--params_b64", params], router)
     assert code == 0
     assert router.calls[0] == ("call_data_api", "europepmc.search",
-                               {"query": "CRISPR base editing", "pageSize": 2})
+                               {"query": "Alzheimer's disease & tau", "pageSize": 2})
     assert final["summary"]["status_code"] == 200
 
 
-@pytest.mark.parametrize("endpoint", ["tavily.search", "unknown.endpoint"])
-def test_call_data_api_refuses_keyed_or_unknown_vendors(tmp_path, endpoint):
+@pytest.mark.parametrize("endpoint_id", ["tavily.search", "unknown.endpoint", "europepmc.delete"])
+def test_call_data_api_refuses_keyed_unknown_or_write_endpoints(tmp_path, endpoint_id):
     router = FakeRouter()
-    out = tmp_path / "out"
-    code = webrouter_tool.main(["--action", "call_data_api", "--input", str(tmp_path),
-                                "--output", str(out), "--endpoint", endpoint],
-                               router_factory=lambda: router)
+    code, out, final = run(tmp_path, ["--action", "call_data_api", "--endpoint", endpoint_id],
+                           router)
     assert code == 1
     assert router.calls == []
+    assert final["summary"]["error"]
+
+
+@pytest.mark.parametrize("params", ["not base64!", b64("not json"), b64("[1, 2]")])
+def test_call_data_api_bad_params_write_final_results(tmp_path, params):
+    router = FakeRouter()
+    code, out, final = run(tmp_path, ["--action", "call_data_api", "--endpoint",
+                                      "europepmc.search", "--params_b64", params], router)
+    assert code == 1
+    assert router.calls == []
+    assert "params_b64" in final["summary"]["error"]
+
+
+def test_call_data_api_non_2xx_is_a_failure(tmp_path):
+    code, out, final = run(tmp_path, ["--action", "call_data_api", "--endpoint",
+                                      "europepmc.search"], FakeRouter(status_code=503))
+    assert code == 1
+    assert "503" in final["summary"]["error"]
+    assert json.loads((out / "data_api_response.json").read_text())["status_code"] == 503
+
+
+def test_missing_query_writes_final_results(tmp_path):
+    code, out, final = run(tmp_path, ["--action", "search_web"], FakeRouter())
+    assert code == 1
+    assert "query" in final["summary"]["error"]
 
 
 def test_errors_are_reported_in_final_results(tmp_path):
