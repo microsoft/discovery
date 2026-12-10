@@ -1,0 +1,51 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1", "kind": "ServiceAccount", "metadata": {},
+      "automountServiceAccountToken": false
+    },
+    {
+      "apiVersion": "apps/v1", "kind": "Deployment", "metadata": {},
+      "spec": {
+        "replicas": 1, "selector": {"matchLabels": {}},
+        "template": {
+          "metadata": {"labels": {}},
+          "spec": {
+            "serviceAccountName": "", "automountServiceAccountToken": false,
+            "nodeSelector": {"kubernetes.io/os": "linux"},
+            "securityContext": {"runAsNonRoot": true, "runAsUser": 10001, "runAsGroup": 10001, "fsGroup": 10001},
+            "containers": [{
+              "name": "webhook", "image": "", "env": [], "resources": {},
+              "ports": [{"containerPort": 8443, "name": "https"}],
+              "securityContext": {"allowPrivilegeEscalation": false, "readOnlyRootFilesystem": true, "capabilities": {"drop": ["ALL"]}, "seccompProfile": {"type": "RuntimeDefault"}},
+              "readinessProbe": {"httpGet": {"path": "/healthz", "port": "https", "scheme": "HTTPS"}, "periodSeconds": 5},
+              "livenessProbe": {"httpGet": {"path": "/healthz", "port": "https", "scheme": "HTTPS"}, "initialDelaySeconds": 10, "periodSeconds": 10},
+              "volumeMounts": [{"name": "tls", "mountPath": "/tls", "readOnly": true}, {"name": "tmp", "mountPath": "/tmp"}]
+            }],
+            "volumes": [{"name": "tls", "secret": {"secretName": "", "defaultMode": 288}}, {"name": "tmp", "emptyDir": {}}]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1", "kind": "Service", "metadata": {},
+      "spec": {"selector": {}, "ports": [{"name": "https", "port": 443, "targetPort": "https"}]}
+    },
+    {
+      "apiVersion": "admissionregistration.k8s.io/v1", "kind": "MutatingWebhookConfiguration", "metadata": {},
+      "webhooks": [{
+        "name": "", "failurePolicy": "", "timeoutSeconds": 1,
+        "admissionReviewVersions": ["v1"], "sideEffects": "None", "matchPolicy": "Equivalent",
+        "rules": [{"operations": ["CREATE"], "apiGroups": [""], "apiVersions": ["v1"], "resources": ["pods"], "scope": "Namespaced"}],
+        "clientConfig": {"service": {"name": "", "namespace": "", "path": "/mutate", "port": 443}, "caBundle": ""},
+        "namespaceSelector": {"matchExpressions": [
+          {"key": "nfs-injection/enabled", "operator": "In", "values": ["true"]},
+          {"key": "kubernetes.io/metadata.name", "operator": "In", "values": ["scorch"]}
+        ]},
+        "objectSelector": {"matchExpressions": [{"key": "nfs-injection/skip", "operator": "NotIn", "values": ["true"]}]}
+      }]
+    }
+  ]
+}
