@@ -63,3 +63,17 @@ prove.
 A BMC pass proves the properties **only to the requested depth** — the agent says
 so explicitly and never claims an unbounded proof unless a k-induction prove
 succeeds. A counterexample is a hard fail.
+
+Both assertion and cover checks require a complete native SymbiYosys
+`DONE (<status>, rc=<code>)` record whose exit code agrees with the process.
+Only `PASS` with exit code zero can pass. Missing, malformed, conflicting, or
+exit-code-inconsistent terminal evidence fails closed, with the native log
+retained for diagnosis. Identical records repeated in captured output and the
+solver logfile are accepted. `UNKNOWN` remains inconclusive; an unassessed
+failure or unreached-cover count is `null`, never an invented zero.
+
+Run the focused worker regression tests from this agent directory:
+
+```sh
+python3 -m unittest discover -s tools/formal-verification -p 'test_formal_verification_utils.py'
+```
