@@ -4,7 +4,9 @@
 
 Use PowerShell 7.4+, Azure CLI and kubectl. Verify the actual Azure AKS resource
 and obtain user configuration with `az aks get-credentials`, never `--admin`.
-Managed Entra authentication uses an AKS bearer token from the Azure CLI
+The cluster must use managed Microsoft Entra integration; local-account
+clusters are rejected before credentials are downloaded.
+Authentication uses an AKS bearer token from the Azure CLI
 sign-in, not `kubelogin`. The command removes its token from the isolated
 kubeconfig on exit; the next preflight refreshes it. Default kubeconfig,
 persistent PATH and Azure subscription settings are not changed.
@@ -38,7 +40,7 @@ pwsh -NoProfile -File <skill>\scripts\Invoke-NfsInjector.ps1 `
 | `Plan` (default) | Read-only checks plus private local TLS/manifest generation. Show resolved defaults and exact resource actions; no cluster writes. |
 | `Install -Approve` | Require the reviewed plan. Run preflight once, deploy/register storage and webhook, verify admission, activate `scorch`, and verify ordinary Pod admission. |
 | `Deploy -Approve` | Register configured static storage, wait for a Bound PVC and ready backend, then enable only this run's labeled canary admission. |
-| `Validate` | Server-side dry-runs verify sources/mounts, opt-outs, namespace selection and API-server TLS trust. Works before or after activation. No test Pods, NFS reads/writes or connectivity probes. |
+| `Validate` | Server-side dry-runs verify sources/mounts, opt-outs, namespace selection and API-server TLS trust. Works before or after activation. Read-only for the `scorch` label: stops if this run's label was removed or disabled. No test Pods, NFS reads/writes or connectivity probes. |
 | `Activate -Approve` | Require passing verification and unchanged resources. Remove only the canary-run selector, then dry-run an ordinary `scorch` Pod. Repeating unchanged activation is a no-op. |
 | `Inspect` | Report current Pod-spec coverage; not proof of filesystem accessibility. |
 | `Recreate -Approve -Workload scorch/deployment` | Restart one selected healthy RollingUpdate Deployment and wait for its rollout. Never restart a namespace, delete all Pods or rerun Jobs. |

@@ -340,7 +340,14 @@ function Invoke-NfsStage {
         if ($canaryScope -eq $ledger.activated) {
             throw 'The installed webhook is not restricted to this run''s canary Pods. Redeploy the reviewed canary-only scope before validation.'
         }
-        Set-InjectionLabel $run $ledger 'scorch' $false
+        # Validate is not approval-gated, so it must never change the scorch label.
+        $namespace=Get-KubeObject $run 'namespace' 'scorch' ''
+        if (-not $namespace) { throw 'Namespace no longer exists: scorch' }
+        $labels=if ($namespace.metadata.Contains('labels')) { $namespace.metadata.labels } else { @{} }
+        if (-not $ledger.labels.Contains('scorch') -or $ledger.labels.scorch.uid -ne $namespace.metadata.uid -or
+            $labels['nfs-injection/enabled'] -cne 'true') {
+            throw 'Validate is read-only and requires the scorch injection label applied by this run. It was removed, disabled or changed; run an approved Deploy or Activate instead.'
+        }
         $ledger.validated=$false; Save-Ledger $run $ledger
         $index=0
         foreach ($selector in $config.testNodeSelectors) {

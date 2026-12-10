@@ -72,9 +72,11 @@ describe installation as proof that an application can access the filesystem.
 
 ## Requirements
 
-PowerShell 7.4+, Azure CLI, kubectl, an existing Azure AKS cluster and NFS export,
+PowerShell 7.4+, Azure CLI, kubectl, an existing Azure AKS cluster with managed
+Microsoft Entra integration and an NFS export,
 and active AKS RBAC Cluster Admin at the cluster or an inherited scope.
-Managed Entra authentication uses `az aks get-credentials` and the Azure CLI
+Local-account clusters are rejected before any credential is downloaded.
+Authentication uses `az aks get-credentials` and the Azure CLI
 sign-in without installing or invoking kubelogin. Use a protected run directory
 outside every Git checkout.
 

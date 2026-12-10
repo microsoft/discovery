@@ -27,6 +27,9 @@ function Test-NfsPrerequisites {
     if ($aks.type -ne 'Microsoft.ContainerService/managedClusters' -or $aks.provisioningState -ne 'Succeeded') {
         throw 'The selected resource must be a successfully provisioned Azure AKS managedClusters resource.'
     }
+    if (-not ($aks.Contains('aadProfile') -and $aks.aadProfile -and $aks.aadProfile['managed'])) {
+        throw 'This skill requires managed Microsoft Entra integration on the AKS cluster. Local-account credentials are never downloaded or stored.'
+    }
     $identity=@{subscription=$Subscription;resourceGroup=$Group;cluster=$Cluster;resourceId=$aks.id}
     $identityPath=Join-Path $Run.directory 'target.json'
     if (Test-Path -LiteralPath $identityPath) {
@@ -43,10 +46,7 @@ function Test-NfsPrerequisites {
     $server=$kube.clusters[0].cluster.server
     $hostName=([uri]$server).Host
     if ($hostName -notin @($aks.fqdn,$aks.privateFqdn)) { throw 'Kubeconfig API endpoint does not match the selected Azure AKS resource.' }
-    $authentication=@{method='AKS user credentials'}
-    if ($aks.Contains('aadProfile') -and $aks.aadProfile) {
-        $authentication=Set-AksAzureCliAuthentication $Run $kube $aks $Subscription
-    }
+    $authentication=Set-AksAzureCliAuthentication $Run $kube $aks $Subscription
     Write-JsonFile $identityPath $identity
     $checks=[Collections.Generic.List[object]]::new()
     foreach ($verb in @('get','list','create','patch')) {

@@ -8,7 +8,7 @@ description: >-
   configuration, and perform one approved installation with admission checks.
   Not for VM host mounts, Azure storage provisioning, or network troubleshooting.
 license: MIT
-compatibility: Requires PowerShell 7.4+, Azure CLI, kubectl and an existing Azure AKS cluster/NFS export. Building the webhook requires a user-selected existing ACR with build/push access and AKS kubelet pull access. Managed Entra authentication uses Azure CLI without kubelogin.
+compatibility: Requires PowerShell 7.4+, Azure CLI, kubectl and an existing Azure AKS cluster/NFS export. Building the webhook requires a user-selected existing ACR with build/push access and AKS kubelet pull access. The AKS cluster must use managed Microsoft Entra integration; authentication uses Azure CLI without kubelogin.
 metadata:
   author: Microsoft
   version: "1.1.0"
@@ -55,8 +55,10 @@ is ready, and the API server returns the correct injected Pod specification.
    Namespace-only grants, credential-access roles and unactivated PIM
    eligibility do not qualify. Effective Kubernetes permission checks must
    also pass. Never self-grant a role or use `--admin`.
-5. Use `az aks get-credentials` for user configuration. Managed Entra
-   authentication uses the existing Azure CLI sign-in and an AKS bearer token;
+5. The AKS cluster must use managed Microsoft Entra integration; preflight
+   stops before downloading credentials for local-account clusters. Use
+   `az aks get-credentials` for user configuration. Authentication uses the
+   existing Azure CLI sign-in and an AKS bearer token;
    no `kubelogin` installation or invocation. Tokens are never printed or put
    in command-line arguments and are removed from the private kubeconfig when
    the command ends. Do not sign in on the user's behalf.
@@ -114,7 +116,8 @@ is ready, and the API server returns the correct injected Pod specification.
 Report registered claims, ready webhook resources, image, enabled scope,
 admission outcomes and explicitly **unverified NFS filesystem/network behavior**.
 The staged `Deploy`, `Validate` and `Activate` operations remain available;
-`Validate` also works after activation.
+`Validate` also works after activation. It is read-only for the `scorch` label
+and stops if that label was removed or disabled.
 
 Restarting an existing workload requires separate, named approval. The helper
 supports only a healthy RollingUpdate Deployment; never restart a namespace or

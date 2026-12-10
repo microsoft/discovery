@@ -33,6 +33,7 @@ $global:NfsTestRoleAssignments=@(@{roleDefinitionName='Azure Kubernetes Service 
     scope='/subscriptions/test/resourceGroups/test';principalType='Group'})
 $global:NfsTestVolumeMode='inline'
 $global:NfsTestFailInjection=$false
+$global:NfsTestAadProfile=@{managed=$true;tenantId='test-tenant'}
 function Get-TestAdmittedPod {
     param($Pod)
     if ($global:NfsTestFailInjection) { return $Pod }
@@ -71,7 +72,7 @@ function az {
     }
     if ($args -contains 'show') {
         return (@{type=$global:NfsTestResourceType;provisioningState='Succeeded';id='/subscriptions/test/resourceGroups/test/providers/Microsoft.ContainerService/managedClusters/test';
-            fqdn='aks.example.invalid';privateFqdn=$null;kubernetesVersion='1.34.0'} | ConvertTo-Json)
+            fqdn='aks.example.invalid';privateFqdn=$null;kubernetesVersion='1.34.0';aadProfile=$global:NfsTestAadProfile} | ConvertTo-Json)
     }
     if ($args -contains 'get-credentials') { return '' }
     if ($args -contains 'get-access-token') {
@@ -84,7 +85,7 @@ function kubectl {
     if ($args -contains 'can-i') {
         if ($global:NfsTestDenied) { $global:LASTEXITCODE=1; return 'no' }; return 'yes'
     }
-    if ($args -contains 'view') { return '{"clusters":[{"cluster":{"server":"https://aks.example.invalid"}}]}' }
+    if ($args -contains 'view') { return '{"clusters":[{"cluster":{"server":"https://aks.example.invalid"}}],"users":[{"name":"caller","user":{}}]}' }
     if ($args -contains 'get') {
         $index=[array]::IndexOf($args,'get'); $kind=$args[$index+1]
         if ($kind -eq 'nodes') { return '{"items":[{"metadata":{"name":"node","labels":{"kubernetes.io/os":"linux","agentpool":"research"}}}]}' }
@@ -235,6 +236,16 @@ try {
     $global:NfsTestDenied=$false; $global:NfsTestResourceType='Other.Cloud/cluster'
     Assert-Throws { Test-NfsPrerequisites $run $config.subscriptionId $config.resourceGroup $config.clusterName $null } 'Azure AKS'
     $global:NfsTestResourceType='Microsoft.ContainerService/managedClusters'
+    foreach ($aadProfile in @($null,@{managed=$false})) {
+        $global:NfsTestAadProfile=$aadProfile
+        $localRun=Initialize-Run (Join-Path $temp "local-account-$([guid]::NewGuid().ToString('N'))")
+        $before=$global:NfsTestCalls.Count
+        Assert-Throws { Test-NfsPrerequisites $localRun $config.subscriptionId $config.resourceGroup $config.clusterName $null } 'managed Microsoft Entra'
+        $after=@($global:NfsTestCalls.ToArray() | Select-Object -Skip $before)
+        Assert-True (@($after | Where-Object { $_ -contains 'get-credentials' -or $_ -contains '--kubeconfig' }).Count -eq 0) 'Non-Entra clusters stop before any local-account credential is downloaded or used'
+        Assert-True (-not (Test-Path -LiteralPath $localRun.kubeconfig)) 'No local-account kubeconfig is left in the run directory'
+    }
+    $global:NfsTestAadProfile=@{managed=$true;tenantId='test-tenant'}
     Assert-Throws { Invoke-Native pwsh @('-NoProfile','-Command','exit 7') } 'exit code 7'
 
     $bundle=New-WebhookCertificate 'webhook' 'injector-svc' 30 60
@@ -360,6 +371,14 @@ Get-ObjectHash (Get-ResourceObjects @{runId='render-fixture'} `$c 'public-ca-fix
     $reverified=& (Join-Path $root 'scripts\Invoke-NfsInjector.ps1') -ConfigPath $path -RunDirectory (Join-Path $temp 'planned') -Operation Validate |
         ConvertFrom-Json -AsHashtable
     Assert-True $reverified.alreadyActive 'Active installations can be revalidated without disabling injection'
+    foreach ($label in @($null,'false')) {
+        $global:NfsTestNamespaceLabels.scorch=$label
+        $global:NfsTestCalls.Clear()
+        Assert-Throws { & (Join-Path $root 'scripts\Invoke-NfsInjector.ps1') -ConfigPath $path -RunDirectory (Join-Path $temp 'planned') -Operation Validate } 'Validate is read-only'
+        Assert-True (@($global:NfsTestCalls | Where-Object { $_ -notcontains 'can-i' -and $_ -contains 'patch' }).Count -eq 0) 'Unapproved Validate never re-enables a removed or disabled scorch label'
+        Assert-True ($global:NfsTestNamespaceLabels.scorch -eq $label) 'Administrator label change is preserved'
+    }
+    $global:NfsTestNamespaceLabels.scorch='true'
 
     Assert-Throws { Assert-Owned $run @{metadata=@{annotations=@{}}} } 'foreign resource'
     $ledger=Get-Ledger $run
