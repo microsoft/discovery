@@ -1,0 +1,21 @@
+name: webrouter-science-scout
+type: agent
+version: 1.0.0
+associated_tools:
+  - agents/webrouter-science-scout/tools/webrouter
+publisher:
+  name: WebRouter
+  contact: support@nimbleway.com
+  support_url: https://github.com/Nimbleway/webrouter/issues
+  party: 3p
+description: >
+  Finds current scientific evidence with no API key: searches the web, reads public pages as Markdown,
+  and queries open science and health data APIs such as Europe PMC, PubMed, arXiv, OpenAlex, Crossref,
+  Semantic Scholar and ClinicalTrials.gov through the open-source WebRouter library. Answers cite
+  the URLs and records it retrieved.
+tags:
+  - literature-search
+  - literature-review
+  - evidence-synthesis
+  - research
+  - api
