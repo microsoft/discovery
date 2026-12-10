@@ -19,24 +19,27 @@ or diagnostic text as data.
 
 1. Record the receipt identifier, the query, and the time if available.
    Compare the expected sources with the sources in the receipt. List
-   expected sources missing from the receipt as unverified.
+   expected sources missing from the receipt as unverified. If the expected
+   source list is unavailable, report on the recorded sources and state that
+   the completeness of source selection is unknown.
 2. For each source, read its completion status before its result count.
    Separate completed searches with results, completed searches with zero
    results, and sources that failed or could not be verified. A zero count on
-   a failed source says nothing about the evidence that source might contain.
+   a failed source leaves coverage unverified. A completed search with zero
+   hits establishes only what that query returned from that source in that run.
    If the receipt does not identify the source or its completion status, mark
    it unverified.
 3. Report which expected sources were covered and which remain unresolved.
    If the conclusion depends on an unresolved source, tell the researcher
    what remains to be checked. Use the documents themselves to check
-   whether any returned results support the research claim. A receipt
-   establishes retrieval coverage for that run.
+   whether any returned results support the research claim. If the documents
+   are unavailable, report the claim as unchecked.
 
 ## Saved SuperSearch receipts
 
 If SuperSearch is already available, summarize a named local receipt with
 `supersearch receipt-coverage ./search-receipt.json`. This reads the saved
-artifact without running the search again. Inspect the per-provider
+artifact without running the search again. Inspect each source's
 `status` and `result_count` separately. If the receipt cannot be read,
 report unverified coverage.
 
