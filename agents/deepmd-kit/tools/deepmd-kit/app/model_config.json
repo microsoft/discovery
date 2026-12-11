@@ -1,0 +1,22 @@
+{
+  "type_map": ["H"],
+  "descriptor": {
+    "type": "se_e2_a",
+    "sel": [2],
+    "rcut_smth": 2.5,
+    "rcut": 3.0,
+    "neuron": [8, 16],
+    "axis_neuron": 4,
+    "resnet_dt": false,
+    "type_one_side": true,
+    "seed": 17,
+    "precision": "float64"
+  },
+  "fitting_net": {
+    "neuron": [16, 16],
+    "resnet_dt": false,
+    "seed": 17,
+    "precision": "float64"
+  },
+  "data_stat_nbatch": 4
+}

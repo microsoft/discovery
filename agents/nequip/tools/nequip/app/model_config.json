@@ -1,0 +1,12 @@
+{
+  "model_builders": ["SimpleIrrepsConfig", "EnergyModel", "ForceOutput"],
+  "chemical_symbols": ["H"],
+  "r_max": 3.0,
+  "avg_num_neighbors": 1.0,
+  "num_basis": 8,
+  "num_layers": 2,
+  "l_max": 1,
+  "parity": true,
+  "num_features": 8,
+  "model_dtype": "float64"
+}
