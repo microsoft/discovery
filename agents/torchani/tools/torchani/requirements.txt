@@ -4,7 +4,7 @@ scipy==1.12.0
 ase==3.23.0
 h5py==3.11.0
 lark-parser==0.12.0
-requests==2.32.3
+requests==2.34.2
 tqdm==4.66.4
-setuptools==69.5.1
-wheel==0.43.0
+setuptools==84.1.0
+wheel==0.48.0
