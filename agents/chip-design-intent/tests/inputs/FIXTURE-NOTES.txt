@@ -1,5 +1,0 @@
-READY
-Files: params.json only (budgeting case; no netlist or design files needed).
-Contents: scenario ppa_budget; unit-bearing targets area "100000 um2", power "50 mW", freq "1.2 GHz"; blocks core weight 3, cache weight 1; integration_reserve_pct 10 (caller-declared).
-Schema source: agents/chip-design-intent/tools/design-intent/params.schema.json, run.py _validate_params, design_intent_utils.py _ppa_budget, units.py (generic area/power/freq keys require explicit units; um2, mw, ghz accepted).
-Expected by hand: reserve 10000 um2 / 5 mW; core 67500 um2 / 33.75 mW; cache 22500 um2 / 11.25 mW; freq 1200 MHz shared.

@@ -1,7 +1,0 @@
-{
-  "scenario": "lint_gate",
-  "sources": ["/input/dut.v"],
-  "ruleset": "default",
-  "format_gating": false,
-  "autofix": "no"
-}

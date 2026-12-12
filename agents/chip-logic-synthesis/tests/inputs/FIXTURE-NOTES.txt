@@ -1,4 +1,0 @@
-READY-WITH-ASSUMPTION: typical corner tt_025C_1v80 used instead of slow ss_100C_1v60 (no public ss Liberty staged; chip author accepted a simple synthetic case with user-supplied PDKs). Worker will report corner_is_slow=false; timing is not slow-corner signoff.
-Files: mux2_reg.v, dont_use.txt, params.json, sky130_fd_sc_hd__tt_025C_1v80.lib (added).
-Public sky130hd files (ORFS flow/platforms/sky130hd), copied unchanged from Downloads\radar-run-1208\sky130hd.
-params changes: corner ss_100C_1v60 -> tt_025C_1v80; liberty and pdk_binding.liberty -> /input/sky130_fd_sc_hd__tt_025C_1v80.lib. Kept technology_map, rtl, top, target_freq_mhz 100, dont_use.

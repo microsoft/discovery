@@ -1,1 +1,0 @@
-{"scenario":"simulate","deck_text":"* Nominal RC step response\nVstep in 0 DC 0 PULSE(0 1 0 1n 1n 20u 40u)\nR1 in cap 1k\nC1 cap 0 1n IC=0\n.tran 1n 15u 0 1n\n.meas tran trise TRIG v(cap) VAL=0.1 RISE=1 TARG v(cap) VAL=0.9 RISE=1\n.meas tran vlate FIND v(cap) AT=10u\n.end\n"}

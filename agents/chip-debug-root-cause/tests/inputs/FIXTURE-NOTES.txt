@@ -1,5 +1,0 @@
-READY-WITH-ASSUMPTION
-Files: params.json, regbank.v (16x32 bank, reset value 0xA0+i, addr-7 read decode aliases entry 6), regbank_model.py (Python replay model mirroring regbank.v), replay.py (oracle: reset, read candidate JSON list from {input}, compare to register_map.json, print MISMATCH signature + exit 1 only on disagreement), register_map.json (independent expected map), failing.log.
-params.json: scenario reduce, failure{test,seed,message,log}, stimulus [1,2,7,9], repro_cmd "python3 /input/replay.py {input}", fail_regex exact addr-7 signature, determinism_runs 3.
-Schema source: debug_utils.dispatch/_reduce, reproducer.py ({input} -> candidate.json), catalog-details reduce_with_real_oracle.
-Assumption: debug image is Python-only (Dockerfile: chainguard python, no simulator), so the oracle replays a Python model of the RTL, not an HDL simulation. Locally verified: [1,2,7,9] -> MISMATCH exit 1; [1,2,9] and [] -> PASS exit 0.

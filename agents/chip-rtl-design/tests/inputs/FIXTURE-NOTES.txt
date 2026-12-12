@@ -1,3 +1,0 @@
-Files: params.json (scenario lint_hygiene, top mux2, rtl_files [/input/mux2.v]), mux2.v (1-bit 2:1 combinational mux; y assigned on both sel branches in always @(*); no clock/reset).
-Schema verified against params.schema.json + run.py (rtl_files under /input, exactly one of rtl/rtl_files) and rtl_design_utils._lint_hygiene (Yosys hierarchy -check -top, proc, opt, stat, check).
-No PDK or timing files used.

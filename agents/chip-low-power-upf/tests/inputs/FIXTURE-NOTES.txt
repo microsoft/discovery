@@ -1,5 +1,0 @@
-READY: inline intent only (no file inputs); schema from power_intent_upf_utils._author (domains/supplies/crossings/states/top/upf_profile).
-Top pd_top; PD_AON elements u_producer on VDD_AON 1.8 V; PD_SW elements u_consumer on VDD_SW 1.8 V; ground VSS.
-Single crossing PD_AON -> PD_SW, strategy none (no isolation/level shift requested; same voltage, source always-on).
-States: ACTIVE {AON on, SW on}; SLEEP {AON on, SW off, no retention}. upf_profile openroad -> #[ieee1801] lines are preserved but not executed.
-Expected: no required power-mgmt cell classes; reader-executed subset limited to domains/set_domain_voltage.

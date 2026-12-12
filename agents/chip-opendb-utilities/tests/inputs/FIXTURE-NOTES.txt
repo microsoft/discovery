@@ -1,4 +1,0 @@
-READY
-Files: two_inv.def, params.json, sky130_fd_sc_hd.tlef, sky130_fd_sc_hd_merged.lef (added). No Liberty (worker does not need it for DEF->ODB).
-Public sky130hd files (ORFS flow/platforms/sky130hd), copied unchanged from Downloads\radar-run-1208\sky130hd.
-params changes: pdk_binding.tech_lef /OpenROAD-flow-scripts/.../sky130_fd_sc_hd.tlef -> /input/sky130_fd_sc_hd.tlef; pdk_binding.cell_lef -> [/input/sky130_fd_sc_hd_merged.lef]. Kept convert_def_to_odb, def_file, output_odb two_inv.odb. Expected: 2 insts, 1 signal net n1.

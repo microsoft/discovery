@@ -1,8 +1,0 @@
-READY - real Netgen sky130A_setup.tcl (self-contained, no source/includes) staged from the pinned release.
-PDK release: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c (sky130A)
-Files:
-  /input/inv_layout.spice  170 B  sha256 d64494137456ec84dfcd5a6837491f5be343f03e486423ef9e751d142a4d9e21  source: fixture-authored (local)
-  /input/inv_schematic.spice  169 B  sha256 0599f05ef5c455eeef443f953e6302a9c2d70d3fe84ae7cfa6604cdd8973e36a  source: fixture-authored (local)
-  /input/params.json  506 B  sha256 1e3e12cdc772ed1c6559d8f91c1b9dc97e4ac7fcf5b80a3bfc0cb6043f5acf10  source: fixture-authored (local)
-  /input/sky130A_setup.tcl  19891 B  sha256 7a33f3f54fab57a9d9b0887ac7b7b64ce6c454110e8b7f01f3cfb90a1282dc94  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.tech/netgen/sky130A_setup.tcl
-Netlists: top subckt inv (A Y VPWR VGND). Negative control: schematic XM2 w=1.3 vs layout w=0.65 (only change). Expect topology match, property mismatch on XM2 W.

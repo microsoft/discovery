@@ -1,4 +1,0 @@
-READY
-Files: pipe2.v, DR-7.md, params.json, sky130_fd_sc_hd__tt_025C_1v80.lib (added).
-Public sky130hd files (ORFS flow/platforms/sky130hd), copied unchanged from Downloads\radar-run-1208\sky130hd.
-params.json unchanged: liberty already /input/sky130_fd_sc_hd__tt_025C_1v80.lib; all constraint_intent values kept (clk 10 ns [0,5], in/out delay 0.5/2.0, transition 0.1, pre-CTS latency 0.3, input transition 0.1, load 0.05 pF, source DR-7).

@@ -1,5 +1,0 @@
-Files: params.json (scenario xor_gds), reference.gds and candidate.gds (top XOR_TOP, DBU 0.001 um / 1e-9 m, common base rect on 68/20 (0,0)-(10000,2000)), expected_difference.json.
-Candidate adds exactly one rectangle on 69/20 at dbu (1000,4000)-(3000,5000) -> 2 um x 1 um = 2.0 um2; 69/20 absent from reference.
-Schema verified: streamout_xor_utils._xor_scenario reads pdk_binding (nonempty), reference_layout/candidate_layout (aliases of layout_a/b), top via _resolve.
-GDS written with a stdlib GDSII writer (gdstk install failed locally); layers are sky130 met1/met2 drawing (68/20, 69/20) per public sky130 layer map, not re-read from an in-container deck.
-No in-container PDK path is relied on.
