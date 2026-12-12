@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. The provisioned MatGL/DGL potential and original displaced two-atom molybdenum fixture with matching dependency versions. Worker-provisioned prerequisite, not an attachment. Confirm the specified fixture and runtime are present on the target; if absent, hold. Do not download or substitute inputs or models.",
+  "prompt": "Use the deployed MatGL/DGL GPU worker for its two-atom materials fixture and return energy, forces and stress. Identify the backend and device used by the actual graph and output tensors.",
+  "expected": "Native DGL computation, model identity, library versions and GPU device agree with the installed fixture. Energy in eV, all six force components in eV/angstrom and the 3 by 3 stress tensor in GPa are finite. Reject: The legacy TensorFlow result, device availability alone, or unlabeled stress units do not qualify. Require this worker invocation, its uniquely paired native result and the underlying measurements or artifacts requested above. The named checks must be booleans in the fresh worker document. Prior author-reported checks are expectations, not observations here.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}
