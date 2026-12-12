@@ -60,3 +60,11 @@ windows, writes a filled DEF, and reports fill-shape counts.
 | `metal_fill` | Insert metal fill via `density_fill`, write `filled.def`, report fill-shape count. |
 
 Run DRC after fill to confirm density-window compliance.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use metal-fill to insert metal into the available space of this routed block with the supplied sky130 fill rules. Return the filled DEF and show how the design's fill and component counts changed. Use the registered catalog tool metal-fill, action run; stop if it or the specified inputs are unavailable.
+```

@@ -1,0 +1,12 @@
+{
+  "inputs": "Attach params.json, shift16_floorplan_pdn.def, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd_merged.lef (in test-inputs/). A small floorplan DEF with a named top, legal rows and sites, movable connected standard cells, fixed I/O, and existing supply rails. Leave enough row capacity for a target density of 0.60. Required: the matching technology and cell LEFs, site and power-grid binding, plus any library or physical-cell files the binding references. This is ordinary placement, not timing-driven placement. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
+  "files": [
+    "params.json",
+    "shift16_floorplan_pdn.def",
+    "sky130_fd_sc_hd.tlef.txt",
+    "sky130_fd_sc_hd_merged.lef"
+  ],
+  "prompt": "Run global and detailed placement on this floorplan with the placement worker at a target density of 0.60. Return the legalized placement and distinguish the target from the utilization OpenROAD actually reported. Use the registered catalog tool placement, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The placement settings record 0.60 as a fraction. Achieved utilization is a separate value matching the native design-area report's utilization percentage divided by 100, not an echo of the target. The native detailed-placement and check_placement evidence supports the legality result; the placed DEF preserves the supplied movable instances with legal row/site locations and no overlaps. The measured number of supply rails in and out is preserved and the count of unattached supply pins does not increase; no timing-closure claim follows from placement legality. Reject: A placement without a successful legality check, a missing achieved utilization replaced with 0.60, or a placed DEF that dropped a pre-existing supply rail. Require the exact catalog tool placement, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

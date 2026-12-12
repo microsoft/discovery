@@ -109,3 +109,11 @@ output fails closed; synthetic success is forbidden.
   failure/caveat details.
 - Inputs and produced artifacts have SHA-256 hashes in provenance.
 - Database edits are reopened by OpenROAD when possible before completion.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Convert the supplied two-instance DEF to an OpenDB database with opendb-utilities and the bound LEFs. Return the database and the input and output fingerprints so the converted block can be checked against the original. Use the registered catalog tool opendb-utilities, action run; stop if it or the specified inputs are unavailable.
+```

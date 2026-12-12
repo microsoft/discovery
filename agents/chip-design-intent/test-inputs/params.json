@@ -1,0 +1,13 @@
+{
+  "scenario": "ppa_budget",
+  "targets": {
+    "area": "100000 um2",
+    "power": "50 mW",
+    "freq": "1.2 GHz"
+  },
+  "blocks": [
+    {"name": "core", "weight": 3},
+    {"name": "cache", "weight": 1}
+  ],
+  "integration_reserve_pct": 10
+}

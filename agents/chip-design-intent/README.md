@@ -204,3 +204,11 @@ Every requirement should be measurable (a unit or comparison operator); the agen
 flags non-measurable and duplicate requirements rather than silently accepting
 them. A PPA budget must close against the top-level target — an allocation that
 does not close is a fail.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your budget-allocation worker on the supplied core/cache specification. Show what each block gets after the declared reserve and reconcile the allocations with the original targets. Use the registered catalog tool design-intent, action run; stop if it or the specified inputs are unavailable.
+```

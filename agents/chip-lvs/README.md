@@ -97,3 +97,11 @@ never laundered into a pass.
 The device-matching setup (`lvs_rules`) is supplied by the PDK Binding. Omit it
 (`nosetup`) for a bare structural compare; switching nodes requires only a
 different binding.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use chip-lvs to compare the supplied extracted inverter against its schematic with the bound Netgen setup. Tell me whether connectivity and device properties agree, and point to the comparison evidence behind each conclusion. Use the registered catalog tool chip-lvs, action run; stop if it or the specified inputs are unavailable.
+```

@@ -1,0 +1,31 @@
+{
+  "scenario": "coverage_directed",
+  "dut_top": "alu",
+  "constraints": {
+    "a": {
+      "min": 0,
+      "max": 15
+    },
+    "op": {
+      "values": [
+        "add",
+        "sub"
+      ],
+      "weights": [
+        3,
+        1
+      ]
+    }
+  },
+  "count": 8,
+  "seeds": [
+    1729
+  ],
+  "holes": [
+    {
+      "field": "a",
+      "value": 15,
+      "count": 2
+    }
+  ]
+}
