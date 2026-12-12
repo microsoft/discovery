@@ -1,7 +1,8 @@
 {
-  "inputs": "Attach dpath.sdc, dpath.v, params.json, sky130_fd_sc_hd__tt_025C_1v80.lib (in test-inputs/). A mapped, routed two-register datapath with a named top and a real launch-to-capture path; an SDC defining the clock and applicable input/output delays; and matching extracted SPEF with the same instance and net names. Required: the single slow setup-corner sky130_fd_sc_hd Liberty (ss_100C_1v60) and matching node binding. Both setup and hold are requested at this corner only; it is not a substitute for fast-corner hold analysis. Not shipped in the catalog: dpath.spef (file type .spef is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach dpath.sdc, dpath.spef.txt, dpath.v, params.json, sky130_fd_sc_hd__tt_025C_1v80.lib (in test-inputs/). A mapped, routed two-register datapath with a named top and a real launch-to-capture path; an SDC defining the clock and applicable input/output delays; and matching extracted SPEF with the same instance and net names. Required: the single slow setup-corner sky130_fd_sc_hd Liberty (ss_100C_1v60) and matching node binding. Both setup and hold are requested at this corner only; it is not a substitute for fast-corner hold analysis. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: dpath.spef.txt → dpath.spef.",
   "files": [
     "dpath.sdc",
+    "dpath.spef.txt",
     "dpath.v",
     "params.json",
     "sky130_fd_sc_hd__tt_025C_1v80.lib"

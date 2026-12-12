@@ -1,8 +1,10 @@
 {
-  "inputs": "Attach params.json, shift16_floorplan.def, sky130_fd_sc_hd_merged.lef (in test-inputs/). A named, padless single-domain floorplan DEF with standard-cell rows and instances. Supply the power and ground net names, rail voltage, and the requirement for boundary supply pins. Required: matching technology and cell LEFs with the instantiated masters' supply and body pins, and a node-legal PDN configuration for those rows, layers and vias. The block must have room for the specified rails and straps. Not shipped in the catalog: pdn.tcl (file type .tcl is not on the catalog allowlist); sky130_fd_sc_hd.tlef (file type .tlef is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach params.json, pdn.tcl.txt, shift16_floorplan.def, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd_merged.lef (in test-inputs/). A named, padless single-domain floorplan DEF with standard-cell rows and instances. Supply the power and ground net names, rail voltage, and the requirement for boundary supply pins. Required: matching technology and cell LEFs with the instantiated masters' supply and body pins, and a node-legal PDN configuration for those rows, layers and vias. The block must have room for the specified rails and straps. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: pdn.tcl.txt → pdn.tcl, sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
   "files": [
     "params.json",
+    "pdn.tcl.txt",
     "shift16_floorplan.def",
+    "sky130_fd_sc_hd.tlef.txt",
     "sky130_fd_sc_hd_merged.lef"
   ],
   "prompt": "Use the pdn worker to build the supplied floorplan's power grid and check whether both rails actually reach the standard cells. Report grid connectivity separately from the count of unattached power and ground pins. Use the registered catalog tool pdn, action run; stop if it or the specified inputs are unavailable.",

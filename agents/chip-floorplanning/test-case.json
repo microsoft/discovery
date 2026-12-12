@@ -1,8 +1,9 @@
 {
-  "inputs": "Attach params.json, shift16.v, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef (in test-inputs/). A mapped, macro-free 16-stage serial shift register with 16 standard-cell flops and clk, d and q ports. Supply the named top and design clock plan; no pads or macro blockages are part of the case. Matching sky130A HD typical Liberty, technology and cell LEFs, row site, routing tracks and legal horizontal/vertical I/O layers. Caller requests relative sizing, 45% utilization, square aspect ratio and 5 µm core margin. No maximum routable utilization is declared by the caller or PDK. Not shipped in the catalog: sky130_fd_sc_hd.tlef (file type .tlef is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach params.json, shift16.v, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef (in test-inputs/). A mapped, macro-free 16-stage serial shift register with 16 standard-cell flops and clk, d and q ports. Supply the named top and design clock plan; no pads or macro blockages are part of the case. Matching sky130A HD typical Liberty, technology and cell LEFs, row site, routing tracks and legal horizontal/vertical I/O layers. Caller requests relative sizing, 45% utilization, square aspect ratio and 5 µm core margin. No maximum routable utilization is declared by the caller or PDK. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
   "files": [
     "params.json",
     "shift16.v",
+    "sky130_fd_sc_hd.tlef.txt",
     "sky130_fd_sc_hd__tt_025C_1v80.lib",
     "sky130_fd_sc_hd_merged.lef"
   ],

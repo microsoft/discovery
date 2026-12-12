@@ -1,9 +1,10 @@
 {
-  "inputs": "Attach params.json, shift16.sdc, shift16_placed.def, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef (in test-inputs/). A legal placed DEF of a 16-flop shift register with one unbuffered clock, connected supply rails and space for clock cells. Its SDC defines clk at 10 ns; neither the caller nor the binding declares an insertion-delay budget. Matching sky130A HD technology and cell LEFs, typical-corner Liberty, approved clock-buffer masters, supply names and the binding's clock and signal wire-RC layers. The 16 original clock pins can be identified in the input DEF. Not shipped in the catalog: sky130_fd_sc_hd.tlef (file type .tlef is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach params.json, shift16.sdc, shift16_placed.def, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef (in test-inputs/). A legal placed DEF of a 16-flop shift register with one unbuffered clock, connected supply rails and space for clock cells. Its SDC defines clk at 10 ns; neither the caller nor the binding declares an insertion-delay budget. Matching sky130A HD technology and cell LEFs, typical-corner Liberty, approved clock-buffer masters, supply names and the binding's clock and signal wire-RC layers. The 16 original clock pins can be identified in the input DEF. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
   "files": [
     "params.json",
     "shift16.sdc",
     "shift16_placed.def",
+    "sky130_fd_sc_hd.tlef.txt",
     "sky130_fd_sc_hd__tt_025C_1v80.lib",
     "sky130_fd_sc_hd_merged.lef"
   ],

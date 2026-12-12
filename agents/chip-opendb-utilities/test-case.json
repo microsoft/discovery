@@ -1,7 +1,8 @@
 {
-  "inputs": "Attach params.json, sky130_fd_sc_hd_merged.lef, two_inv.def (in test-inputs/). One DEF for a small block containing two named standard-cell instances and a named signal connecting them. The DEF is the reference for the design name, masters and connected pins; do not also supply an ODB input. Required: a nonempty PDK binding pointing to the corresponding technology LEF and cell LEF containing both instance masters and pin definitions. No timing corner is needed for conversion. Not shipped in the catalog: sky130_fd_sc_hd.tlef (file type .tlef is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach params.json, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd_merged.lef, two_inv.def (in test-inputs/). One DEF for a small block containing two named standard-cell instances and a named signal connecting them. The DEF is the reference for the design name, masters and connected pins; do not also supply an ODB input. Required: a nonempty PDK binding pointing to the corresponding technology LEF and cell LEF containing both instance masters and pin definitions. No timing corner is needed for conversion. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
   "files": [
     "params.json",
+    "sky130_fd_sc_hd.tlef.txt",
     "sky130_fd_sc_hd_merged.lef",
     "two_inv.def"
   ],

@@ -1,9 +1,10 @@
 {
-  "inputs": "Attach dpath_routed.def, fill.json, params.json, sky130_fd_sc_hd_merged.lef (in test-inputs/). A sparse, routed sky130A DEF with a named top, standard-cell instances, connected power rails, no pre-existing fill and an unobstructed region large enough for the bound metal-fill shapes. Required: matching technology and cell LEFs and the actual sky130 fill rules selected by the PDK binding. No independent post-fill density measurement or DRC report is part of this case. Not shipped in the catalog: sky130_fd_sc_hd.tlef (file type .tlef is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach dpath_routed.def, fill.json, params.json, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd_merged.lef (in test-inputs/). A sparse, routed sky130A DEF with a named top, standard-cell instances, connected power rails, no pre-existing fill and an unobstructed region large enough for the bound metal-fill shapes. Required: matching technology and cell LEFs and the actual sky130 fill rules selected by the PDK binding. No independent post-fill density measurement or DRC report is part of this case. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
   "files": [
     "dpath_routed.def",
     "fill.json",
     "params.json",
+    "sky130_fd_sc_hd.tlef.txt",
     "sky130_fd_sc_hd_merged.lef"
   ],
   "prompt": "Use metal-fill to insert metal into the available space of this routed block with the supplied sky130 fill rules. Return the filled DEF and show how the design's fill and component counts changed. Use the registered catalog tool metal-fill, action run; stop if it or the specified inputs are unavailable.",

@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach params.json (in test-inputs/). The four-bar GDS control described by the worker capability check, on layer/datatype 68/20. It contains one 0.05 µm sliver, a pair of 0.5 µm-wide bars separated by 0.05 µm, and a well-separated wide bar. Supply the test binding's geometric screening rules for that layer only: minimum width and minimum spacing both 0.10 µm. These control limits are not asserted to be production foundry rules. Not shipped in the catalog: four_bar.gds (file type .gds is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach params.json (in test-inputs/). The four-bar GDS control described by the worker capability check, on layer/datatype 68/20. It contains one 0.05 µm sliver, a pair of 0.5 µm-wide bars separated by 0.05 µm, and a well-separated wide bar. Supply the test binding's geometric screening rules for that layer only: minimum width and minimum spacing both 0.10 µm. These control limits are not asserted to be production foundry rules. Not stored in the catalog: four_bar.gds (binary file). The catalog cannot hold binary files; get these from the agent owner.",
   "files": [
     "params.json"
   ],

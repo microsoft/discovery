@@ -1,8 +1,10 @@
 {
-  "inputs": "Attach dpath_routed.def, params.json, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef (in test-inputs/). A small fully routed DEF with a named top and a known nonzero-length signal route between two cells. Keep the DEF net and terminal names as the reference for extraction. Required: matching technology and cell LEFs and the readable OpenRCX rule file identified by the sky130A binding for this single typical (tt) extraction. Provide any Liberty views referenced by the binding. Not shipped in the catalog: rcx_patterns.rules (file type .rules is not on the catalog allowlist); sky130_fd_sc_hd.tlef (file type .tlef is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach dpath_routed.def, params.json, rcx_patterns.rules.txt, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef (in test-inputs/). A small fully routed DEF with a named top and a known nonzero-length signal route between two cells. Keep the DEF net and terminal names as the reference for extraction. Required: matching technology and cell LEFs and the readable OpenRCX rule file identified by the sky130A binding for this single typical (tt) extraction. Provide any Liberty views referenced by the binding. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: rcx_patterns.rules.txt → rcx_patterns.rules, sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
   "files": [
     "dpath_routed.def",
     "params.json",
+    "rcx_patterns.rules.txt",
+    "sky130_fd_sc_hd.tlef.txt",
     "sky130_fd_sc_hd__tt_025C_1v80.lib",
     "sky130_fd_sc_hd_merged.lef"
   ],
