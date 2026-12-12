@@ -171,3 +171,11 @@ completion, not unconditional chip signoff). Unreadable waiver counts are
 Run packaged tests with `python3 -B -m unittest discover -s /app/tests -v`,
 setting `DESIGN_REVIEW_TEST_ROOT` to a fresh persistent directory under `/workdir`.
 Tests use only synthetic fixtures; no fixture result constitutes real chip signoff.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use design-review to adjudicate the supplied DRC waiver against its envelope without rerunning DRC. Tell me whether the waiver clears the violation and identify the evidence for the remaining count. Use the registered catalog tool design-review, action run; stop if it or the specified inputs are unavailable.
+```

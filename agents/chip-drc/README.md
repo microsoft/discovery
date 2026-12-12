@@ -150,3 +150,11 @@ into a pass, and a failed engine invocation fails the whole check.
 The KLayout deck (`drc_rules`) and Magic tech (`magicrc`/`magic_tech`) are supplied
 by the PDK Binding. On sky130 these are the sky130 Magic and KLayout DRC decks;
 switching nodes requires only a different binding.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your DRC worker on the supplied sky130 metal-1 sliver with both engines selected by its binding. Report each engine's result separately and explain what drives the unwaived verdict. Use the registered catalog tool chip-drc, action run; stop if it or the specified inputs are unavailable.
+```

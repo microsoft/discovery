@@ -1,0 +1,57 @@
+{
+  "scenario": "pareto_search",
+  "points": [
+    {
+      "source_cde": "/input/dse_p8_cde.json",
+      "source_cde_sha256": "27b916ba0fc11262da9f555a88ace029f495057d6e3fe573112a566a21a2329a",
+      "config": {
+        "clock_period_ns": 8.0
+      },
+      "metrics": {
+        "power_mw": 0.147871,
+        "achieved_frequency_mhz": 125.0
+      }
+    },
+    {
+      "source_cde": "/input/dse_p10_cde.json",
+      "source_cde_sha256": "6b324ff9b142e64cc55e0157be118bafaf9d4866447738c24cfa70c20d4d56dc",
+      "config": {
+        "clock_period_ns": 10.0
+      },
+      "metrics": {
+        "power_mw": 0.118297,
+        "achieved_frequency_mhz": 100.0
+      }
+    },
+    {
+      "source_cde": "/input/dse_p12_cde.json",
+      "source_cde_sha256": "208d4936b500109a8fbde97e52e03be6f7d0cc8a6121e91e495601ea4de1c282",
+      "config": {
+        "clock_period_ns": 12.0
+      },
+      "metrics": {
+        "power_mw": 0.098581,
+        "achieved_frequency_mhz": 83.333333
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "metric": "power_mw",
+      "goal": "min"
+    },
+    {
+      "metric": "achieved_frequency_mhz",
+      "goal": "max"
+    }
+  ],
+  "budget": {
+    "power_mw": 0.13,
+    "achieved_frequency_mhz": 90.0
+  },
+  "pdk_binding": {
+    "pdk": "sky130A",
+    "stdcell_library": "sky130_fd_sc_hd",
+    "corner": "tt_025C_1v80"
+  }
+}
