@@ -176,3 +176,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Before I fold anything, check whether the attached two-records.fasta is a valid FASTA input and give me the validation report exactly as your validator returns it. If it's invalid, tell me why; don't fix or replace the sequences.
+```

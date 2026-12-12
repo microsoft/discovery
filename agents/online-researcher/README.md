@@ -126,3 +126,11 @@ Microsoft Discovery team contact: discovery-catalog@microsoft.com
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use one web search limited to BIPM's official SI reference to verify the defining value of the speed of light in vacuum. Return the value, unit and official citation. No broad literature review, full-text download or other sources. If the source cannot be verified, say so.
+```

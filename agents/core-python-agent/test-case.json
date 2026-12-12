@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach alcohol-example.smi (in test-inputs/). Contains CCO, with two carbons and one oxygen. Only one molecule is present.",
+  "files": [
+    "alcohol-example.smi"
+  ],
+  "prompt": "Read the one SMILES line in alcohol-example.smi and use molecular_utils.count_atoms on it. Return the helper's two numbers as one JSON array in its documented order. Do not add hydrogens, generate coordinates or estimate biological properties.",
+  "expected": "The first tuple element is 3 heavy atoms, not the hydrogen-inclusive total of 9. The second element is 1 heteroatom. An all-zero fallback, swapped elements or a count inferred from the filename is not the helper result.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values. Automatic answer check (case-insensitive regular expression): \\(\\s*3\\s*,|\\b3\\s+(heavy|non-hydrogen)"
+}

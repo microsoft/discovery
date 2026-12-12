@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use normal_mode_analysis on the C-alpha atoms of 1UBQ.pdb with n_modes set to 3. Return the residue count, mode count and mean square fluctuation from the structure's result row. Do not model changes to the protein.
+```

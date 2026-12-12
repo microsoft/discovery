@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach cavity_re100_bundle.json (in test-inputs/). Required bundle: agents/phy-openfoam/examples/cases/cavity_re100_bundle.json at the catalog pin. Its blockMeshDict has one 160 by 160 by 1 block; use the original contract and budget.",
+  "files": [
+    "cavity_re100_bundle.json"
+  ],
+  "prompt": "Use only the OpenFOAM lint action on cavity_re100_bundle.json as supplied. Report the lint decision, estimated cell count and number of registered checks. Do not prepare a run, mesh the cavity, solve it or start a study.",
+  "expected": "The native lint result for the supplied bundle is ok with an empty errors list and an estimated 25600 cells. The lint result includes at least the 13 registered cavity checks. A count copied from the mesh specification or a claimed solver verdict is not lint evidence.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

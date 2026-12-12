@@ -302,3 +302,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Apply parse_clinical_trial_date with its default fallback to these four metadata values, in order: ["2024-02","2024-02-29","2023-02-29",null]. Return the four parser strings as one JSON array. Do not search for trials or interpret these as patient or study dates.
+```

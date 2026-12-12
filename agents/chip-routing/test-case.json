@@ -1,0 +1,14 @@
+{
+  "inputs": "Attach params.json, shift16.sdc, shift16_cts.def, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef (in test-inputs/). A small post-clock-tree DEF with a named top, legally placed standard cells, fixed I/O, connected supply rails, routing tracks and unrouted multi-terminal signal nets. Preserve its component and connectivity lists as the reference. Required: technology and cell LEFs for those masters, the node's actual signal layer range and via rules, and the same implementation binding and clock constraints as the post-CTS design. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
+  "files": [
+    "params.json",
+    "shift16.sdc",
+    "shift16_cts.def",
+    "sky130_fd_sc_hd.tlef.txt",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "sky130_fd_sc_hd_merged.lef"
+  ],
+  "prompt": "Use the routing worker to perform global and detailed routing on the supplied post-CTS block. Return the routed DEF and report the final detailed-route violation and open-net counts, separate from global congestion. Use the registered catalog tool routing, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The output DEF has routed geometry for the original signal nets on layers in the bound range. The detailed-routing log contains the informational DRT-0198 completion marker; the reported DRC count is the final residual, not the first optimization iteration. The open-net count agrees with the native connectivity probe. A clean-routing claim requires both zero opens and zero final DRC violations on the completed route; an unknown short count is not turned into a measured zero. Any congestion figure is taken from global routing's demand/resource or overflow report, not inferred from an empty or missing detailed-route DRC report. Reject: An empty DRC report or an intermediate zero without detailed-route completion is used to declare a clean design, or global-route guides are passed off as detailed signal geometry. Require the exact catalog tool routing, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach alcohol-example.smi (in test-inputs/). Contains one CCO record. Use the unchanged basename and request output format sdf.",
+  "files": [
+    "alcohol-example.smi"
+  ],
+  "prompt": "Use convert_formats to convert alcohol-example.smi to SDF only. Omit gen3d. Return the converted record and the worker's molecule and file counts. Do not modify the connectivity or generate a conformer.",
+  "expected": "The worker's final_results.json reports one molecule and one file and lists alcohol-example.sdf as the converted artifact. The artifact parses as exactly one SD record with three heavy atoms and the two single bonds C-C and C-O. An empty file with the expected name, or counts without a readable record, is insufficient.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

@@ -65,3 +65,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use analyze_trajectory with topology explicitly set to water.xyz, selection all and no separate trajectory. From trajectory_metrics.json report the frame count, mass-weighted radius of gyration and fitted RMSD to the first frame, in angstroms. Do not simulate additional frames.
+```

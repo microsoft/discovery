@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Check the proposed input directory for dock_ligands. Its sole file is alcohol-example.smi and no receptor_prm was supplied. Report whether this input can be used as-is. Do not convert the file, choose a receptor, invoke docking or produce scores.
+```

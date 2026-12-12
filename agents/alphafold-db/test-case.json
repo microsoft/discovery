@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach hydrogen-pair.xyz (in test-inputs/). Is the only input; it is neither a TXT nor a CSV accession list. Use a fresh output directory.",
+  "files": [
+    "hydrogen-pair.xyz"
+  ],
+  "prompt": "Exercise only the missing-accession input check of fetch_structure. Supply an input directory containing just hydrogen-pair.xyz and omit accession. Do not infer an accession, contact a database, fetch a structure, design or run inference.",
+  "expected": "With that directory mounted, the wrapper reports exactly 'no UniProt accessions provided' and returns false (CLI exit 1). A missing mount or HTTP error is not this rejection. The check stops before the first HTTP request and produces zero PDB files and no alphafold.json. Absence of a file without the diagnostic is insufficient.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

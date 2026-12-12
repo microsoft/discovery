@@ -66,3 +66,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use convert_formats to convert alcohol-example.smi to SDF only. Omit gen3d. Return the converted record and the worker's molecule and file counts. Do not modify the connectivity or generate a conformer.
+```

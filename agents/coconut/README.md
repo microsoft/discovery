@@ -162,3 +162,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use results_to_dataframe to normalize this synthetic result page; serialize the resulting table as JSON records in original order. Do not query COCONUT. Input: {"total":47,"current_page":1,"data":[{"identifier":"toy-b","organism_count":0,"curation":{"batch":2}},{"identifier":"toy-a","organism_count":3,"curation":{"batch":1}}]}. Do not replace the toy identifiers with real records.
+```

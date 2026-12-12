@@ -65,3 +65,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Check whether cluster accepts a directory whose only input is alignments.sam. Use the supplied directory unchanged. Report the input diagnostic; do not extract reads, build a database, cluster or search other records.
+```

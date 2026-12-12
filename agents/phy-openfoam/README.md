@@ -488,3 +488,11 @@ unrelated repository content. Security reports go privately to
 [SECURITY.md](SECURITY.md). License boundaries and redistribution obligations are
 explained in [licensing](docs/licensing.md). Packaging changes are recorded in
 [CHANGELOG.md](CHANGELOG.md).
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use only the OpenFOAM lint action on cavity_re100_bundle.json as supplied. Report the lint decision, estimated cell count and number of registered checks. Do not prepare a run, mesh the cavity, solve it or start a study.
+```

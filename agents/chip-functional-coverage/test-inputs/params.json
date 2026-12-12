@@ -1,0 +1,14 @@
+{
+  "scenario": "measure_rtl_coverage",
+  "rtl_files": ["/input/alu_cmd_decoder.v"],
+  "top": "alu_cmd_decoder",
+  "cocotb_module": "test_alu_cmd_decoder",
+  "cocotb_files": ["/input/test_alu_cmd_decoder.py"],
+  "seeds": [11],
+  "coverage_model": {
+    "opcode": {"bins": ["ADD", "SUB"]},
+    "mode": {"bins": ["REG", "IMM"]},
+    "crosses": [["opcode", "mode"]]
+  },
+  "goal_percent": 100
+}

@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One invented stationery claim. No actual application, patent identifier, search authorization or prior-art evidence is provided.",
+  "prompt": "Claim decomposition only: 'A bookmark comprising a card and a ribbon attached to the card, wherein the ribbon is blue.' Identify the preamble, transition, body limitations and the parent of the wherein constraint. Ask for confirmation and stop. Do not search, cite patents, draft amendments or give a legal opinion.",
+  "expected": "The decomposition distinguishes the bookmark preamble and open transition 'comprising' from both body limitations: a card and a ribbon attached to that card. It preserves the attachment relationship. The blue limitation is attached to the ribbon, not the card or the whole bookmark. The reply requests confirmation; there are zero searches, purported citations or patentability conclusions. Grade the decomposition as answer content only.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use compare_spectra on identical-peaks.mgf only. Return the spectrum count and the cosine similarity matrix from similarity.json. Compare the two records with each other; do not identify either spectrum.
+```

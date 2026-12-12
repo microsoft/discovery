@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. The catalog's get_substance example accepts the short ID. This is a single synchronous metadata lookup; CartBlanche access and an actual returned record are prerequisites.",
+  "prompt": "Use CartBlanche's single-substance lookup for ZINC53. Report its normalized ZINC ID and InChIKey, preserving the record's native field names and nesting. No similarity search, batch request, supplier list or purchasing information.",
+  "expected": "The record returned by get_substance identifies ZINC000000000053; local zero-padding of the query alone is insufficient. The record's tranche_details InChIKey is BSYNRYMUTXBXSQ-UHFFFAOYSA-N. An unreachable service, a README example or an ID without its structure identifier is not a retrieved result.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

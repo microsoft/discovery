@@ -106,3 +106,11 @@ Tech LEF, cell LEF, site, and tracks are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `tech_lef`, `cell_lef`, `site`, `tracks`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your OpenROAD worker to floorplan the supplied shift-register netlist at 45% utilization. Report the achieved value from the area report and show how the rows and I/O pins appear in the resulting DEF. Use the registered catalog tool floorplanning, action run; stop if it or the specified inputs are unavailable.
+```

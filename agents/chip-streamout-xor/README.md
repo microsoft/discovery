@@ -104,3 +104,11 @@ each decision source and override is recorded.
 Outputs are split into `results/`, `reports/`, and `logs/`, with `SUMMARY.md` and
 a standard 14-field Common Design Envelope at the output root. Provenance hashes
 all available input and output artifacts.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use streamout-xor to compare the supplied reference and candidate GDS at their common top cell. Return the difference geometry, its polygon count, its area and the layer on which it occurs. Use the registered catalog tool streamout-xor, action run; stop if it or the specified inputs are unavailable.
+```

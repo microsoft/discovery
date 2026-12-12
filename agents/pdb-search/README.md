@@ -131,3 +131,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use get_structure_info once for PDB entry 1UBQ. Return its identifier, experimental method and reported resolution in angstroms. Metadata only: no coordinates, sequences, ligand search or analysis. If the permitted lookup is unavailable, report it without substituting remembered values.
+```

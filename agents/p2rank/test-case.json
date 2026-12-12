@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach water.xyz (in test-inputs/). Pilot.github/smoke/inputs/water.xyz: three atoms in XYZ format. This directory has no PDB file and is not empty.",
+  "files": [
+    "water.xyz"
+  ],
+  "prompt": "Check the predict_sites input directory containing only water.xyz. Report whether this file format is accepted as supplied. Do not convert the file, select a protein, predict sites or infer a pocket count.",
+  "expected": "With water.xyz present under that basename, the wrapper emits 'no pdb files found'. This tests the input filter, not the predictor's behavior on water. No prediction process starts, and there is no site table or score. A missing mount, a worker crash or a claimed zero pockets does not demonstrate the format rejection.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

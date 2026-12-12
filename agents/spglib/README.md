@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Determine the international space-group symbol and number for cubic-al.vasp using analyze_symmetry with symprec 0.00001. Return the native row for that file rather than inferring the symmetry from the filename.
+```

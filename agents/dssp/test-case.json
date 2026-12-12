@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach copper-pair.xyz (in test-inputs/). Is an existing two-atom XYZ, not one of the accepted PDB/CIF directory entries. No other input or previous output.",
+  "files": [
+    "copper-pair.xyz"
+  ],
+  "prompt": "Check assign_secondary_structure's input selection on the directory containing only copper-pair.xyz. Pass the directory, not the path to the file itself. Do not convert it, supply a protein, call mkdssp or assign secondary structure.",
+  "expected": "The wrapper reports the specific 'no structure files found' diagnostic and returns false despite the XYZ file being present. There are zero DSSP assignment files and no dssp.json. An mkdssp error on a file passed directly, a missing mount or a helix count of zero is not the directory-selection result.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

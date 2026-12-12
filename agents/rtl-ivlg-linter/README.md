@@ -104,3 +104,11 @@ See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for full attribution.
 |---|---|---|---|
 | Icarus Verilog | v12_0 | GPL-2.0 | https://github.com/steveicarus/iverilog |
 | Ubuntu | 24.04 LTS | various | https://ubuntu.com |
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Syntax-check counter16.v with the Icarus Verilog syntax-check action as supplied. Report the compiler outcome for that file. Do not edit it, run a simulation or substitute another module.
+```

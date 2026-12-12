@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One helium atom at the origin; no geometry file, external molecule or basis download requested.",
+  "prompt": "Use Psi4's compute_energy helper for one HF/STO-3G single point on neutral singlet helium. The complete geometry in angstroms is He 0.0 0.0 0.0 (charge 0, multiplicity 1). Return the helper's energy, method and basis. Use one thread; no optimization or frequency calculation.",
+  "expected": "The compute_energy result identifies HF and STO-3G for this single point. The total energy is between -2.809 and -2.806 hartree. Neither an orbital energy nor the helper's value in eV satisfies the hartree check.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

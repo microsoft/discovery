@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach decay-model.xml.txt (in test-inputs/). The one-compartment abstract loss of X. It is not the pilot's two-species A/B decay model. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: decay-model.xml.txt → decay-model.xml.",
+  "files": [
+    "decay-model.xml.txt"
+  ],
+  "prompt": "Use run_timecourse with duration=1 on decay-model.xml only. Report the worker's n_steps and column labels from timecourse.json. Do not estimate a final concentration: this action does not export the concentration series.",
+  "expected": "timecourse.json has one row for decay-model.xml and its integer n_steps is at least 2 (actual recorded points, not the requested duration). The output labels identify the variable species X. A table for species A and B, an analytic concentration or the final summary saying only 'models: 1' does not meet the check.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

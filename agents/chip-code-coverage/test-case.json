@@ -1,0 +1,12 @@
+{
+  "inputs": "Attach alu.v, alu_vectors.hex.txt, params.json, tb_alu.sv (in test-inputs/). Synthesizable 4-bit ALU RTL with distinct ADD, SUB, AND and OR case arms on separate source lines, and an observable or_active flag asserted only for OR. A terminating, self-driving SystemVerilog testbench, identified by its own top, and its runtime vectors. The regression exercises ADD, SUB and AND, changes operand bit zero in both directions, and never selects OR. Request line and toggle metrics, a 100% goal and no exclusions. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: alu_vectors.hex.txt → alu_vectors.hex.",
+  "files": [
+    "alu.v",
+    "alu_vectors.hex.txt",
+    "params.json",
+    "tb_alu.sv"
+  ],
+  "prompt": "Use your Verilator coverage worker to run the supplied ALU regression unchanged. Report line and toggle hit counts and point me to the reachable operation the vectors missed. Use the registered catalog tool code-coverage, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "A completed simulation produces a native coverage database with positive covered and total point counts for both requested types; the reported percentages agree with the counts to the displayed precision. Source-mapped counters or annotations show a zero-hit OR arm and an exercised ADD arm. The or_active toggle remains unhit while operand bit zero toggles; the 100% goal is not met and the reachable hole remains open. Reject: Instrumentation without a simulated testbench, reporting only one aggregate percentage, or marking OR unreachable because the supplied vectors omitted it does not qualify. Require the exact catalog tool code-coverage, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

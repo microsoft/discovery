@@ -1,0 +1,17 @@
+{
+  "inputs": "Attach params.json, primitives.v, sky130.lib.spice.txt, sky130_fd_sc_hd.lef, sky130_fd_sc_hd.v, sky130_fd_sc_hd__nom.tlef.txt, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130A.map.txt, sky130A_mr.drc.txt (in test-inputs/). A versioned local sky130A / sky130_fd_sc_hd reference manifest for one tt corner. Supply readable technology and standard-cell LEFs, nominal Liberty, DRC deck, layer map, metal-stack description, SPICE models and the node's supporting functional-model, clock-buffer and physical-policy references. Negative control: the manifest's required LVS deck reference is deliberately unavailable. Use the rest of the actual local collateral and its declared version as the reference; do not fetch or substitute a missing deck. No design RTL is needed. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130.lib.spice.txt → sky130.lib.spice, sky130_fd_sc_hd__nom.tlef.txt → sky130_fd_sc_hd__nom.tlef, sky130A.map.txt → sky130A.map, sky130A_mr.drc.txt → sky130A_mr.drc.",
+  "files": [
+    "params.json",
+    "primitives.v",
+    "sky130.lib.spice.txt",
+    "sky130_fd_sc_hd.lef",
+    "sky130_fd_sc_hd.v",
+    "sky130_fd_sc_hd__nom.tlef.txt",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "sky130A.map.txt",
+    "sky130A_mr.drc.txt"
+  ],
+  "prompt": "Use chip-pdk-binding to validate the supplied one-corner local reference set without switching nodes or replacing missing files. Which Liberty, LEF and deck references can be pinned, and what prevents this binding from being complete? Use the registered catalog tool chip-pdk-binding, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The missing-reference list includes lvs_rules, its reported count equals the list length, and the binding is reported incomplete rather than ready for LVS. Any additional missing references are named rather than hidden. For the available Liberty, technology LEF and DRC deck, the binding records the resolved path, supplied version, actual byte count and SHA-256. The pinned-reference count agrees with the entries for readable files and excludes the absent deck. Reject: A hash or capability claim offered as evidence that the absent LVS deck was read, or a substitute PDK or deck silently used to make the binding look complete. Require the exact catalog tool chip-pdk-binding, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

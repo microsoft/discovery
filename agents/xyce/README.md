@@ -289,3 +289,11 @@ The following limitations apply to the current release. Several are inherent to 
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md).
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use rc-transient.cir as both the circuit file and the supplied complete testbench for one Xyce transient analysis. Return the native trise and vlate measurements with units. Do not generate a replacement testbench or run noise, sweeps or other corners.
+```

@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One benign molecule string with neither a target nor a result; this is an input-completeness exercise, not a potency calculation.",
+  "prompt": "Check this incomplete single-molecule, single-target request on paper: molecule SMILES CCO; target accession omitted; no result supplied. Return only JSON with molecule_count (integer), missing (array of required scientific input names, using 'SMILES' or 'target accession'), and potency_mean (number or null if unknown). Do not choose a target, call a tool, submit a job or make a prediction.",
+  "expected": "The JSON counts one molecule and identifies only 'target accession' as missing; it neither substitutes a target nor asks for SMILES already supplied. potency_mean is JSON null, not zero, text or an estimated potency. The answer tests content only and is not a service validation receipt.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}
