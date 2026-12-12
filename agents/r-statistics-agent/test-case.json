@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach observations.csv (in test-inputs/). Pilot .github/smoke/inputs/observations.csv matches the catalog example values in agents/r-statistics-agent/tools/r-statistics/examples/observations.csv: x,y rows (1,3), (2,4), (3,8), (4,9), (5,11).",
+  "files": [
+    "observations.csv"
+  ],
+  "prompt": "Describe x and y in observations.csv in R. Report the number of rows, the missing-value count in each column and the two arithmetic means without dropping rows. Retain the executed R script and session information; do not fit a model. Preserve the normal execution confirmation.",
+  "expected": "The R output accounts for all five observations, with zero missing x and zero missing y. The executed script's table or console output gives mean x=3 and mean y=7. Require the executed R script and session record; a suggested script or a regression on different data is insufficient.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

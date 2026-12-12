@@ -1,0 +1,10 @@
+{
+  "inputs": "Attach 1UBQ.pdb, ubq-copy.pdb (in test-inputs/). Requires the original public single-model 1UBQ ubiquitin PDB and a byte-identical copy under the second basename. Verify equality before use. Two distinct paths are necessary because the wrapper skips the reference itself.",
+  "files": [
+    "1UBQ.pdb",
+    "ubq-copy.pdb"
+  ],
+  "prompt": "Use align_structures once with ubq-copy.pdb as query and 1UBQ.pdb as the explicit reference. Return both length-normalized TM-scores and the RMSD from the actual alignment. Do not fetch other structures.",
+  "expected": "tmalign.json contains one alignment with query ubq-copy.pdb and reference 1UBQ.pdb; both native tm_scores entries parse as 1 within 0.00001. The native rmsd parses as zero within 0.001 angstrom. These values are serialized as text: empty scores, null RMSD, or an alignment count without them is not a successful self-alignment.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

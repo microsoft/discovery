@@ -122,3 +122,11 @@ regenerate; do not hand-edit generated files. Shared helper changes belong in
 the [runtime template](../../scaffolding/templates/runtime_utils.py).
 The generator references are valid in this knowledge base; after copying an
 individual folder to another catalog, maintain it there as a standalone agent.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+In one call to the registered ligandmpnn worker, exercise only its installed ligandmpnn_utils.require_files(paths) helper. Create a unique, fresh, empty temporary directory for this invocation. Pass the helper a one-element list containing missing-note.txt inside that directory; never create the file. Observe whether that call returns or raises. Catch exceptions only around the helper call, not around worker setup or import. Emit one native JSON document on stdout: its only key is validation, containing code (the actual exception class name, or null on normal return), rejected (boolean: did the helper reject the path?), and scientific_output_generated (boolean: was any scientific output produced?). Use the observed values, not a prediction. Do not read existing inputs, start a scientific operation, load a model, download anything or create any output artifact. Clean up the temporary directory. If the registered worker or helper is unavailable, report that block instead of constructing a validation result.
+```

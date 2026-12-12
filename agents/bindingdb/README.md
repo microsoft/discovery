@@ -522,3 +522,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use get_sqlite_database_stats(db_path=...) on a scratch SQLite database containing only the fixture below. Point BINDINGDB_DATABASE at the same local file before initializing the helper; never open the default database or download data. Create table bindings with these eight TEXT columns in order: UniProt (SwissProt) Primary ID of Target Chain 1; BindingDB Ligand Name; Kd (nM); Ki (nM); IC50 (nM); kon (M-1-s-1); koff (s-1); PDB ID(s) for Ligand-Target Complex. Insert these rows unchanged (null means SQL NULL): [["row-A","entry-x","2",null,"",null,null,null],["row-A","entry-y",null,"3",null,null,null,""],[null,"entry-x","",null,"5","1",null,null]]. Return only the native count dictionary.
+```

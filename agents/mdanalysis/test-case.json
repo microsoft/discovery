@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach water.xyz (in test-inputs/). Pilot .github/smoke/inputs/water.xyz is one O,H,H frame, with hydrogens at y=+/-0.757 angstrom. An explicit topology goes directly to MDAnalysis Universe: XYZ is not in the wrapper's directory auto-discovery patterns, and its default protein selection would be empty.",
+  "files": [
+    "water.xyz"
+  ],
+  "prompt": "Use analyze_trajectory with topology explicitly set to water.xyz, selection all and no separate trajectory. From trajectory_metrics.json report the frame count, mass-weighted radius of gyration and fitted RMSD to the first frame, in angstroms. Do not simulate additional frames.",
+  "expected": "The native rgyr array contains exactly one value between 0.313 and 0.314 angstrom. This follows from the three supplied coordinates relative to the centre of mass, not the geometric centroid. There is exactly one RMSD row. Its frame index is zero and its fitted RMSD (third column, not the frame time) is within 0.00001 angstrom of zero.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

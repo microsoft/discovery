@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach counter16.v (in test-inputs/). Use the pilot's .github/smoke/inputs/counter16.v and the tool's SKY130 Liberty library. No other Verilog input is a fallback.",
+  "files": [
+    "counter16.v"
+  ],
+  "prompt": "Synthesize counter16.v once with counter16 as the top module and sky130 as the PDK. Return the mapped netlist and the synthesis report for that input. No timing, simulation or additional design is requested.",
+  "expected": "The resolved source is counter16.v. The synthesis report identifies top counter16 and sky130, and its final mapped statistics show a positive cell count. The nonempty counter16_netlist.v retains the 16-bit count output and contains clocked SKY130 standard cells. A copied RTL file, the shell's fallback to a different source, or a successful Yosys version check is insufficient.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

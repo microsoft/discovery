@@ -68,3 +68,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Check build_model with only its input and output directories specified and with no alignment, target or template parameters. Report the specific prerequisite diagnostic and stop. Do not supply defaults, request a license, retrieve a template or build a model.
+```

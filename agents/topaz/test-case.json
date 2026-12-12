@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One seeded 96 by 96 image of artificial Gaussian spots and the detector already present in the source worker. Worker-provisioned prerequisite, not an attachment. Confirm the specified fixture and runtime are present on the target; if absent, hold. Do not download or substitute inputs or models.",
+  "prompt": "Use the installed Topaz detector on the synthetic spot image. Report native GPU scores and return its score map and the selected spot coordinates.",
+  "expected": "Native scoring ran on CUDA and returned a finite, spatially varying 96 by 96 logit map. At least one scored maximum was found; the same-run image, score map and coordinate table are present. Reject: Detecting the artificial spots by an alternate image filter or returning coordinates without the native score field is insufficient. Require this worker invocation, its uniquely paired native result and the underlying measurements or artifacts requested above. The named checks must be booleans in the fresh worker document. Prior author-reported checks are expectations, not observations here.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

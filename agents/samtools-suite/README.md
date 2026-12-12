@@ -66,3 +66,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Run process_alignments for one-read.sam and report the total and mapped counts from its flagstat output. Just the flagstat counts for now.
+```

@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach hydrogen-pair.xyz (in test-inputs/). The only file in the input directory must be a two-atom XYZ file, not a PDB file.",
+  "files": [
+    "hydrogen-pair.xyz"
+  ],
+  "prompt": "Check the directory containing only hydrogen-pair.xyz with PLIP's profile_interactions input check. Pass the directory, not the file path. Report the diagnostic for the supplied format; do not convert the file, download a complex or invent contacts.",
+  "expected": "Confirm the XYZ file was actually present in the directory and the PLIP wrapper emitted 'no pdb files found' for it. The check stops before the PLIP executable; there is no interaction report or contact count. An absent mount, a crashed worker or a claimed count of zero is not the intended rejection.",
+  "evidence": "Response-only task: inspect the final answer against each expected item."
+}

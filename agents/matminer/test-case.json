@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach simple-compositions.txt (in test-inputs/). contains NaCl then SiO2, one formula per line with no header. The worker exposes only the first ten labeled features, alongside the full count.",
+  "files": [
+    "simple-compositions.txt"
+  ],
+  "prompt": "Featurize both formulas in simple-compositions.txt with the worker's Magpie preset. From features.json report the full descriptor count and the minimum and maximum atomic numbers for each formula. Use the element Number features, not the Mendeleev numbers. Do not rank materials.",
+  "expected": "There are two non-error rows in input order, with the same positive full n_features, greater than the ten features shown per row. The reported minimum and maximum Number features are 11 and 17 for NaCl, and 8 and 14 for SiO2. A formula echo or a descriptor count without the contrasting element values is insufficient.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

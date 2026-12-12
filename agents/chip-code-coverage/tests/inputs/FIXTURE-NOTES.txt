@@ -1,5 +1,0 @@
-READY-WITH-ASSUMPTION
-Files: params.json, alu.v (4-bit ALU; ADD/SUB/AND/OR arms on separate lines; or_active set only in OR arm), tb_alu.sv (self-driving, self-checking, $finish; top tb_alu), alu_vectors.hex (7 vectors {op,a,b}: ADD/SUB/AND only, a[0] and b[0] toggle 0->1->0; OR never selected).
-params.json: scenario measure_coverage, top alu, tb_top tb_alu, rtl_files [/input/alu.v, /input/tb_alu.sv], types [line, toggle], goal_percent 100, no exclusions key.
-Schema source: code_coverage_utils._SCENARIOS/_measure/_measure_verilog_binary (verilator --exe --build --timing, tb_top harness).
-Assumption: tb reads vectors via absolute $readmemh("/input/alu_vectors.hex") because the run cwd is the worker workdir.

@@ -329,3 +329,11 @@ third-party components keep their own licenses (see below).
 This project welcomes contributions and suggestions. Please see the catalog's
 [CONTRIBUTING guidelines](https://github.com/microsoft/discovery/blob/main/CONTRIBUTING.md)
 for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use independent_kinetic_energy only. Velocities are [[1,0,0],[0,3,0],[0,0,2]], masses [2,2,1], graph_indices [2,0,2], num_graphs 3. Return the numeric result vector in graph-index order, in the supplied units. Do not load a checkpoint or start dynamics.
+```

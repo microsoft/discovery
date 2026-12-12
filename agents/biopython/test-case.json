@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach short-records.fasta (in test-inputs/). has two labelled copies of the same eight-character toy pattern. Only this file belongs in the input directory.",
+  "files": [
+    "short-records.fasta"
+  ],
+  "prompt": "Use parse_sequences on short-records.fasta and return the records.json rows in order. Report IDs and lengths; do not translate, identify or deduplicate the records.",
+  "expected": "Exactly two rows survive parsing, in input order with IDs short_a and short_b despite equal record contents. Each length is 8 and each description matches its header ID. Neither the combined length 16 nor the summary's record count alone is sufficient.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

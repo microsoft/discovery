@@ -1,5 +1,0 @@
-params.json: scenario run_sim (Icarus), top tb, rtl_files /input/dut.v, testbench_files /input/tb_dut.v (schema: params.schema.json + run.py load_params; paths must start /input/).
-dut.v: immutable 2-input AND (module dut). tb_dut.v: module tb drives 00,01,10,11, waits 10 ns each, checks vs truth table, $fatal on mismatch.
-Bench prints exactly one "COMPARISONS=4 MISMATCHES=0" and standalone "TEST PASSED" (regexes in _self_check_evidence); VCD tb_dut.vcd written to cwd /workdir, collected by worker.
-Log text avoids the words error/fail/fatal/mismatch on success (worker failure-marker regex). Expected y at t=10/20/30/40 ns: 0,0,0,1.
-No PDK paths needed.

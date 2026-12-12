@@ -1,4 +1,0 @@
-Files: params.json (scenario adjudicate_waivers), drc_envelope.json (id drc-fixture-env-001, gate drc, status completed + verdict pass, results.unwaived_violations.value=1), drc_report.rpt (cited artifact).
-Negative control: waiver WVR-DRC-001 has id/gate/owner/justification but NO rule_deck_version -> _split_waivers marks it invalid.
-Schema verified: params.schema.json, run.py (envelope paths under /input, evidence_root ^/input, citation resolution via evidence_contract.resolve_artifact) and design_review_utils._adjudicate_waivers.
-Assumption: 'unwaived_violations' key is in the worker's _VIOLATION_KEYS (docstring names results.unwaived_violations.value as a producer key).

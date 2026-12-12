@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach fixture.cif (in test-inputs/). Attached as fixture.cif: A synthetic mmCIF data block with two numeric refinement tags and the unknown-value marker for R-free. No atom records or real deposition are involved.",
+  "files": [
+    "fixture.cif"
+  ],
+  "prompt": "Pull the resolution and the two refinement R factors (R-work and R-free) from the attached fixture.cif metadata. Keep missing values as missing.",
+  "expected": "The native metrics dictionary gives numeric resolution 2.4 angstroms and r_work=0.19. r_free is JSON null, not zero, a copy of r_work or the literal question mark. An all-null result caused by a missing parser fails the two numeric controls.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

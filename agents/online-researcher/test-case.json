@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One public metrology question. Requires the catalog's permitted web_search and a BIPM source that states the SI definition; no private search terms or local files.",
+  "prompt": "Use one web search limited to BIPM's official SI reference to verify the defining value of the speed of light in vacuum. Return the value, unit and official citation. No broad literature review, full-text download or other sources. If the source cannot be verified, say so.",
+  "expected": "The cited BIPM material in the search result supports exactly 299792458 metres per second in vacuum; the answer distinguishes a fixed defining value from an experimental estimate. The cited title and official locator identify that source. A correct number from memory, an unrelated search hit or a third-party citation does not demonstrate source verification.",
+  "evidence": "Response-only task: inspect the final answer against each expected item."
+}

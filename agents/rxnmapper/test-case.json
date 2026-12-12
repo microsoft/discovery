@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Required UTF-8 text file: CCO>>CCO followed by a newline. This is an identity mapping of ethanol, not a synthetic transformation. Not shipped in the catalog: identity.rsmi (file type .rsmi is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "prompt": "Use map_reactions once on identity.rsmi. Its entire content is the single line CCO>>CCO. Return the native mapped record and confidence, without proposing a reaction route, reagents or conditions.",
+  "expected": "mapped_reactions.json contains one mapped_rxn with three distinct positive atom-map numbers per side. Each number refers to the same element on both sides and the carbon-carbon-oxygen connectivity is unchanged; numbering order may vary. The associated confidence is finite and between 0 and 1. An unmapped echo, confidence alone or just a processed-reaction count is not a mapping.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

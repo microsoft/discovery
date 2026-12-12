@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One public RCSB entry, the catalog's 1UBQ example. The helper retrieves core entry metadata and projects the experimental method and refinement resolution; no PDB file is an input.",
+  "prompt": "Use get_structure_info once for PDB entry 1UBQ. Return its identifier, experimental method and reported resolution in angstroms. Metadata only: no coordinates, sequences, ligand search or analysis. If the permitted lookup is unavailable, report it without substituting remembered values.",
+  "expected": "The native information dictionary identifies 1UBQ and gives the experimental method X-RAY DIFFRACTION for that entry. Its reported numeric resolution is 1.8 angstroms. The helper can return the requested ID even on lookup failure; N/A measurements or the identifier by itself are insufficient.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

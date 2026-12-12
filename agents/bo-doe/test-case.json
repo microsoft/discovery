@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Two continuous linear factors, no constraints, no observed responses. Distances in the diagnostics are in unit-box coordinates, not the original drawing units.",
+  "prompt": "Construct a two-factor box using make_space with horizontal=[0,4] and vertical=[10,14]. Run doe_full_factorial with levels=2 and center_points=0, then design_diagnostics on that array. Report the native diagnostics and the four coordinates. Do not fit a surrogate, optimize or perform an experiment.",
+  "expected": "There are four runs and two factors: the design has exactly (0,10), (0,14), (4,10), (4,14), with no center or duplicate. The diagnostic min_pairwise_distance is 1 in unit coordinates and feasible_fraction is 1. A raw distance of 4 or merely echoing the requested levels is not the diagnostic.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

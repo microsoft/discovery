@@ -1,9 +1,0 @@
-{
-  "items": [
-    {
-      "id": "VP-FIFO-001",
-      "title": "FIFO push/pop interface and full/empty flags",
-      "description": "Push until full asserts; pop until empty asserts; no push accepted when full, no pop when empty."
-    }
-  ]
-}

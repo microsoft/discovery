@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. A benign alcohol string and a malformed string with an unclosed ring; the helper returns a pair of lists, not a named validation-code object.",
+  "prompt": "Use validate_smiles_list only, on the two literal entries CCO and C1CC, in that order. Return the helper's accepted and rejected lists without repairing either entry. Do not load a prediction checkpoint, suggest precursors or plan a route.",
+  "expected": "The validator's accepted list contains only CCO; its rejected list contains only the unchanged C1CC. The positive control must parse. Rejecting everything because the parser is missing, silently repairing the malformed entry, or generating a prediction is not success.",
+  "evidence": "Response-only task: inspect the final answer against each expected item."
+}

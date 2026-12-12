@@ -1,5 +1,0 @@
-READY
-Files: params.json, four_bar.gds (366 B, SHA-256 eecade8270948daec0fadae777c7cfb3aaa03c769da800f07f8f2f440d5e0694; top TOP, unit 1 um, dbu 0.001 um; layer 68/20 boxes from capability_check.py: wide bar (0,0)-(5,0.5), 0.05 um sliver (0,2)-(5,2.05), bars (0,4)-(5,4.5) and (0,4.55)-(5,5.05) with 0.05 um gap).
-params.json: scenario litho_hotspot, layout /input/four_bar.gds, pdk_binding.litho_decks.layers [{layer 68, datatype 20, rules {min_width 0.10, min_space 0.10}}] - test-binding control limits, not foundry rules.
-Schema source: dfm_utils._litho + layout_geometry.screen_litho_patterns; generated with gdstk 0.9.x locally.
-Expected: one width hotspot (sliver), one space hotspot (gap); notch/isolated not checked; aerial/resist/OPC out of scope.

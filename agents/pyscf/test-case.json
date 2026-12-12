@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach hydrogen-pair.xyz (in test-inputs/). two neutral hydrogen atoms at (0,0,0) and (0,0,0.74) angstroms; no other XYZ files.",
+  "files": [
+    "hydrogen-pair.xyz"
+  ],
+  "prompt": "Run one restricted Hartree-Fock single point with the sto-3g basis on hydrogen-pair.xyz. Return the molecule's convergence flag and total energy in hartrees from the SCF result. No geometry optimization.",
+  "expected": "The hydrogen-pair.xyz row in scf_energies.json records converged=true. Its energy is between -1.12 and -1.11 hartree. A nonconverged number, a water calculation or a count of processed molecules is not a pass.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

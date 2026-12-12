@@ -1,5 +1,0 @@
-READY
-Files: params.json, gate.sv (capability_check.py negative control verbatim: module gate, 3-bit y initialised 0, sync clear on !rst_n, increments to saturate at 5, immediate clocked assertion p_fails: assert (y <= 3'd3) when rst_n).
-params.json: scenario prove, top gate, rtl_files [/input/gate.sv], depth 30, mode bmc.
-Schema source: formal_verification_utils.dispatch/_prove/_stage_rtl, capability_check.py DESIGN/FAILS.
-Expected: DONE (FAIL); counterexample shows y reaching 4 at step ~4 with rst_n held high.

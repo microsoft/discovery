@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. has two separately titled synthetic spectra with the same three nonzero peaks. It is one file, not one spectrum. Not shipped in the catalog: identical-peaks.mgf (file type .mgf is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "prompt": "Use compare_spectra on identical-peaks.mgf only. Return the spectrum count and the cosine similarity matrix from similarity.json. Compare the two records with each other; do not identify either spectrum.",
+  "expected": "The native result has n_spectra=2 and a two-by-two matrix, with all four entries within 0.000001 of one. In particular both off-diagonal entries compare distinct records. A list of self-scores, just the diagonal or the processed-file count does not establish the cross-comparison.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

@@ -143,3 +143,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Claim decomposition only: 'A bookmark comprising a card and a ribbon attached to the card, wherein the ribbon is blue.' Identify the preamble, transition, body limitations and the parent of the wherein constraint. Ask for confirmation and stop. Do not search, cite patents, draft amendments or give a legal opinion.
+```

@@ -514,3 +514,11 @@ See [contribution rules](CONTRIBUTING.md), [security](SECURITY.md),
 existing agents, project-wide instructions, and operator state.
 The MIT source license does not relicense dependencies; the catalog's
 MIT AND BSD-3-Clause summary is not an exhaustive image-license inventory.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Lint this thermal case bundle exactly as written: {"name":"plate-note"}. Report whether it can be used as supplied. Do not fill in omitted data, prepare a run, confirm assumptions or solve anything.
+```

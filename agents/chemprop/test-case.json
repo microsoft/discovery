@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Four paired observations; exactly one residual has magnitude four. Retain both zero-valued observations.",
+  "prompt": "Use compute_metrics with task_type='regression', y_true=[0,0,4,4] and y_pred=[0,0,4,8]. Return the helper's metric dictionary. These are synthetic unitless readings, not molecule data. Do not train a model, load a checkpoint or make predictions.",
+  "expected": "The helper returns mse=4 and rmse=2, not the unnormalized sum of squared residuals (16). mae=1 and r2=0: the squared residual sum equals the total sum of squares about the observed mean. A fit score from training on these values is not this evaluation.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

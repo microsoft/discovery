@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. A month-only value, a valid leap day, an impossible leap day and a missing value. No study identifiers or personal data.",
+  "prompt": "Apply parse_clinical_trial_date with its default fallback to these four metadata values, in order: [\"2024-02\",\"2024-02-29\",\"2023-02-29\",null]. Return the four parser strings as one JSON array. Do not search for trials or interpret these as patient or study dates.",
+  "expected": "The month normalizes to 2024-02-01 and the valid leap day stays 2024-02-29. The impossible date and null each produce the helper's sort sentinel 9999-12-31; it is not an observed date. Rolling the invalid day into March is incorrect.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

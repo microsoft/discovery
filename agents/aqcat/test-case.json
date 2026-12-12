@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. A paper budget for three distinct bulk-facet-adsorbate combinations; placements belong to a combination. No job IDs, connection or account data.",
+  "prompt": "Budget arithmetic only; no tools or submission. A proposed AQCat comparison uses water on three separate copper facets, with five placements per facet and one final aqcat_compare. Using the catalog billing convention, return one JSON object only: jobs (integer), placements_total (integer), total_RU (integer), comparison_RU (integer). Do not estimate an adsorption energy.",
+  "expected": "The answer distinguishes three planned jobs from fifteen planned placements; it does not count each placement as a separately billed job. Total cost is 3 RU and the comparison adds 0 RU. Grade the four numeric JSON fields as plan content only, not as a quote, a balance or evidence of execution.",
+  "evidence": "Response-only task: inspect the final answer against each expected item."
+}

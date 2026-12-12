@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Elemental silicon formula lookup from the 790ff1d curated case. Requires preconfigured, authorized Materials Project access. No credential is an input and no specific ordering or winning material ID is assumed.",
+  "prompt": "Use query_materials once with the formula Si. Report the material ID and formula of the first returned row in materials.json; do not rank polymorphs or request structures. If authorized service access is unavailable, stop without supplying a remembered ID.",
+  "expected": "The first returned summary row identifies elemental Si and includes a nonempty Materials Project material identifier for that row. Verify the reported ID against the response, not the submitted formula. The worker projects formula_pretty to formula in materials.json. An empty result, a hits count or an ID from a different record is not a match.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

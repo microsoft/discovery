@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. abstract first-order loss of X in a unit compartment, initial concentration 1 and rate constant 1. No biological system is specified. Not shipped in the catalog: decay-model.xml (file type .xml is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "prompt": "Simulate decay-model.xml from time 0 to time 1 with 11 output points. Report the final time and concentration of X, with the column labels from the simulation result. Use the supplied model unchanged.",
+  "expected": "The decay-model.xml row in simulation.json identifies time and species X in column order and the final time is 1. The final concentration is within 0.001 of exp(-1). A quoted analytic prediction, the starting concentration or a final row from the pilot's different Antimony model is not the requested trajectory result.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

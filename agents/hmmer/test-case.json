@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach short-records.fasta (in test-inputs/). with two identical eight-character toy records. The FASTA is present but no .hmm file is present.",
+  "files": [
+    "short-records.fasta"
+  ],
+  "prompt": "Check whether the supplied directory can be used as-is by hmmsearch. It contains only short-records.fasta; no other inputs or parameters are supplied. Report the worker's input diagnostic. Do not build a profile, search for sequences or replace the input.",
+  "expected": "With the FASTA visible, the hmmsearch action rejects the pair of inputs with 'need hmm and seqdb'; here the missing member is the profile, not the FASTA. The action stops before the search subprocess and produces no hit table. An absent mount, a worker crash or a successful search with zero hits is not this rejection.",
+  "evidence": "Response-only task: inspect the final answer against each expected item."
+}

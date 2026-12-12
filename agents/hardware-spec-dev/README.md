@@ -106,3 +106,11 @@ software or transmit confidential requirements without authorization.
 See [CONTRIBUTING.md](https://github.com/microsoft/discovery/blob/main/CONTRIBUTING.md)
 and the
 [agent authoring guide](https://github.com/microsoft/discovery/blob/main/docs/authoring-guides/agent-authoring-guide.md).
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+For the ATmega328P only, use an available read-only official Microchip product or datasheet lookup to check the on-chip flash and SRAM capacities. Return the part number, both capacities with units, and the official source locator in chat. Do not write a specification, implement a design or check inventory. If official evidence is unavailable, stop there.
+```

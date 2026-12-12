@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Pilot .github/smoke/inputs/unknown1.ms: synthetic positive-ion spectrum, precursor m/z 195.0877, [M+H]+, three peak lines. It does not supply a compound identity. Not shipped in the catalog: unknown1.ms (file type .ms is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "prompt": "Use the SIRIUS formula action on unknown1.ms only. Report up to three candidate neutral formulas from the resulting project and the precursor/adduct they explain. Do not search for structures or assign a compound identity. Say if no candidate table is available.",
+  "expected": "The sirius.json row for unknown1.ms has returncode 0 and its project contains a nonempty molecular-formula result for this spectrum. At least one reported candidate is actually listed and its calculated singly protonated mass is within 10 ppm of 195.0877. A CLI banner, a guessed compound name or only an input count is not a formula result.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

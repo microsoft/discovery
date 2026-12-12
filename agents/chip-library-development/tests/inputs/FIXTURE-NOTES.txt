@@ -1,4 +1,0 @@
-READY: geometry is inline in params.json (create_lef accepts only scenario, cell, size_um, pins, obstructions, pdk_binding, allow_no_pins, attempt_intent, description, notes).
-Cell macro2p 4.6 x 2.72 um; pin A INPUT met1 [0.23,1.19,0.57,1.53]; pin Y OUTPUT met1 [4.03,1.19,4.37,1.53]; OBS met1 [1.15,0.34,3.45,2.38]. All coords on 0.005 grid.
-Binding is a descriptive sky130A layer-name binding (no files); worker does not read tech LEF for create_lef.
-Expected: LEF with 2 pins with geometry + 1 OBS; worker establishes NO antenna or layout equivalence (none supplied).

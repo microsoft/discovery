@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. The approved eight-network ANI-2x ensemble and the worker's three-atom neutral water fixture. Worker-provisioned prerequisite, not an attachment. Confirm the specified fixture and runtime are present on the target; if absent, hold. Do not download or substitute inputs or models.",
+  "prompt": "Evaluate the installed TorchANI ensemble on its water fixture on CUDA. Report native energy and forces with units and compare the force to the fixture's finite-difference derivative.",
+  "expected": "The provisioned ensemble identity and model GPU residency are evidenced; the finite energy in hartree satisfies the fixture's unit check. The three atoms have a finite 3 by 3 force array in hartree/angstrom; the native finite-difference check passes with the measured error retained. Reject: A CPU estimate, a different model, or missing units does not establish this case. Require this worker invocation, its uniquely paired native result and the underlying measurements or artifacts requested above. The named checks must be booleans in the fresh worker document. Prior author-reported checks are expectations, not observations here.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

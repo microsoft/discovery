@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach alcohol-example.smi (in test-inputs/). unchanged: CCO and no title or CSV header.",
+  "files": [
+    "alcohol-example.smi"
+  ],
+  "prompt": "Compute the 2D Mordred descriptors for the single record in alcohol-example.smi. From descriptors.json report the SMILES, descriptor count and MW value. Do not generate geometry or score alternatives.",
+  "expected": "There is one CCO row with a positive n_descriptors from the 2D calculator, not just a count of processed molecules. The row's numeric MW is between 46.03 and 46.08 daltons for ethanol. A null MW, an empty result or the SMILES alone is insufficient.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values. Automatic answer check (case-insensitive regular expression): n_?\\{?\\\\?m?a?t?h?r?m?\\{?descriptors\\}?\\}?\\s*=\\s*[1-9]|descriptor count[^\\n]*[1-9]"
+}

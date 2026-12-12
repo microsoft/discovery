@@ -1,4 +1,0 @@
-params.json only: scenario "interconnect" (soc_integration_utils._interconnect); blocks[] each with name + interfaces[{name,width,role,protocol,clock_domain}] (full form read by _iface_endpoints).
-cpu: mem AXI4 initiator, cfg APB initiator; dma: mem AXI4 initiator, cfg APB target; mem_ctrl: mem AXI4 target. All 32-bit, clock_domain sys -> 2 interfaces, 5 endpoints.
-Expected classification (endpoint-role counts): mem 2 init/1 target -> crossbar_or_noc; cfg 1/1 -> point_to_point.
-pdk_binding is a dict passed through to the envelope only (worker does not read PDK files in this scenario). No in-container paths used.

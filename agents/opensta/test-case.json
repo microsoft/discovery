@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach counter2_sky130_netlist.v (in test-inputs/). Pilot .github/smoke/inputs/counter2_sky130_netlist.v is the gate-level counter2 module with u_ff0 and u_ff1. Use the bundled SKY130 HD typical Liberty and no supplied SDC.",
+  "files": [
+    "counter2_sky130_netlist.v"
+  ],
+  "prompt": "Analyze only counter2_sky130_netlist.v with OpenSTA, the sky130 library and an auto-generated 10 ns clock constraint on clk. Return the constrained setup and hold worst slacks with units and identify a clocked path from the report. No resynthesis, optimization or netlist edits.",
+  "expected": "The actual analysis links counter2, reads the SKY130 HD library, and constrains clk to 10 ns. A reported register-to-register path must identify flip-flops from this netlist rather than an example design. Both Setup (max) and Hold (min) worst slacks in the native log are finite numbers in ns; each matches its formatted report value within 0.0001 ns. The sign determines MET or VIOLATED, not whether the measurement is valid. No-path text, placeholders or a clock-constraint echo do not pass.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

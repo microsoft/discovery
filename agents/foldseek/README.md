@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Check the structure_search input directory containing only water.xyz. Pass the directory, not the individual file, and leave target_dir unset. Report the worker's exact input diagnostic. Do not convert the XYZ, supply a query or target, or perform a structure search or alignment.
+```

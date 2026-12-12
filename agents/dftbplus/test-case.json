@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach water.xyz (in test-inputs/). Use only pilot .github/smoke/inputs/water.xyz (three Cartesian sites). Do not include the separate dftb_in.hsd from the pilot inputs folder.",
+  "files": [
+    "water.xyz"
+  ],
+  "prompt": "Check whether run_dftb accepts the directory containing only water.xyz as supplied. Use that directory as input_directory and an empty output_directory. Do not write an HSD deck, obtain parameter files or run the solver.",
+  "expected": "With water.xyz present, the action reports 'dftb_in.hsd not found in input directory' and returns false (CLI exit 1). This is not a missing-Slater-Koster-file error. The action stops before copying water.xyz or starting dftb+; neither a copy of water.xyz nor detailed.out appears in the fresh output directory. A generic failed job does not demonstrate the required-deck check.",
+  "evidence": "Response-only task: inspect the final answer against each expected item."
+}
