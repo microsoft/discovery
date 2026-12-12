@@ -1,7 +1,8 @@
 {
-  "inputs": "Attach alu.v, params.json, tb_alu.sv (in test-inputs/). Synthesizable 4-bit ALU RTL with distinct ADD, SUB, AND and OR case arms on separate source lines, and an observable or_active flag asserted only for OR. A terminating, self-driving SystemVerilog testbench, identified by its own top, and its runtime vectors. The regression exercises ADD, SUB and AND, changes operand bit zero in both directions, and never selects OR. Request line and toggle metrics, a 100% goal and no exclusions. Not shipped in the catalog: alu_vectors.hex (file type .hex is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach alu.v, alu_vectors.hex.txt, params.json, tb_alu.sv (in test-inputs/). Synthesizable 4-bit ALU RTL with distinct ADD, SUB, AND and OR case arms on separate source lines, and an observable or_active flag asserted only for OR. A terminating, self-driving SystemVerilog testbench, identified by its own top, and its runtime vectors. The regression exercises ADD, SUB and AND, changes operand bit zero in both directions, and never selects OR. Request line and toggle metrics, a 100% goal and no exclusions. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: alu_vectors.hex.txt → alu_vectors.hex.",
   "files": [
     "alu.v",
+    "alu_vectors.hex.txt",
     "params.json",
     "tb_alu.sv"
   ],

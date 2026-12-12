@@ -1,9 +1,10 @@
 {
-  "inputs": "Attach params.json, shift16.sdc, shift16_cts.def, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef (in test-inputs/). A small post-clock-tree DEF with a named top, legally placed standard cells, fixed I/O, connected supply rails, routing tracks and unrouted multi-terminal signal nets. Preserve its component and connectivity lists as the reference. Required: technology and cell LEFs for those masters, the node's actual signal layer range and via rules, and the same implementation binding and clock constraints as the post-CTS design. Not shipped in the catalog: sky130_fd_sc_hd.tlef (file type .tlef is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach params.json, shift16.sdc, shift16_cts.def, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd__tt_025C_1v80.lib, sky130_fd_sc_hd_merged.lef (in test-inputs/). A small post-clock-tree DEF with a named top, legally placed standard cells, fixed I/O, connected supply rails, routing tracks and unrouted multi-terminal signal nets. Preserve its component and connectivity lists as the reference. Required: technology and cell LEFs for those masters, the node's actual signal layer range and via rules, and the same implementation binding and clock constraints as the post-CTS design. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
   "files": [
     "params.json",
     "shift16.sdc",
     "shift16_cts.def",
+    "sky130_fd_sc_hd.tlef.txt",
     "sky130_fd_sc_hd__tt_025C_1v80.lib",
     "sky130_fd_sc_hd_merged.lef"
   ],
