@@ -55,14 +55,15 @@ def quote(value):
     return '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
-def render(folder):
+def render(folder, root=None):
+    root = root or ROOT  # the repo root the build-context paths are written relative to
     spec = yaml.safe_load((folder / 'agent.yaml').read_text('utf-8')) or {}
     name = str(spec.get('name') or folder.name)
     rows = []
     for tool in sorted(folder.glob('tools/*/Dockerfile')):
         doc = yaml.safe_load((tool.parent / 'tool.yaml').read_text('utf-8')) if (tool.parent / 'tool.yaml').is_file() else {}
         tag = str((doc or {}).get('name') or tool.parent.name).lower()
-        rows.append(f'| `{tag}:latest` | `{tool.parent.relative_to(ROOT).as_posix()}` |')
+        rows.append(f'| `{tag}:latest` | `{tool.parent.relative_to(root).as_posix()}` |')
     front = ['---', f'name: {quote(name)}', f'description: {quote(one_line(spec.get("description")))}',
              f'argument-hint: {quote(f"Query or input for the {name} agent")}', 'user-invocable: true', '---']
     body = (PREAMBLE.format(rows='\n'.join(rows)) if rows else '') + str(spec.get('instructions') or '').rstrip() + '\n'
