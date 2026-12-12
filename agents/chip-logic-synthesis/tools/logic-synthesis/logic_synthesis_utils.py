@@ -555,10 +555,20 @@ def _yosys_version():
 def _stage_rtl(params):
     """Return a list of RTL file paths under the work dir (Verilog and/or VHDL)."""
     files = []
-    if params.get("rtl"):
+    rtl = params.get("rtl")
+    # 'rtl' is inline source text, but agents sometimes pass file paths there instead.
+    # Treat a list, or a single string naming an existing file, as rtl_files.
+    if isinstance(rtl, list):
+        params.setdefault("rtl_files", [])
+        params["rtl_files"] = list(params["rtl_files"]) + [str(x) for x in rtl]
+        rtl = None
+    elif isinstance(rtl, str) and "\n" not in rtl and len(rtl) < 4096 and os.path.isfile(rtl):
+        params["rtl_files"] = list(params.get("rtl_files", [])) + [rtl]
+        rtl = None
+    if rtl:
         p = os.path.join(_WORK_DIR, "design.v")
         with open(p, "w") as f:
-            f.write(params["rtl"])
+            f.write(rtl)
         files.append(p)
     for rf in params.get("rtl_files", []):
         if os.path.exists(rf):

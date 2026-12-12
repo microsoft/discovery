@@ -1,0 +1,12 @@
+{
+  "inputs": "Attach dont_use.txt, mux2_reg.v, params.json, sky130_fd_sc_hd__tt_025C_1v80.lib (in test-inputs/). Synthesizable single-clock Verilog for a registered two-input mux, with the top module named and its registered output observable. Required: the sky130A binding, sky130_fd_sc_hd Liberty for the bound slow setup corner (ss_100C_1v60), and the caller's explicit don't-use list. The mapping target is 100 MHz; no area budget, post-route parasitics or signoff timing evidence is supplied.",
+  "files": [
+    "dont_use.txt",
+    "mux2_reg.v",
+    "params.json",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib"
+  ],
+  "prompt": "Map the supplied registered mux with chip-logic-synthesis at the bound slow corner using a 100 MHz target. Report mapped cell count, library area and any prohibited cells, keeping the mapping result separate from timing or area acceptance. Use the registered catalog tool chip-logic-synthesis, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The mapped netlist contains the requested top and library instances; cell_count is a positive integer and cell_area is positive in square micrometres, both traceable to the final mapped Yosys stat report, not the generic pre-map stat. The recorded Liberty and corner match the supplied slow view; the explicit 100 MHz target corresponds to a 10 ns period. The don't-use count agrees with the prohibited masters found in the emitted netlist. ABC timing, if available, is labelled a pre-layout estimate, not an SDC-based STA measurement. If the acceptance evidence has blocking misalignment, the report retains the native mapping verdict and the reconciled not_assessable result; mapping failure remains failure. Reject: A 100 MHz closure claim based on the requested target or estimated slack, an invented area threshold, or an acceptance claim inherited from the historically acceptance-blocked workload. Require the exact catalog tool chip-logic-synthesis, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

@@ -70,6 +70,23 @@ def _clean_arg(arg):
                .replace("\u2018", "'").replace("\u2019", "'"))
 
 
+def _bridge_mounts():
+    """Agents sometimes mount data at /app/input and /app/outputs instead of /input and /output.
+    Point the standard paths at those mounts so params are found and results are kept."""
+    for alt, std in (("/app/input", "/input"), ("/app/outputs", "/output")):
+        try:
+            if not os.path.isdir(alt) or os.path.islink(std):
+                continue
+            if os.path.isdir(std):
+                if os.listdir(std):
+                    continue  # the standard path is in use; leave it
+                os.rmdir(std)
+            os.symlink(alt, std)
+            log(f"Using {alt} as {std}")
+        except OSError as e:
+            log(f"Could not map {alt} to {std}: {e}")
+
+
 def _find_params_file():
     for path in ("/input/input.json", "/input/params.json",
                  "/input/parameters.json", "/input/tool_input.json"):
@@ -154,6 +171,7 @@ def _fail_closed(error, params=None):
 
 def main():
     log("=== CHIP SOC-INTEGRATION RUN.PY STARTING ===")
+    _bridge_mounts()
     if len(sys.argv) > 1:
         arg = _clean_arg(sys.argv[1].strip())
         if arg.startswith("{"):
