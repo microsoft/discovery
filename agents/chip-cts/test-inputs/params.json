@@ -1,0 +1,41 @@
+{
+  "scenario": "cts",
+  "top": "shift16",
+  "def_file": "/input/shift16_placed.def",
+  "sdc": "/input/shift16.sdc",
+  "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+  "cell_lef": [
+    "/input/sky130_fd_sc_hd_merged.lef"
+  ],
+  "liberty": [
+    "/input/sky130_fd_sc_hd__tt_025C_1v80.lib"
+  ],
+  "clock_buffer": [
+    "sky130_fd_sc_hd__clkbuf_4",
+    "sky130_fd_sc_hd__clkbuf_8",
+    "sky130_fd_sc_hd__clkbuf_16"
+  ],
+  "wire_rc_signal_layer": "met1",
+  "wire_rc_clock_layer": "met3",
+  "pdk_binding": {
+    "pdk": "sky130A",
+    "stdcell_library": "sky130_fd_sc_hd",
+    "corner": "tt_025C_1v80",
+    "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+    "cell_lef": [
+      "/input/sky130_fd_sc_hd_merged.lef"
+    ],
+    "liberty": [
+      "/input/sky130_fd_sc_hd__tt_025C_1v80.lib"
+    ],
+    "clock_buffers": [
+      "sky130_fd_sc_hd__clkbuf_4",
+      "sky130_fd_sc_hd__clkbuf_8",
+      "sky130_fd_sc_hd__clkbuf_16"
+    ],
+    "routing_layers": {
+      "wire_rc_signal_layer": "met1",
+      "wire_rc_clock_layer": "met3"
+    }
+  }
+}
