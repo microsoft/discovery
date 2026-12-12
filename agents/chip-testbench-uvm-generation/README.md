@@ -106,3 +106,11 @@ This agent is part of the verification cluster (Testbench/UVM, Stimulus/CRV,
 Assertion/SVA, Functional Coverage, Code Coverage, Debug, Regression) that all
 read and update the same `vplan` artifact in the Common Design Envelope, so
 closure is measured against one authoritative plan.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use testbench-generation to scaffold a UVM-style FIFO environment linked to the supplied coverage-plan item. Check the declared wiring against the RTL and tell me exactly what the smoke check and scoreboard can establish without a reference model. Use the registered catalog tool testbench-generation, action run; stop if it or the specified inputs are unavailable.
+```

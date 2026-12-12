@@ -112,3 +112,11 @@ Clock buffers, Liberty, and LEF are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `clock_buffers`, `liberty`, `tech_lef`, `cell_lef`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your TritonCTS worker to build the clock tree on the supplied placed shift register with its own SDC and library views. Report the buffers added to clk and the measured insertion delay, keeping a measurement distinct from a budget check. Use the registered catalog tool cts, action run; stop if it or the specified inputs are unavailable.
+```

@@ -1,0 +1,24 @@
+{
+  "id": "drc-fixture-env-001",
+  "tool": "drc",
+  "gate": "drc",
+  "status": "completed",
+  "validation": {
+    "verdict": "pass",
+    "note": "producer label clean (deliberately inconsistent)"
+  },
+  "results": {
+    "unwaived_violations": {
+      "value": 1,
+      "unit": "count",
+      "class": "gating"
+    }
+  },
+  "signoff_evidence": {
+    "drc_report": "drc_report.rpt"
+  },
+  "provenance": {
+    "report": "drc_report.rpt"
+  },
+  "fixture_notice": "SYNTHETIC DRC envelope for adjudication test only"
+}

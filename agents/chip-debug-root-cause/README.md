@@ -145,3 +145,11 @@ locus; it reports located evidence and leaves the fix to the engineer.
 
 Part of the verification cluster; associates failure buckets with the `vplan`
 features they affect so closure state stays accurate.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your reduction worker with the supplied register-bank replay and its recorded failure signature. Find a deletion-minimal failing stimulus and check whether that exact reduced input reproduces three times. Use the registered catalog tool chip-debug, action run; stop if it or the specified inputs are unavailable.
+```

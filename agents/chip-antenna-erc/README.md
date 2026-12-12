@@ -74,3 +74,11 @@ adjudication.
 
 Zero un-waived violations to sign off. Every waiver must name a `rule`, an
 `owner`, and a `justification`. The deck version is recorded in `provenance`.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your antenna worker and the supplied sky130A binding to check the inverter input collector. Which violations remain after extraction, with no waivers applied? Use the registered catalog tool chip-antenna-erc, action run; stop if it or the specified inputs are unavailable.
+```

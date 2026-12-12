@@ -1,0 +1,10 @@
+{
+  "inputs": "Attach mux2.v, params.json (in test-inputs/). the complete Verilog source and top-module name for a one-bit, two-input combinational mux. The output is assigned on both values of the select input, with no clocks, resets or other drivers. No PDK or timing reference is needed. Required project-scoped folder-asset mapping key: chip-rtl-design/case-inputs. This opaque staging key is not an attachment filename, archive name or runtime path. Resolve it to the verified project folder asset for this case; mount its actual files under their worker-required basenames and relative paths. Do not create a file named case-inputs.",
+  "files": [
+    "mux2.v",
+    "params.json"
+  ],
+  "prompt": "Use rtl-design's Yosys hygiene check on this mux to tell me whether it elaborates as combinational logic without latches. Base the answer on the elaborated design, not just a reading of the Verilog. Use the registered catalog tool rtl-design, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The Yosys evidence shows hierarchy checking with the supplied top, process lowering and structural checking on the supplied RTL, with successful elaboration. The hygiene envelope reports synthesizable true, zero inferred latch cells and zero structural check problems for this fully assigned mux; no undriven or multiply-driven net is reported. The conclusion is structural. It does not treat elaboration as a simulation of the mux truth table or as a mapped timing result. Reject: A syntax-only or elaborate-only result is cited for latch freedom without a cell census, or a failed hierarchy check is converted into zero findings. Require the exact catalog tool rtl-design, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

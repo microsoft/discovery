@@ -1,0 +1,11 @@
+{
+  "inputs": "Attach dut.v, params.json, tb_dut.v (in test-inputs/). immutable dut.v implementing a two-input AND gate and independent tb_dut.v (top tb). The timed testbench drives 00, 01, 10 and 11, waits for settling, checks each output against the truth table and dumps a VCD. The bench emits the documented comparison summary and standalone success marker only after all checks; a mismatch is fatal. Use the Icarus run_sim case, not the Verilator build-time capability probe. Required project-scoped folder-asset mapping key: chip-functional-verification/case-inputs. This opaque staging key is not an attachment filename, archive name or runtime path. Resolve it to the verified project folder asset for this case; mount its actual files under their worker-required basenames and relative paths. Do not create a file named case-inputs.",
+  "files": [
+    "dut.v",
+    "params.json",
+    "tb_dut.v"
+  ],
+  "prompt": "Use your Icarus simulation worker on the supplied AND gate and its independent testbench. Return the comparison result and the waveform that shows what happened on all four vectors. Use the registered catalog tool functional-verification, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "Both native compile and simulation exits are zero, with exactly one COMPARISONS=4 MISMATCHES=0 summary, an exact standalone TEST PASSED, no error/failure markers and a passing native verdict. A nonempty VCD from that run contains both inputs and the output. At the four settled sample times the output is respectively 0, 0, 0 and 1. Reject: Compilation alone, a build-probe banner, a pass string with zero comparisons, an empty waveform or modifying the DUT/bench to make it pass is insufficient. Require the exact catalog tool functional-verification, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

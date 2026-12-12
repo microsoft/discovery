@@ -1,0 +1,20 @@
+{
+  "scenario": "xor_gds",
+  "reference_layout": "/input/reference.gds",
+  "candidate_layout": "/input/candidate.gds",
+  "top": "XOR_TOP",
+  "pdk_binding": {
+    "pdk": "sky130A",
+    "stdcell_library": "sky130_fd_sc_hd",
+    "layers": {
+      "met1.drawing": [
+        68,
+        20
+      ],
+      "met2.drawing": [
+        69,
+        20
+      ]
+    }
+  }
+}
