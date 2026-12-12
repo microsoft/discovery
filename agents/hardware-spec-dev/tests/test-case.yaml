@@ -1,0 +1,15 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: hardware-spec-dev
+mode: connector
+prompt: |
+  For the ATmega328P only, use an available read-only official Microchip product or datasheet lookup to check the on-chip flash and SRAM capacities. Return the part number, both capacities with units, and the official source locator in chat. Do not write a specification, implement a design or check inventory. If official evidence is unavailable, stop there.
+input_description: One public part number, ATmega328P, not a board or an orderable package variant. Requires an
+  already permitted official documentation lookup; no specific MCP action name is assumed.
+pass_criteria:
+- The returned official record or datasheet explicitly covers ATmega328P and supports 32 KB of program flash and
+  2 KB of SRAM. EEPROM capacity is not SRAM capacity.
+- Both values are traceable to the cited official source in the lookup response. A distributor listing, an unsupported
+  value from memory or an access failure is not a verified specification.
+source: Discovery catalog weekly test set

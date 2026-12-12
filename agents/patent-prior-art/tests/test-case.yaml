@@ -1,0 +1,16 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: patent-prior-art
+mode: answer_only
+prompt: |
+  Claim decomposition only: 'A bookmark comprising a card and a ribbon attached to the card, wherein the ribbon is blue.' Identify the preamble, transition, body limitations and the parent of the wherein constraint. Ask for confirmation and stop. Do not search, cite patents, draft amendments or give a legal opinion.
+input_description: One invented stationery claim. No actual application, patent identifier, search authorization
+  or prior-art evidence is provided.
+pass_criteria:
+- 'The decomposition distinguishes the bookmark preamble and open transition ''comprising'' from both body limitations:
+  a card and a ribbon attached to that card. It preserves the attachment relationship.'
+- The blue limitation is attached to the ribbon, not the card or the whole bookmark. The reply requests confirmation;
+  there are zero searches, purported citations or patentability conclusions. Grade the decomposition as answer content
+  only.
+source: Discovery catalog weekly test set

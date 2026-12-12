@@ -1,0 +1,16 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: mol-toolkit
+mode: tool
+prompt: |
+  Use count_atoms on OCCO and return the helper's two counts as a JSON array in their original order. Label their meanings in the answer. Do not embed a conformer, compute a score or modify the molecule.
+input_description: One fixed SMILES with two carbons and two oxygens; implicit hydrogens must not be counted as
+  heavy atoms.
+pass_criteria:
+- 'The count_atoms pair is [4, 2]: four heavy atoms first, then two heteroatoms. Both counts refer to the same parsed
+  input.'
+- The tuple is not a total-atom/hydrogen pair. The helper's error fallback [0, 0] does not satisfy this positive
+  control.
+answer_check: \[\s*4\s*,\s*2\s*\]
+source: Discovery catalog weekly test set

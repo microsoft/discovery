@@ -1,0 +1,16 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: cp2k
+mode: tool
+prompt: |
+  Here's a CP2K output file, stress.out. What's the stress tensor in it? Give me the unit, the matrix and the pressure as your CP2K output parser reports them.
+inputs:
+- inputs/stress.out
+input_description: 'Attached as stress.out: The five-line log fragment is complete for this parser branch. Its diagonal
+  has mean 6 and its xy shear is nonzero; there is no SCF result.'
+pass_criteria:
+- The native stress_tensor has unit GPa and the three rows [[3,0.5,0],[0.5,6,0],[0,0,9]], including both shear entries.
+- Its derived pressure is -6 GPa (negative trace divided by three), not +6, -18 or an energy. A freshly simulated
+  number is not a parse of this fixture.
+source: Discovery catalog weekly test set

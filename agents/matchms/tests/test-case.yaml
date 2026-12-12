@@ -1,0 +1,16 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: matchms
+mode: tool
+prompt: |
+  Use compare_spectra on identical-peaks.mgf only. Return the spectrum count and the cosine similarity matrix from similarity.json. Compare the two records with each other; do not identify either spectrum.
+inputs:
+- inputs/identical-peaks.mgf
+input_description: has two separately titled synthetic spectra with the same three nonzero peaks. It is one file,
+  not one spectrum.
+pass_criteria:
+- The native result has n_spectra=2 and a two-by-two matrix, with all four entries within 0.000001 of one.
+- In particular both off-diagonal entries compare distinct records. A list of self-scores, just the diagonal or
+  the processed-file count does not establish the cross-comparison.
+source: Discovery catalog weekly test set

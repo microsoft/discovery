@@ -1,0 +1,16 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: mordred
+mode: tool
+prompt: |
+  Compute the 2D Mordred descriptors for the single record in alcohol-example.smi. From descriptors.json report the SMILES, descriptor count and MW value. Do not generate geometry or score alternatives.
+inputs:
+- inputs/alcohol-example.smi
+input_description: 'unchanged: CCO and no title or CSV header.'
+pass_criteria:
+- There is one CCO row with a positive n_descriptors from the 2D calculator, not just a count of processed molecules.
+- The row's numeric MW is between 46.03 and 46.08 daltons for ethanol. A null MW, an empty result or the SMILES
+  alone is insufficient.
+answer_check: n_?\{?\\?m?a?t?h?r?m?\{?descriptors\}?\}?\s*=\s*[1-9]|descriptor count[^\n]*[1-9]
+source: Discovery catalog weekly test set

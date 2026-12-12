@@ -1,0 +1,19 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: freesasa
+mode: tool
+prompt: |
+  Compute the solvent-accessible surface area of the attached pair.pdb exactly as it is and return the result with the total and classified areas in square angstroms.
+inputs:
+- inputs/pair.pdb
+input_description: 'Attached as pair.pdb: Stage the literal fixed-column PDB in the input directory as pair.pdb.
+  The GLY CA labels select the same apolar carbon radius at both sites. There is no complete residue, biological
+  target or design task.'
+pass_criteria:
+- sasa.json contains one row for pair.pdb. With a probe-expanded radius of 3.28 angstroms and a center separation
+  of 3 angstroms, subtracting the two buried spherical caps gives about 197 square angstroms. Accept 190 to 204
+  for numerical slicing, not the sum of two isolated spheres.
+- The Apolar class accounts for the exposed area and is also within 190 to 204 square angstroms. A summary that
+  only counts one structure, a zero area or an area assigned to the polar class is not the geometry result.
+source: Discovery catalog weekly test set

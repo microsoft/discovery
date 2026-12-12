@@ -1,0 +1,15 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: synthesize-bio
+mode: connector
+prompt: |
+  Use get_metadata_schema once. From the returned schema, name two fields that describe a sample group and say what each represents. This is a schema inspection only: do not construct or resolve groups, generate profiles, request counts or start an analysis.
+input_description: Read-only metadata schema from the configured Synthesize Bio MCP connection. No sample, person,
+  sequence, experimental condition or credential is part of the case.
+pass_criteria:
+- Two distinct group-field names and their meanings can be located in the actual get_metadata_schema response, not
+  inferred from a generic RNA-seq description.
+- 'The call trace stops at schema retrieval: no group resolution, expression generation, analysis or counts download.
+  Missing access or a fabricated example schema is not a successful retrieval.'
+source: Discovery catalog weekly test set

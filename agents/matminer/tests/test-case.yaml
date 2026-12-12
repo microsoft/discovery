@@ -1,0 +1,17 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: matminer
+mode: tool
+prompt: |
+  Featurize both formulas in simple-compositions.txt with the worker's Magpie preset. From features.json report the full descriptor count and the minimum and maximum atomic numbers for each formula. Use the element Number features, not the Mendeleev numbers. Do not rank materials.
+inputs:
+- inputs/simple-compositions.txt
+input_description: contains NaCl then SiO2, one formula per line with no header. The worker exposes only the first
+  ten labeled features, alongside the full count.
+pass_criteria:
+- There are two non-error rows in input order, with the same positive full n_features, greater than the ten features
+  shown per row.
+- The reported minimum and maximum Number features are 11 and 17 for NaCl, and 8 and 14 for SiO2. A formula echo
+  or a descriptor count without the contrasting element values is insufficient.
+source: Discovery catalog weekly test set

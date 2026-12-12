@@ -1,0 +1,17 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: lammps
+mode: tool
+prompt: |
+  Use get_box_dimensions_from_data_file on the supplied quick-test data.lj. Report Lx, Ly, Lz and volume in the file's reduced length and volume units. These are reduced Lennard-Jones units, not angstroms.
+inputs:
+- inputs/data.lj
+input_description: Use the data.lj asset named in the pilot task-input map. Its orthogonal box has bounds -5.28998
+  to 5.28998 on x and y, and -10.58 to 10.58 on z. No input deck is needed by this parser.
+pass_criteria:
+- The box dictionary gives side lengths 10.57996, 10.57996 and 21.16. The positive bounds are half-lengths, not
+  the side lengths.
+- The volume from the same dictionary is the product of the three side lengths (approximately 2368.556314 cubed
+  reduced length units); an atom count or a simulation log is not the header result.
+source: Discovery catalog weekly test set

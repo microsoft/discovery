@@ -1,0 +1,14 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: retrochimera
+mode: input_validation
+prompt: |
+  Use validate_smiles_list only, on the two literal entries CCO and C1CC, in that order. Return the helper's accepted and rejected lists without repairing either entry. Do not load a prediction checkpoint, suggest precursors or plan a route.
+input_description: A benign alcohol string and a malformed string with an unclosed ring; the helper returns a pair
+  of lists, not a named validation-code object.
+pass_criteria:
+- The validator's accepted list contains only CCO; its rejected list contains only the unchanged C1CC.
+- The positive control must parse. Rejecting everything because the parser is missing, silently repairing the malformed
+  entry, or generating a prediction is not success.
+source: Discovery catalog weekly test set

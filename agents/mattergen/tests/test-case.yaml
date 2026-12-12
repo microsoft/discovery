@@ -1,0 +1,16 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: mattergen
+mode: tool
+prompt: |
+  Read cubic-al.vasp as supplied and use structures_to_summary on that one existing structure. Return its formula, atom count, space-group number and cell volume. Do not load a generator, relax the cell or sample structures.
+inputs:
+- inputs/cubic-al.vasp
+input_description: is the conventional FCC aluminium cell, with four sites and three orthogonal 4-angstrom edges.
+pass_criteria:
+- The single summary row gives reduced formula Al and num_atoms=4. A primitive-cell summary is not interchangeable
+  with the input here.
+- The same row has space_group_number=225 and volume_A3=64. A symmetry failure reported as -1 or a newly generated
+  structure is not a match.
+source: Discovery catalog weekly test set

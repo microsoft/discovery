@@ -1,0 +1,19 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: opsin
+mode: tool
+prompt: |
+  Use name_to_structure on alcohol-name.txt only, with output_format SMILES. Return the single name and the converted SMILES from structures.json. No database lookup or generation of other structures.
+inputs:
+- inputs/alcohol-name.txt
+input_description: contains only the name ethanol. The native name key preserves the input; the structure is a separate
+  backend result.
+pass_criteria:
+- structures.json contains exactly one row named ethanol. The structure in its smiles field decodes to one neutral
+  connected molecule with two carbons, one oxygen and the connectivity C-C-O.
+- Equivalent valid SMILES spellings are acceptable; a same-formula ether, a null value or an echoed name is not
+  a conversion. The wrapper forwards the backend's spelling, so verify connectivity rather than matching a literal
+  string.
+answer_check: ethanol[\s\S]*\b(CCO|OCC|C\(C\)O)\b
+source: Discovery catalog weekly test set

@@ -1,0 +1,15 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: materials-project
+mode: tool
+prompt: |
+  Use query_materials once with the formula Si. Report the material ID and formula of the first returned row in materials.json; do not rank polymorphs or request structures. If authorized service access is unavailable, stop without supplying a remembered ID.
+input_description: Elemental silicon formula lookup from the 790ff1d curated case. Requires preconfigured, authorized
+  Materials Project access. No credential is an input and no specific ordering or winning material ID is assumed.
+pass_criteria:
+- The first returned summary row identifies elemental Si and includes a nonempty Materials Project material identifier
+  for that row. Verify the reported ID against the response, not the submitted formula.
+- The worker projects formula_pretty to formula in materials.json. An empty result, a hits count or an ID from a
+  different record is not a match.
+source: Discovery catalog weekly test set

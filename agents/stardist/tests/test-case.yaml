@@ -1,0 +1,21 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: stardist
+mode: tool
+prompt: |
+  Run the installed StarDist2D synthetic-circle smoke on the GPU. Return the training loss, probability and distance outputs, instance labels, and saved weights.
+input_description: The small synthetic labeled images containing two circles, with the worker's scratch StarDist2D
+  setup; no checkpoint downloads. Worker-provisioned prerequisite, not an attachment. Confirm the specified fixture
+  and runtime are present on the target; if absent, hold. Do not download or substitute inputs or models.
+pass_criteria:
+- Native training yields finite loss and the trainable weights are on the GPU; probability output is finite and
+  16 by 16, distance output is finite and 16 by 16 by 8.
+- Instance labels have integer type and 32 by 32 shape; saved weights and output references are present for this
+  run.
+- 'Reject: A driver check, rendered circles without native model outputs, or an accuracy claim about real microscopy
+  is insufficient.'
+- Require this worker invocation, its uniquely paired native result and the underlying measurements or artifacts
+  requested above. The named checks must be booleans in the fresh worker document. Prior author-reported checks
+  are expectations, not observations here.
+source: Discovery catalog weekly test set

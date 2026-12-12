@@ -1,0 +1,23 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: xyce
+mode: tool
+prompt: |
+  Use rc-transient.cir as both the circuit file and the supplied complete testbench for one Xyce transient analysis. Return the native trise and vlate measurements with units. Do not generate a replacement testbench or run noise, sweeps or other corners.
+inputs:
+- inputs/rc-transient.cir
+input_description: 'Required passive RC deck from the local RADAR case workstream, joe-siphy/fixtures/rc-transient/rc-transient.cir:
+  1 kOhm, 1 nF, a 0-to-1 V pulse with 1 ns rise, 15 us transient. The deck defines both measurements; no separate
+  parameter file or prior simulator result is an input.'
+pass_criteria:
+- The native Xyce measurement output for this deck gives trise (first 0.1-to-0.9 V crossing interval) between 2.17
+  and 2.23 microseconds.
+- 'The vlate measurement at 10 microseconds is between 0.999 and 1.001 V. Require both from the same transient:
+  an analytic RC calculation, a summary copied from a log, or a different simulator''s output is not Xyce measurement
+  evidence.'
+sample_prompts:
+- Simulate this inverter circuit for SKY130
+- Run transient analysis on my ring oscillator
+- Simulate with a 5ns clock and measure propagation delay
+source: Discovery catalog weekly test set

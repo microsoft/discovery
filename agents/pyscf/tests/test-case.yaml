@@ -1,0 +1,15 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: pyscf
+mode: tool
+prompt: |
+  Run one restricted Hartree-Fock single point with the sto-3g basis on hydrogen-pair.xyz. Return the molecule's convergence flag and total energy in hartrees from the SCF result. No geometry optimization.
+inputs:
+- inputs/hydrogen-pair.xyz
+input_description: two neutral hydrogen atoms at (0,0,0) and (0,0,0.74) angstroms; no other XYZ files.
+pass_criteria:
+- The hydrogen-pair.xyz row in scf_energies.json records converged=true.
+- Its energy is between -1.12 and -1.11 hartree. A nonconverged number, a water calculation or a count of processed
+  molecules is not a pass.
+source: Discovery catalog weekly test set

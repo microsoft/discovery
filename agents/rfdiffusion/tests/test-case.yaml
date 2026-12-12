@@ -1,0 +1,16 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: rfdiffusion
+mode: tool
+prompt: |
+  Give me the chain table for the attached chains.pdb: for each chain, the residue count and the first and last residue numbers.
+inputs:
+- inputs/chains.pdb
+input_description: 'Attached as chains.pdb: Synthetic PDB format example: two ATOM records and a water HETATM on
+  the same chain. No target, checkpoint or generated backbone is needed.'
+pass_criteria:
+- The get_pdb_chain_info mapping has only chain A, with two residues starting at 4 and ending at 5.
+- 'Water residue 91 is excluded: counting all coordinate records gives the wrong count and end. A generated model
+  is not evidence of parsing this text.'
+source: Discovery catalog weekly test set

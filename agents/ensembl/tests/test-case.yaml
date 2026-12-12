@@ -1,0 +1,15 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: ensembl
+mode: tool
+prompt: |
+  Use query_ensembl once for species homo_sapiens, symbol HBB. Return only the gene's stable ID, seq_region_name, biotype and object_type from the lookup record. No sequence, variants, target selection or follow-up search. Report lookup failure rather than giving a remembered answer.
+input_description: A single public Ensembl symbol lookup for human beta globin. The returned ensembl.json is the
+  API record itself; no assembly-dependent base-pair coordinate is fixed here.
+pass_criteria:
+- The retrieved record identifies ENSG00000244734 on chromosome '11' (seq_region_name is text). A symbol echo or
+  a transcript identifier is insufficient.
+- The same record has object_type='Gene' and biotype='protein_coding'. An HTTP error, cached prose or a record for
+  another globin is not a successful match.
+source: Discovery catalog weekly test set

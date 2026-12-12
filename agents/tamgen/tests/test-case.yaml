@@ -1,0 +1,13 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: tamgen
+mode: tool
+prompt: |
+  Use only validate_molecules on the one supplied SMILES, CCO. Return its validity flag, molecular formula and heavy-atom count from the helper's property row. Do not load a generation model, choose a target, generate molecules or rank alternatives.
+input_description: Single pre-existing ethanol SMILES; no structure file, pocket or inference input.
+pass_criteria:
+- The single validate_molecules row marks the supplied molecule valid and gives formula C2H6O.
+- The same row counts three heavy atoms, not nine total atoms. A SMILES echo, a generated candidate or a successful
+  model-load message is insufficient.
+source: Discovery catalog weekly test set

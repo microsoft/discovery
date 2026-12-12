@@ -1,0 +1,15 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: pymatgen
+mode: tool
+prompt: |
+  Analyze cubic-al.vasp with analyze_structure. Report the reduced formula, site count and volume of the input cell in cubic angstroms. Do not first reduce it to a primitive cell.
+inputs:
+- inputs/cubic-al.vasp
+input_description: Use the unchanged conventional cell from orthogonal 4-angstrom axes and four aluminium sites.
+pass_criteria:
+- The structures.json row for cubic-al.vasp has reduced formula Al and four sites.
+- The input-cell volume is 64 cubic angstroms. A primitive-cell volume or a final summary saying only that one structure
+  was processed is insufficient.
+source: Discovery catalog weekly test set

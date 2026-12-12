@@ -1,0 +1,19 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: m3gnet
+mode: tool
+prompt: |
+  Evaluate the deployed legacy M3GNet potential on its displaced two-atom molybdenum fixture. Return native GPU evidence, energy and forces, with their units.
+input_description: The deployed legacy TensorFlow M3GNet potential and the fixed displaced two-atom molybdenum cell.
+  Worker-provisioned prerequisite, not an attachment. Confirm the specified fixture and runtime are present on the
+  target; if absent, hold. Do not download or substitute inputs or models.
+pass_criteria:
+- Backend and approved model identity match the legacy TensorFlow fixture, and native outputs report the GPU.
+- Energy in eV is finite and within the fixture's unit check; the force array is 2 by 3, finite, nonzero on displacement,
+  and in eV/angstrom.
+- 'Reject: Substituting MatGL or a CPU result does not reproduce this case.'
+- Require this worker invocation, its uniquely paired native result and the underlying measurements or artifacts
+  requested above. The named checks must be booleans in the fresh worker document. Prior author-reported checks
+  are expectations, not observations here.
+source: Discovery catalog weekly test set

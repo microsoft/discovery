@@ -1,0 +1,16 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: openbabel
+mode: tool
+prompt: |
+  Use convert_formats to convert alcohol-example.smi to SDF only. Omit gen3d. Return the converted record and the worker's molecule and file counts. Do not modify the connectivity or generate a conformer.
+inputs:
+- inputs/alcohol-example.smi
+input_description: contains one CCO record. Use the unchanged basename and request output format sdf.
+pass_criteria:
+- The worker's final_results.json reports one molecule and one file and lists alcohol-example.sdf as the converted
+  artifact.
+- The artifact parses as exactly one SD record with three heavy atoms and the two single bonds C-C and C-O. An empty
+  file with the expected name, or counts without a readable record, is insufficient.
+source: Discovery catalog weekly test set

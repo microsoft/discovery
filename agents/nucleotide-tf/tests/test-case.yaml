@@ -1,0 +1,15 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: nucleotide-tf
+mode: tool
+prompt: |
+  Use only sequence_stats on the literal five-character counting control acgNN. Return length, base_counts, n_fraction and gc_content from the helper. No FASTA retrieval, model loading, embeddings, sequence completion or design.
+input_description: Three lowercase ordinary base symbols and two unknown symbols. This is a short parser/counting
+  control, not a gene or a model input.
+pass_criteria:
+- Length is five after case normalization. The counts for A,C,G,T,N are respectively 1,1,1,0,2 and n_fraction is
+  0.4.
+- 'gc_content is 2/3 within 0.000001: this helper divides by the three known bases, whereas n_fraction uses all
+  five characters. A percentage or 2/5 as GC is incorrect.'
+source: Discovery catalog weekly test set

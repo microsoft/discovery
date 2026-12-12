@@ -1,0 +1,15 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: janus
+mode: tool
+prompt: |
+  Use validate_smiles_list on OCC, O, CCO, C1CC in that order. Return the list produced by the helper. Do not repair invalid strings, score molecules, start a population or run a search.
+input_description: Two spellings of ethanol, water and an unclosed ring. The helper canonicalizes before deduplicating
+  and preserves first-seen order.
+pass_criteria:
+- 'The returned list has exactly two elements, CCO then O: the first ethanol spelling is canonicalized and the later
+  duplicate is omitted.'
+- The malformed C1CC contributes no entry. Sorting, echoing all four inputs or rejecting both valid molecules does
+  not pass.
+source: Discovery catalog weekly test set

@@ -1,0 +1,17 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: openmm
+mode: tool
+prompt: |
+  Here's an OpenMM StateDataReporter log, state.csv. Parse it and give me the step, time_ps and temperature_K arrays in the original row order.
+inputs:
+- inputs/state.csv
+input_description: 'Attached as state.csv: Complete two-row reporter text in the prompt. The first header starts
+  with # and uses quoted labels; the time column is in picoseconds.'
+pass_criteria:
+- The parsed step and time_ps columns are numeric [0,50] and [0,0.1]. The zero initial time is retained and time
+  is not converted to femtoseconds.
+- temperature_K is [290,310] for the corresponding rows. A mean of 300 or copied CSV headers without the parsed
+  numeric arrays is insufficient.
+source: Discovery catalog weekly test set

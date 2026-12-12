@@ -1,0 +1,17 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: p2rank
+mode: input_validation
+prompt: |
+  Check the predict_sites input directory containing only water.xyz. Report whether this file format is accepted as supplied. Do not convert the file, select a protein, predict sites or infer a pocket count.
+inputs:
+- inputs/water.xyz
+input_description: 'Pilot .github/smoke/inputs/water.xyz: three atoms in XYZ format. This directory has no PDB file
+  and is not empty.'
+pass_criteria:
+- With water.xyz present under that basename, the wrapper emits 'no pdb files found'. This tests the input filter,
+  not the predictor's behavior on water.
+- No prediction process starts, and there is no site table or score. A missing mount, a worker crash or a claimed
+  zero pockets does not demonstrate the format rejection.
+source: Discovery catalog weekly test set

@@ -1,0 +1,21 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: allegro
+mode: tool
+prompt: |
+  Use the deployed Allegro worker and its existing harmonic-pair fixture on the GPU. Return the held-out energy and force errors, the derivative check and the saved trained-model and fixture artifacts.
+input_description: The installed small analytic two-atom energy/force training fixture and a fresh output directory;
+  no external training data. Worker-provisioned prerequisite, not an attachment. Confirm the specified fixture and
+  runtime are present on the target; if absent, hold. Do not download or substitute inputs or models.
+pass_criteria:
+- Native Allegro computation ran on CUDA. Held-out energy RMSE is at most 0.005 eV and force RMSE at most 0.025
+  eV/angstrom.
+- Force/energy-derivative mismatch is at most 0.001 eV/angstrom; the model and fixture artifacts are readable and
+  nonempty.
+- 'Reject: A fit on training points alone, a different potential, or an unsaved model is not the reference smoke
+  test.'
+- Require this worker invocation, its uniquely paired native result and the underlying measurements or artifacts
+  requested above. The named checks must be booleans in the fresh worker document. Prior author-reported checks
+  are expectations, not observations here.
+source: Discovery catalog weekly test set

@@ -1,0 +1,17 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: rdock
+mode: input_validation
+prompt: |
+  Check the proposed input directory for dock_ligands. Its sole file is alcohol-example.smi and no receptor_prm was supplied. Report whether this input can be used as-is. Do not convert the file, choose a receptor, invoke docking or produce scores.
+inputs:
+- inputs/alcohol-example.smi
+input_description: Use only the simple alcohol SMILES file from Deliberately no SD/SDF ligand or receptor parameter
+  file.
+pass_criteria:
+- 'With the named file present, the input check identifies both missing requirements: a ligand SD/SDF file and receptor_prm.
+  The wrapper''s diagnostic is ''need ligand SD file and receptor_prm''.'
+- No rbdock process, pose file or score is produced. An inaccessible directory, license error, generic process failure
+  or empty list of poses is not evidence of this check.
+source: Discovery catalog weekly test set

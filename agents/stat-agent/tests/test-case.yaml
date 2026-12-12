@@ -1,0 +1,14 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: stat-agent
+mode: tool
+prompt: |
+  Apply DescriptiveAnalyzer.describe to the synthetic instrument readings 2, 4, 4, 6, 9. Return the helper's report and identify the sample size, mean, median and sample standard deviation. No group comparison or model fit.
+input_description: One numeric series given in full; the repeated reading is a separate observation, not a duplicate
+  to delete.
+pass_criteria:
+- The descriptive result retains all five readings and gives mean 5 and median 4.
+- The sample standard deviation is approximately 2.645751 (divisor n-1). A population standard deviation or a calculation
+  after deduplication is not equivalent.
+source: Discovery catalog weekly test set

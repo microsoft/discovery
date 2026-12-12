@@ -1,0 +1,15 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: aizynthfinder
+mode: tool
+prompt: |
+  Use only validate_smiles on these three strings in order: "CCO", "C1CC", " ". Return the three helper booleans as one JSON array. Do not repair an input, load a search policy, expand a molecule or plan a synthesis.
+input_description: One ethanol SMILES, one unclosed ring and one string containing three spaces. No products, reactants
+  or route are requested.
+pass_criteria:
+- The worker's first validator return is true for CCO; a missing parser that rejects every nonempty string fails
+  this control.
+- The second and third returns are both false. The result is exactly [true,false,false], not strings, a repaired
+  ring or a route count.
+source: Discovery catalog weekly test set
