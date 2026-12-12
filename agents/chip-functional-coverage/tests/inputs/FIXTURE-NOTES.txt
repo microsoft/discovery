@@ -1,0 +1,5 @@
+params.json: scenario measure_rtl_coverage (functional_coverage_utils._measure_rtl): rtl_files, top, cocotb_module, cocotb_files, seeds [11], coverage_model (opcode ADD/SUB, mode REG/IMM, cross opcode x mode), goal_percent 100. No caller "samples" key.
+alu_cmd_decoder.v: registered ALU command decoder (top alu_cmd_decoder); acc_opcode/acc_mode are the DUT-observed fields.
+test_alu_cmd_decoder.py: one cocotb test issuing ADD/REG, ADD/IMM, SUB/REG once each; samples DUT outputs via worker-emitted chip_fcov_sampler.sample(opcode=..., mode=...).
+Expected: groups 2/2, cross 3/4 (missing SUB/IMM), overall verdict fail (hole).
+Assumption: cocotb 2.x API (Clock unit="ns") per worker note "cocotb 2.0.1"; worker builds Verilator with --coverage --timing. No PDK paths used.

@@ -1,0 +1,14 @@
+READY-WITH-ASSUMPTION tt_025C_1v80 Liberty used; ss_100C_1v60 not available in PDK folder or image
+
+Source: real ORFS sky130hd runs (image openroad/orfs@sha256:ee88641037a1c8e3403203bdca2b6256bf44a7957fa26719c8463ba638d76f9d)
+Files:
+  dpath.sdc  1881 B  sha256=d929d6b80f1bd1f98f8ace817fbf05b6e5f5ecbcd9d5743402238bba1d757b37
+  dpath.spef  31906 B  sha256=bc386ee3813bbfb0fc413d34dec90121acd6169f3402fec0e97ee4a096649da5
+  dpath.v  3893 B  sha256=f7de097ded5f2707f77407f14d5fec8a9a3f138a9988025bda1b0091a462e8a1
+  params.json  441 B  sha256=c0f90dff79c24500a43839f743d09e6977a7fa9ad443c66a27d953dc7eafdc1a
+  sky130_fd_sc_hd__tt_025C_1v80.lib  12800135 B  sha256=ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9
+Provenance:
+  dpath.v/.sdc/.spef <- orfs-work/runs/dpath 6_final.v, 6_final.sdc, 6_final.spef (ORFS)
+Deviations/assumptions:
+  Case asks for slow corner ss_100C_1v60; only tt_025C_1v80 exists locally and in the ORFS image.
+  SPEF was extracted by ORFS at the tt corner.

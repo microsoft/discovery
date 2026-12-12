@@ -1,0 +1,4 @@
+READY
+Files: shift16.v, params.json, sky130_fd_sc_hd.tlef, sky130_fd_sc_hd_merged.lef, sky130_fd_sc_hd__tt_025C_1v80.lib (added).
+Public sky130hd files (ORFS flow/platforms/sky130hd), copied unchanged from Downloads\radar-run-1208\sky130hd.
+params change: cell_lef /input/sky130_fd_sc_hd.lef -> /input/sky130_fd_sc_hd_merged.lef (public merged cell LEF). tech_lef and liberty already /input/; all other values kept (initialize_floorplan, util 0.45, AR 1.0, margin 5, site unithd, met3/met2).

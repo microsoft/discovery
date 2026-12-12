@@ -1,0 +1,3 @@
+Files: params.json only (scenario coverage_directed, dut_top alu, a 0..15, op add/sub weights 3:1, count 8, seeds [1729], holes [{field a, value 15, count 2}]).
+Exactly the POSITIVE + test_coverage_directed_actual_values unit control in tools/stimulus-generation/tests/test_contract.py; validated against params.schema.json and run._validate_params.
+No simulator, DUT or PDK involved.

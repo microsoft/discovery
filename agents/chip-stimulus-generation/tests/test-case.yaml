@@ -1,0 +1,35 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-stimulus-generation
+mode: tool
+prompt: |
+  Use stimulus-generation to build a short seeded regression from the supplied ALU constraints, including directed transactions for the high-operand bin. Return the transactions and seed ledger so I can see how the bin was targeted. Use the registered catalog tool stimulus-generation, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/params.json
+input_description: 'the published synthetic ALU transaction model, with integer operand a from 0 through 15 and
+  operation add or sub weighted 3:1. Use one seed, 1729, and request eight ordinary transactions. Required coverage
+  target: two additional directed transactions for the uncovered operand bin a = 15, as in the worker''s coverage-directed
+  unit control. This case needs an interface model and bin target, not a simulator or measured DUT coverage. Required
+  project-scoped folder-asset mapping key: chip-stimulus-generation/case-inputs. This opaque staging key is not
+  an attachment filename, archive name or runtime path. Resolve it to the verified project folder asset for this
+  case; mount its actual files under their worker-required basenames and relative paths. Do not create a file named
+  case-inputs.'
+pass_criteria:
+- The ledger contains seed 1729; the stimulus artifact contains eight ordinary transactions and two additional directed
+  transactions. All ten records use that seed, a is in 0 through 15, and each operation is add or sub.
+- The two directed records carry directed_at for a = 15 and actually contain a = 15. There is one targeted_holes
+  entry, with directed_transactions equal to two; the ordinary stimulus_shortfall is zero. This shows targeting,
+  not measured coverage closure.
+- 'Reject: Labelling a random transaction as directed without forcing the target value, counting directed extras
+  as replacements for missing ordinary samples, or claiming bin coverage without a DUT execution.'
+- Require the exact catalog tool stimulus-generation, action run on the target and its uniquely paired native result.
+  Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service
+  operation status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Generate constrained-random transactions to close my remaining AXI coverage holes.
+- Create directed tests for the FIFO full/empty corner cases.
+- Produce coverage-directed stimulus with seeds for this regression.
+source: Joe's chip test cases

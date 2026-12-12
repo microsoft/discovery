@@ -1,0 +1,49 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-ppa-dse
+mode: tool
+prompt: |
+  Use chip-dse-optimization to find the power versus frequency Pareto front for these three existing runs and identify the lowest-power front member that meets both supplied limits. Do not launch a sweep or recommend a recipe if the source evidence or budget does not support one. Use the registered catalog tool chip-dse-optimization, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/dse_p10_6_final.sdc
+- inputs/dse_p10_6_report.json
+- inputs/dse_p10_cde.json
+- inputs/dse_p12_6_final.sdc
+- inputs/dse_p12_6_report.json
+- inputs/dse_p12_cde.json
+- inputs/dse_p8_6_final.sdc
+- inputs/dse_p8_6_report.json
+- inputs/dse_p8_cde.json
+- inputs/params.json
+input_description: 'three existing native run points for different recipe settings of the same small block at the
+  same PDK, corner, constraints and workload. Each point needs its own readable source Common Design Envelope (CDE),
+  exact file-byte SHA-256, knob values, and comparable measured power and achieved frequency in declared units.
+  Retain the originating native evidence; a hash alone does not attest its origin. Required: source CDEs with completed
+  execution, validated measurements, a closed progress gate and no blocking alignment finding; point values must
+  match those source metrics. Supply the binding, a power cap and frequency floor, with power minimization first
+  and frequency maximization second. An estimate, target frequency or synthetic unit CDE is not run evidence. Required
+  project-scoped folder-asset mapping key: chip-ppa-dse/case-inputs. This opaque staging key is not an attachment
+  filename, archive name or runtime path. Resolve it to the verified project folder asset for this case; mount its
+  actual files under their worker-required basenames and relative paths. Do not create a file named case-inputs.'
+pass_criteria:
+- For each explored point, the verified source digest matches the actual file bytes; source status is completed,
+  validation is pass, gate_closed is true and alignment is not blocking. Each finite objective value equals its
+  measured counterpart in that file.
+- For valid inputs the explored count is three. Recomputing dominance (no higher power and no lower frequency, with
+  at least one strict improvement) gives exactly the reported front; any recommended configuration is a lowest-power
+  feasible front member with its source identified.
+- No feasible point means no recommendation. Unavailable or open upstream evidence is not_assessable; a digest or
+  metric mismatch is a failure, not permission to drop the bad point and rank the rest.
+- 'Reject: Substituting predicted frequencies or power, inheriting the historically acceptance-blocked DSE workload
+  as validation, or recommending an over-budget fallback.'
+- Require the exact catalog tool chip-dse-optimization, action run on the target and its uniquely paired native
+  result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold.
+  A service operation status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Sweep synthesis effort and placement density to find the best area at 100 MHz on sky130.
+- Build a Pareto front of power vs frequency across these recipe knobs.
+- Rank which knobs most affect timing and recommend a recipe within budget.
+source: Joe's chip test cases

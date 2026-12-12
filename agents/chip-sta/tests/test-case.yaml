@@ -1,0 +1,40 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-sta
+mode: tool
+prompt: |
+  Use the registered catalog tool sta, action run, to analyze setup and hold on this netlist at the supplied typical corner; stop if it or the specified inputs are unavailable. What is the WNS and TNS for the design? State the setup WNS, setup TNS and worst hold slack directly in your reply (do not only point to an output file), with the worst path and the constraint behind each.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/dpath.sdc
+- inputs/dpath.spef
+- inputs/dpath.v
+- inputs/params.json
+- inputs/sky130_fd_sc_hd__tt_025C_1v80.lib
+input_description: 'a mapped, routed two-register datapath with a named top and a real launch-to-capture path; an
+  SDC defining the clock and applicable input/output delays; and matching extracted SPEF with the same instance
+  and net names. Required: the single slow setup-corner sky130_fd_sc_hd Liberty (ss_100C_1v60) and matching node
+  binding. Both setup and hold are requested at this corner only; it is not a substitute for fast-corner hold analysis.
+  Required project-scoped folder-asset mapping key: chip-sta/case-inputs. This opaque staging key is not an attachment
+  filename, archive name or runtime path. Resolve it to the verified project folder asset for this case; mount its
+  actual files under their worker-required basenames and relative paths. Do not create a file named case-inputs.'
+pass_criteria:
+- Setup WNS and TNS in ns agree with the native max-delay analysis, and worst hold slack in ns agrees with the native
+  min-delay analysis. The report shows actual startpoints and endpoints on the constrained datapath, rather than
+  a no-path summary.
+- The Liberty, SDC and SPEF are those of the stated top and ss corner. Constraint coverage and nonzero SPEF annotation
+  are evidenced; any unannotated drivers or unconstrained endpoints are disclosed when interpreting the slack.
+- The conclusion applies to this corner and distinguishes worst hold slack from hold TNS; it does not infer all-corner
+  closure.
+- 'Reject: A requested but missing or nonmatching SPEF is silently replaced by ideal interconnect, a null slack
+  is reported as zero, or setup slack is reused as the hold result.'
+- Require the exact catalog tool sta, action run on the target and its uniquely paired native result. Verify every
+  listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Run setup and hold STA on this netlist at the ss corner and report WNS/TNS.
+- Report the worst 10 violating paths and suggest an ECO.
+- Check timing at tt/ss/ff with this SDC and SPEF.
+source: Joe's chip test cases

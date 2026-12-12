@@ -1,0 +1,34 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-qor-analytics
+mode: tool
+prompt: |
+  Use qor-analytics to compare the supplied candidate's area and worst negative slack against its baseline at the stated threshold. Report regressions separately from improvements and explain what the slack change means. Use the registered catalog tool qor-analytics, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/params.json
+input_description: 'a labelled synthetic baseline and candidate QoR envelope for the same block, PDK and tt corner.
+  Combine the published unit controls: baseline area 100 square micrometres and WNS -1.0 ns; candidate area 120
+  square micrometres and WNS -0.5 ns. Required comparison settings: request area and WNS, with an explicit 5 percent
+  change threshold. These are test values, not measurements of a fabricated chip. Required project-scoped folder-asset
+  mapping key: chip-qor-analytics/case-inputs. This opaque staging key is not an attachment filename, archive name
+  or runtime path. Resolve it to the verified project folder asset for this case; mount its actual files under their
+  worker-required basenames and relative paths. Do not create a file named case-inputs.'
+pass_criteria:
+- Area increases by 20 percent and is the only regression because lower area is better. The flagged change identifies
+  the candidate, baseline value and candidate value.
+- WNS improves by 0.5 ns (50 percent of the baseline magnitude) and remains negative. The result has one improvement
+  and one regression; the improvement neither counts against the design nor cancels its area regression.
+- The comparison identifies the matching context and the 5 percent threshold; it does not interpret that threshold
+  as standard deviations or the improved WNS as timing closure.
+- 'Reject: Flagging both positive deltas as regressions, or asserting comparability when the envelopes describe
+  different blocks or corners.'
+- Require the exact catalog tool qor-analytics, action run on the target and its uniquely paired native result.
+  Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service
+  operation status alone does not establish the result.
+sample_prompts:
+- Aggregate the last 20 runs and show the frequency and area trajectory.
+- Flag any QoR regressions against last week's baseline.
+- Compare these two recipes' PPA across the tt/ss/ff corners.
+source: Joe's chip test cases

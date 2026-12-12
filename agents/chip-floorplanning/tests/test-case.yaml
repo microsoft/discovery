@@ -1,0 +1,40 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-floorplanning
+mode: tool
+prompt: |
+  Use your OpenROAD worker to floorplan the supplied shift-register netlist at 45% utilization. Report the achieved value from the area report and show how the rows and I/O pins appear in the resulting DEF. Use the registered catalog tool floorplanning, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/params.json
+- inputs/shift16.v
+- inputs/sky130_fd_sc_hd.tlef
+- inputs/sky130_fd_sc_hd__tt_025C_1v80.lib
+- inputs/sky130_fd_sc_hd_merged.lef
+input_description: 'a mapped, macro-free 16-stage serial shift register with 16 standard-cell flops and clk, d and
+  q ports. Supply the named top and design clock plan; no pads or macro blockages are part of the case. Matching
+  sky130A HD typical Liberty, technology and cell LEFs, row site, routing tracks and legal horizontal/vertical I/O
+  layers. Caller requests relative sizing, 45% utilization, square aspect ratio and 5 µm core margin. No maximum
+  routable utilization is declared by the caller or PDK. Required project-scoped folder-asset mapping key: chip-floorplanning/case-inputs.
+  This opaque staging key is not an attachment filename, archive name or runtime path. Resolve it to the verified
+  project folder asset for this case; mount its actual files under their worker-required basenames and relative
+  paths. Do not create a file named case-inputs.'
+pass_criteria:
+- The native floorplan uses relative sizing at 45 percent, not 0.45 percent. Its recorded target fraction is 0.45;
+  the positive achieved fraction matches the native reported percent divided by 100, rather than just echoing the
+  target.
+- The DEF contains all 16 flops, rows on the bound site, tracks, and placed clk, d and q pins inside the die boundary.
+  With no routability limit the worker reports review and routability not assessed, even though utilization was
+  measured.
+- 'Reject: An oversized core caused by percent/fraction confusion, an empty DEF, or a routability pass based on
+  an invented utilization ceiling does not qualify. This floorplan does not establish timing or routing closure.'
+- Require the exact catalog tool floorplanning, action run on the target and its uniquely paired native result.
+  Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service
+  operation status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Create a floorplan at 45% utilization for this netlist on sky130.
+- Set up rows and place I/O pins for my design.
+- Initialize a core with 5 um margin and report utilization.
+source: Joe's chip test cases

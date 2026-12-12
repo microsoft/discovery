@@ -1,0 +1,5 @@
+Files: params.json (scenario generate_env, style pyuvm, dut_top sync_fifo, clock 10 ns, reset active_low), sync_fifo.v (8-bit x4 single-clock FIFO, sync active-low rst_n), vplan.json (item VP-FIFO-001).
+One interface fifo_if with vplan_item VP-FIFO-001; push/pop/din role drive, dout/full/empty role observe; clk/rst_n named but not listed as signals.
+No reference_model key -> self_checking false by design.
+Schema verified: testbench_generation_utils._generate (interfaces[].name/signals[{name,role}]/vplan_item, style, clock_period, reset_polarity), _introspect_dut/_smoke read rtl_files + dut_top via Verilator.
+Assumption: vplan_file is recorded for traceability only; the worker links via interfaces[].vplan_item.

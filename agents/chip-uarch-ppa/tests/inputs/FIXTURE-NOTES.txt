@@ -1,0 +1,4 @@
+Files: params.json (scenario estimate, config {depth 5, width 2, cache_kb 16}, pdk_binding with fo4_ps, cell_density_kge_um2, energy_per_op_fj, reference_condition tt_025C_1v80).
+Schema verified: uarch_ppa_utils._estimate reads config; _node_scaling reads fo4_ps / cell_density_kge_um2 / energy_per_op_fj from caller or pdk_binding; no model_coefficients supplied so all model coefficients stay tool defaults (uncalibrated boundary).
+Density derived from sky130_fd_sc_hd__nand2_1 area 3.7536 um2 (from memory of the public Liberty, not re-read here).
+ASSUMPTION: fo4_ps=50 and energy_per_op_fj=500 are NOT sourced; fixture requires sourced values - replace before treating the binding as identified.

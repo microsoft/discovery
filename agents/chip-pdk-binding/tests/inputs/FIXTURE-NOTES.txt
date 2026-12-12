@@ -1,0 +1,15 @@
+READY-WITH-ASSUMPTION - all references except the LVS deck are real files from the pinned release; release has no standalone metal-stack file, so metal_stack is bound to the nominal tech LEF (which defines the layer stack).
+PDK release: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c (sky130A)
+Files:
+  /input/params.json  946 B  sha256 ba668412b91d6874e3e5421bd48b06e4e43d1cfc9e1c4ae1d9b586dcfdfa926b  source: fixture-authored (local)
+  /input/primitives.v  50512 B  sha256 7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v
+  /input/sky130.lib.spice  16541 B  sha256 17c208a699228f5acb87bf59c09c22a4c4d3937b6766b4957737d34e8e075f64  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.tech/ngspice/sky130.lib.spice
+  /input/sky130_fd_sc_hd.lef  1415362 B  sha256 3a3ea4e9d0973402702764d897659e52fe3d413eb48c306cd811de40a75264fa  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+  /input/sky130_fd_sc_hd.v  3942003 B  sha256 12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
+  /input/sky130_fd_sc_hd__nom.tlef  18167 B  sha256 5de46c6f7c2cf82599b93d30a6459465f770f63c85b36182c672782219938519  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+  /input/sky130_fd_sc_hd__tt_025C_1v80.lib  12841637 B  sha256 8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+  /input/sky130A.map  1676 B  sha256 80a0e06eb733f1ebd3b37f971162112dee2ec0834751ac54ae71a3eead6fbf14  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.tech/klayout/tech/sky130A.map
+  /input/sky130A_mr.drc  53154 B  sha256 caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.tech/klayout/drc/sky130A_mr.drc
+Reference keys renamed to worker _REQUIRED names (drc_rules, lvs_rules, layermap; liberty is a single path; stdcell_lef/cell_models/primitives added).
+Negative control: lvs_rules -> /input/sky130A_lvs_MISSING.tcl is deliberately NOT staged. Expect binding incomplete with missing=lvs_rules.
+sky130.lib.spice staged alone; its .lib/.include children are not staged (worker only pins/hashes it).

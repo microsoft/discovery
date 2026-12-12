@@ -1,0 +1,36 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-eco
+mode: tool
+prompt: |
+  Use your ECO worker in analysis-only mode to cluster the setup paths in this fanout report. Rank the common fix site and reconcile the reported setup slacks without starting a repair wave. Use the registered catalog tool eco, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/dpath_report_checks.rpt
+- inputs/params.json
+input_description: 'an existing OpenSTA report_checks excerpt for a small registered fanout block, from one identified
+  sky130 corner and clock. Include full startpoint, endpoint, path type, instance/pin arcs and slack lines. The
+  reference selection contains two violated max paths to distinct endpoints whose only shared instance is u_shared,
+  one disjoint passing max path and one violated min path. Supply the real clock period, endpoint population and
+  report units (ns); do not synthesize a report to meet a target slack. Required project-scoped folder-asset mapping
+  key: chip-eco/case-inputs. This opaque staging key is not an attachment filename, archive name or runtime path.
+  Resolve it to the verified project folder asset for this case; mount its actual files under their worker-required
+  basenames and relative paths. Do not create a file named case-inputs.'
+pass_criteria:
+- Filtering to max leaves three parsed paths and two violations. Report-scoped WNS is the smaller of the two violated
+  max slacks and TNS is their sum to the report's precision; neither the passing path nor the min path contributes.
+- u_shared ranks first with dominance two and no passing collateral; every other fix site occurs on at most one
+  violated max path. The output identifies its analysis-only basis and does not claim the timing miss was repaired.
+- 'Reject: Mixing hold slack into setup TNS, reporting whole-chip TNS from this excerpt, or asserting a committed
+  ECO wave or timing closure from clustering alone is insufficient.'
+- Require the exact catalog tool eco, action run on the target and its uniquely paired native result. Verify every
+  listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Signoff STA missed setup by 80ps on 34 endpoints. Is this an ECO or a reopen?
+- Cluster the violating paths and tell me which instances dominate.
+- Run a conservative ECO wave on the top dominant cluster and report the response.
+- The last three waves barely moved. Are we plateaued?
+source: Joe's chip test cases

@@ -1,0 +1,4 @@
+Files: params.json only (scenario anomaly_detect). Baseline is the worker's numeric 'baseline' map {area_um2:100, wns:-1.0}; candidate is one inline envelope id 'candidate' with area_um2 120, wns -0.5.
+Candidate carries design/corner(tt)/pdk/tool_version so qor_stats.comparability can assess; threshold_percent 5 (worker floors at 5).
+Schema verified against params.schema.json, run.py validation and qor_analytics_utils._anomaly; polarity declared explicitly (area min, wns max) - matches the worker's known-metric table per tests/test_contract.py.
+Assumption: the worker has no 'baseline envelope' object; the baseline's labelled context is recorded only in baseline_label/fixture_notice (ignored extra keys).

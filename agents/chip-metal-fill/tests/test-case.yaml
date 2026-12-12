@@ -1,0 +1,39 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-metal-fill
+mode: tool
+prompt: |
+  Use metal-fill to insert metal into the available space of this routed block with the supplied sky130 fill rules. Return the filled DEF and show how the design's fill and component counts changed. Use the registered catalog tool metal-fill, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/dpath_routed.def
+- inputs/fill.json
+- inputs/params.json
+- inputs/sky130_fd_sc_hd.tlef
+- inputs/sky130_fd_sc_hd_merged.lef
+input_description: 'a sparse, routed sky130A DEF with a named top, standard-cell instances, connected power rails,
+  no pre-existing fill and an unobstructed region large enough for the bound metal-fill shapes. Required: matching
+  technology and cell LEFs and the actual sky130 fill rules selected by the PDK binding. No independent post-fill
+  density measurement or DRC report is part of this case. Required project-scoped folder-asset mapping key: chip-metal-fill/case-inputs.
+  This opaque staging key is not an attachment filename, archive name or runtime path. Resolve it to the verified
+  project folder asset for this case; mount its actual files under their worker-required basenames and relative
+  paths. Do not create a file named case-inputs.'
+pass_criteria:
+- The filled DEF retains the original top and design instances. Its FILLS header is positive, equals the sum of
+  the per-layer fill entries, and agrees with the reported fill_shapes count.
+- The output identifies the fill configuration actually loaded. Input and output component counts agree with their
+  DEFs, no original component is dropped, and the measured supply-rail count is not reduced.
+- 'Fill insertion is distinguished from density compliance: without a downstream density measurement or deck run,
+  the result makes no density-window or BEOL signoff claim.'
+- 'Reject: An unchanged DEF with zero fill in the specified fillable area, loss of a design instance, or treating
+  a nonzero fill count as proof that all density windows are legal.'
+- Require the exact catalog tool metal-fill, action run on the target and its uniquely paired native result. Verify
+  every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Insert metal fill to meet density on this routed DEF.
+- Run density fill with the sky130 fill config.
+- Fill the design and write a filled DEF for tapeout.
+source: Joe's chip test cases

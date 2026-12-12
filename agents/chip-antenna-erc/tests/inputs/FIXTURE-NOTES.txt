@@ -1,0 +1,7 @@
+READY-WITH-ASSUMPTION - real sky130A Magic tech (antenna directives: 'antenna m1,m2,m3 sidewall 400 2200 400') + real sky130_fd_sc_hd__inv_1 GDS cell; collector drawn locally; no magicrc staged (worker loads tech with -T; release magicrc sources $PDK_ROOT).
+PDK release: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c (sky130A)
+Files:
+  /input/inv_antenna_top.gds  3970 B  sha256 6019014e8444e6f0adf002399778e5a966370eaae64771947137eb97684d15ed  source: gdstk (build_joe_gds.py): sky130_fd_sc_hd__inv_1 copied from fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds, instantiated in top inv_antenna_top + mcon (67/44) on li1 A pin at (0.445,1.19) + met1 collector 1.0 x 600.17 um, no diode
+  /input/params.json  505 B  sha256 5d9c32635cdc4a4b1efe304405e3066be0a3f26b5eee8d6c5317a77db2aeccb7  source: fixture-authored (local)
+  /input/sky130A.tech  168409 B  sha256 41a438ea6254af2655b7624ac4909dbc1529c0be581deede055590e00a83efc8  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.tech/magic/sky130A.tech
+Geometry reference: inv_1 gate area ~ 0.15*(0.65+1.00) = 0.2475 um^2; collector perimeter ~1202 um -> met1 sidewall area (x0.36 um thickness) ~433 um^2 -> ratio ~1750 >> 400 limit. Expect one met1 antenna violation on net A; no waivers.

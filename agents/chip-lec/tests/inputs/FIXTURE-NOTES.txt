@@ -1,0 +1,8 @@
+READY-WITH-ASSUMPTION - real sky130_fd_sc_hd functional models staged under the basename the params expect; assumes the 5 used combinational cells need no UDPs from primitives.v (worker has no primitives key).
+PDK release: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c (sky130A)
+Files:
+  /input/add2_carrydrop.v  521 B  sha256 ad3c48b862d6a9a0a52f87a51d767130bf1656ae75eaff9e22cc9934d52cbb22  source: fixture-authored (local)
+  /input/add2_golden.v  89 B  sha256 8d6377c05e7767d5bb319105b9bec9f279735a38a6ce56fc3a383e346d4710ee  source: fixture-authored (local)
+  /input/params.json  543 B  sha256 ebf00e21726b7cf359c5a761fcfe22fedc21021ffefc7de63ca23d9aced64b2c  source: fixture-authored (local)
+  /input/sky130_fd_sc_hd_functional.v  3942003 B  sha256 12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v (renamed; bytes identical, sha256 12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45)
+Cells used: xor2_1, or2_1, and3_1, xor3_1, maj3_1 (all present). Defect: only a=01,b=01 differs (golden s=010, revised s=000, bit s[1]).

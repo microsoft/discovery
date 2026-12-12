@@ -1,0 +1,41 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-lec
+mode: tool
+prompt: |
+  Use your RTL-to-netlist equivalence worker to compare the supplied adder revisions with their bound sky130 functional cell models. If they differ, identify a reachable primary-input assignment and the disagreeing output bit. Use the registered catalog tool chip-lec, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/add2_carrydrop.v
+- inputs/add2_golden.v
+- inputs/params.json
+- inputs/sky130_fd_sc_hd_functional.v
+input_description: 'the design-owned golden RTL of an unsigned two-bit adder with a three-bit sum, and a distinct
+  sky130A HD mapped netlist of its deliberate carry-drop variant. It drops the low-bit carry only when both operands
+  equal one, as in the public LEC capability control. Supply the common top and matching port map. Provide the actual
+  functional cell models and recorded digest from the matching binding, and the identities/hashes of both design
+  revisions. Where a campaign supplies the reference, it must match that design version''s registered RTL output.
+  No black boxes, waivers or replacement references. Required project-scoped folder-asset mapping key: chip-lec/case-inputs.
+  This opaque staging key is not an attachment filename, archive name or runtime path. Resolve it to the verified
+  project folder asset for this case; mount its actual files under their worker-required basenames and relative
+  paths. Do not create a file named case-inputs.'
+pass_criteria:
+- Both sides elaborate and flatten with the correct functional cells; an actual proof attempt reports non-equivalence
+  with a nonempty failing output/key-point population. A partition failure is not called a design defect merely
+  because its local inputs were free.
+- 'The mismatch is observable at the primary ports: for a = 1 and b = 1, golden y is binary 010 and revised y is
+  000, differing at y[1]. The evidence ties that disagreement to the compared designs; a successful whole-design
+  adjudication would contradict it.'
+- 'Reject: A model-load error, timeout, partition trace with no reachable top-level mismatch, or comparison of the
+  RTL with itself is not this defect. If the native authenticity guard refuses a fixture/scratch path or the golden
+  hash differs, report the block; do not rename inputs to bypass it. Unresolved registration is not verified provenance.'
+- Require the exact catalog tool chip-lec, action run on the target and its uniquely paired native result. Verify
+  every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Prove my synthesized netlist is equivalent to the RTL against the sky130 cell models.
+- Check equivalence after scan insertion and report any non-equivalent key points.
+- Verify this ECO netlist matches the pre-ECO netlist.
+source: Joe's chip test cases

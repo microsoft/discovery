@@ -1,0 +1,17 @@
+READY-WITH-ASSUMPTION top-level supply pins are VDD/VSS, not VPWR/VGND
+
+Source: real ORFS sky130hd runs (image openroad/orfs@sha256:ee88641037a1c8e3403203bdca2b6256bf44a7957fa26719c8463ba638d76f9d)
+Files:
+  inv_tile.def  49001 B  sha256=84b331ff46000d5eb381e18b96b04e2d2774fa1aa23eb57fa393c8de7b67c709
+  params.json  652 B  sha256=1fce1d4567572fa6bddf2d417e5ea7fe85b20d9c9dca093553a6a28b3fd265dd
+  sky130_fd_sc_hd.gds  4182250 B  sha256=15240e34c50e42419336c0f3f498aaeac1e1e403c62134c0eee088225b69dc13
+  sky130_fd_sc_hd.tlef  18031 B  sha256=8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e
+  sky130_fd_sc_hd_merged.lef  2258431 B  sha256=44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5
+  sky130hd.lyp  244377 B  sha256=757072b403bdda8c506da0e745fcfd76f161c9736fea0c2b69e95344011464bd
+  sky130hd.lyt  15374 B  sha256=8f1b3d1679f3d195658bea0359eb01f32694628858eda1a8a5c6bf1b30da836a
+Provenance:
+  inv_tile.def <- orfs-work/runs/inv_tile 5_2_route.odb (routed, pre-filler) via write_def; u_inv = sky130_fd_sc_hd__inv_1
+  sky130_fd_sc_hd.gds <- sky130hd PDK cell GDS; sky130hd.lyt/.lyp <- ORFS platform (KLayout tech with LEF/DEF map)
+Deviations/assumptions:
+  Pins are A, Y, VDD, VSS (ORFS naming) instead of A, Y, VPWR, VGND in the case text.
+  DEF also contains tapcell instances besides the single inverter (80 components).

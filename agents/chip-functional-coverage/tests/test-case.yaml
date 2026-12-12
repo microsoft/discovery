@@ -1,0 +1,36 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-functional-coverage
+mode: tool
+prompt: |
+  Use your RTL-measurement worker and the supplied cocotb test to score the opcode-by-addressing-mode cross. Report the individual covergroups and the cross separately, and name any pair the test never sampled. Use the registered catalog tool functional-coverage, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/alu_cmd_decoder.v
+- inputs/params.json
+- inputs/test_alu_cmd_decoder.py
+input_description: 'RTL for a small ALU command decoder, its HDL top, and one deterministic cocotb test at seed
+  11. On each accepted transaction the test samples the DUT-observed opcode and addressing mode using the worker''s
+  sampler. The verification plan defines ADD/SUB and register/immediate bins, their full four-way cross, and a 100%
+  goal. The test issues exactly ADD/register, ADD/immediate and SUB/register once each. No samples are supplied
+  in lieu of simulation. Required project-scoped folder-asset mapping key: chip-functional-coverage/case-inputs.
+  This opaque staging key is not an attachment filename, archive name or runtime path. Resolve it to the verified
+  project folder asset for this case; mount its actual files under their worker-required basenames and relative
+  paths. Do not create a file named case-inputs.'
+pass_criteria:
+- One real testcase passes and produces three transaction samples at seed 11, a nonempty native coverage database
+  and the worker's reachability evidence.
+- Each individual group hits 2/2 bins (100%), but the cross hits 3/4 (75%). Its only missing combination is SUB/immediate,
+  and the domain verdict is fail for incomplete coverage despite the passing testcase.
+- 'Reject: Scoring caller-provided labels, averaging the two individual 100% results to declare closure, or adding
+  stimulus to cover the deliberate hole is not a measurement of this regression.'
+- Require the exact catalog tool functional-coverage, action run on the target and its uniquely paired native result.
+  Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service
+  operation status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Measure functional coverage of my AXI covergroups and list the open holes.
+- Build a cross-coverage model for opcode x addressing-mode and report closure.
+- Merge functional coverage across these regression seeds and tell me what's uncovered.
+source: Joe's chip test cases

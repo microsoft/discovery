@@ -1,0 +1,42 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-gds-assembly
+mode: tool
+prompt: |
+  Use your KLayout DEF streamout worker to package inv_tile from the supplied routed design and cell GDS. Reopen the written GDS and check the inverter geometry and all four top-level port labels against those inputs. Use the registered catalog tool gds-assembly, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/inv_tile.def
+- inputs/params.json
+- inputs/sky130_fd_sc_hd.gds
+- inputs/sky130_fd_sc_hd.tlef
+- inputs/sky130_fd_sc_hd_merged.lef
+- inputs/sky130hd.lyp
+- inputs/sky130hd.lyt
+input_description: 'routed DEF for inv_tile with one placed sky130A HD inverter and four top-level pins A, Y, VPWR
+  and VGND. Supply DEF units, pin rectangles and locations, routed signal/supply geometry and the reference cell
+  master. This control has no fill shapes. The matching technology LEF, cell LEF and actual inverter cell GDS with
+  device polygons, plus KLayout technology and effective LEF/DEF map for the used routing and pin-label purposes.
+  The input cell GDS, not a LEF bounding box, is the geometry reference. Required project-scoped folder-asset mapping
+  key: chip-gds-assembly/case-inputs. This opaque staging key is not an attachment filename, archive name or runtime
+  path. Resolve it to the verified project folder asset for this case; mount its actual files under their worker-required
+  basenames and relative paths. Do not create a file named case-inputs.'
+pass_criteria:
+- The nonempty GDS reads back with inv_tile as the single top, the placed inverter at the DEF transformation and
+  nonempty device geometry matching the supplied master (not just LEF obstructions). No used routing purpose was
+  ignored.
+- 'All four names A, Y, VPWR and VGND are verified on the written top at their DEF pin locations on the binding''s
+  label layers: 4/4 labeled, zero unresolved. Labels inside the library cell are not counted as top pins.'
+- 'Reject: A merge-only demonstration, positive file size with abstract or missing cell geometry, or a count of
+  arbitrary text labels does not establish this streamout. Missing maps/cell GDS block the case; DRC and LVS on
+  the final GDS remain separate gates.'
+- Require the exact catalog tool gds-assembly, action run on the target and its uniquely paired native result. Verify
+  every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Stream the filled DEF to a final GDSII for tapeout.
+- Merge the core and IO GDS into one top-level GDS.
+- Package the final GDSII from this routed DEF and cell GDS.
+source: Joe's chip test cases

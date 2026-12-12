@@ -1,0 +1,37 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-drc
+mode: tool
+prompt: |
+  Use your DRC worker on the supplied sky130 metal-1 sliver with both engines selected by its binding. Report each engine's result separately and explain what drives the unwaived verdict. Use the registered catalog tool chip-drc, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/met1_sliver.gds
+- inputs/params.json
+- inputs/sky130A.tech
+- inputs/sky130A_mr.drc
+input_description: 'the sky130 metal-1 sliver GDS from the README''s bounded wide/sliver comparison, with its correct
+  top. Use the sliver (one expected KLayout m1.1 marker), not the clean wide layout. Supply the matching control
+  deck revision, sky130A KLayout DRC deck and compatible Magic tech/rc setup, with both engines required by the
+  binding and no waivers. Counts from a different deck are not this reference. Required project-scoped folder-asset
+  mapping key: chip-drc/case-inputs. This opaque staging key is not an attachment filename, archive name or runtime
+  path. Resolve it to the verified project folder asset for this case; mount its actual files under their worker-required
+  basenames and relative paths. Do not create a file named case-inputs.'
+pass_criteria:
+- Both engines inspect the supplied top, with a native KLayout report database and a Magic DRC result. The KLayout
+  breakdown has exactly one m1.1 marker for the sliver; the Magic count is measured independently, not assumed equal.
+- With no waivers, the residual equals the sum of both measured counts and is at least one. The clean flag is false
+  and the domain verdict is fail even if Magic has no marker.
+- 'Reject: A skipped or failed engine reported as zero, a stale wide-control report, or interpreting worker completion
+  as DRC-clean fails the case. Matching decks and control geometry must be supplied before using the one-marker
+  reference.'
+- Require the exact catalog tool chip-drc, action run on the target and its uniquely paired native result. Verify
+  every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Run DRC on this GDS with the sky130 rule deck and report violations.
+- Check the layout for design-rule violations and adjudicate waivers.
+- Is this layout DRC-clean for tapeout?
+source: Joe's chip test cases

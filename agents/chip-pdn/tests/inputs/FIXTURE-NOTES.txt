@@ -1,0 +1,14 @@
+READY
+
+Source: real ORFS sky130hd runs (image openroad/orfs@sha256:ee88641037a1c8e3403203bdca2b6256bf44a7957fa26719c8463ba638d76f9d)
+Files:
+  params.json  565 B  sha256=c0ff5c89de5b1f1cfee7aeae2eaa8bc8a286bc1ecaa432dde83180bc283a5377
+  pdn.tcl  1419 B  sha256=9eaae847e8a513ab9b167ad23e81d44f3d8685e84f7f0e44592fbbecb3c01716
+  shift16_floorplan.def  12090 B  sha256=1ecd5a6a5c1ec04c0c80cae42c17c066e90c1a30598f8e6ab0bdc7df49aa3510
+  sky130_fd_sc_hd.tlef  18031 B  sha256=8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e
+  sky130_fd_sc_hd_merged.lef  2258431 B  sha256=44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5
+Provenance:
+  shift16_floorplan.def <- orfs-work/runs/shift16 2_3_floorplan_tapcell.odb (pre-PDN: rows, tapcells, unplaced cells, no SPECIALNETS) via openroad read_db/write_def
+  pdn.tcl <- sky130hd platform pdn.tcl (ORFS); tlef/merged LEF <- sky130hd PDK
+Deviations/assumptions:
+  Supply nets are VDD/VSS (ORFS sky130hd convention) mapped to cell pins VPWR/VGND by pdn.tcl/global connect.

@@ -1,0 +1,34 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-dfm-litho-yield
+mode: tool
+prompt: |
+  Use your KLayout lithography worker on the supplied four-bar GDS and its geometric screening limits. Tell me which drawn patterns it flags and which aspects of printability it did not evaluate. Use the registered catalog tool chip-dfm, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/four_bar.gds
+- inputs/params.json
+input_description: 'the four-bar GDS control described by the worker capability check, on layer/datatype 68/20.
+  It contains one 0.05 µm sliver, a pair of 0.5 µm-wide bars separated by 0.05 µm, and a well-separated wide bar.
+  Supply the test binding''s geometric screening rules for that layer only: minimum width and minimum spacing both
+  0.10 µm. These control limits are not asserted to be production foundry rules. Required project-scoped folder-asset
+  mapping key: chip-dfm-litho-yield/case-inputs. This opaque staging key is not an attachment filename, archive
+  name or runtime path. Resolve it to the verified project folder asset for this case; mount its actual files under
+  their worker-required basenames and relative paths. Do not create a file named case-inputs.'
+pass_criteria:
+- On layer 68/20 the per-layer evidence includes both width_below_printability and space_below_resolution, each
+  with a positive count and 0.10 µm limit, consistent with the sliver and narrow gap respectively.
+- The requested layer is assessable, unscreened_layers is zero, and the nonzero geometric hotspot count yields a
+  fail verdict. The report leaves aerial-image, resist, process-window and OPC verification out of scope.
+- 'Reject: Scoring a supplied hotspot list instead of opening the GDS, treating an absent layer as clean, or inferring
+  OPC readiness or wafer yield from the two drawn patterns is insufficient.'
+- Require the exact catalog tool chip-dfm, action run on the target and its uniquely paired native result. Verify
+  every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Run DFM and recommended-rule checks on this layout for sky130.
+- Screen this GDS for geometric lithography hotspots against the node deck.
+- Estimate critical-area yield and list the worst DFM offenders.
+source: Joe's chip test cases

@@ -1,0 +1,5 @@
+READY
+Files: params.json, status_bridge.v (status_a[1:0] registered on clk_a; per-lane lane{0,1}_ff1 -> lane{0,1}_ff2 on clk_b; only second-stage word status_sync exposed; no resets, Gray, handshake, qualifier or FIFO).
+params.json: scenario synchronizer_verify, top status_bridge, rtl_files [/input/status_bridge.v], legacy flat domain_map {clk_a: A, clk_b: B}; no bus_protocols, waivers or formal.
+Schema source: cdc_rdc_utils.dispatch (scenarios, domain_map normalization, rtl_files) + catalog-details cdc_signoff example.
+Expected: both lanes 2-flop synchronized; 2-bit bus with no declared scheme -> multi-bit coherency failure.

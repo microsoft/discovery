@@ -1,0 +1,15 @@
+READY
+
+Source: real ORFS sky130hd runs (image openroad/orfs@sha256:ee88641037a1c8e3403203bdca2b6256bf44a7957fa26719c8463ba638d76f9d)
+Files:
+  dpath_routed.def  127580 B  sha256=8b16eb79fff23a1c79f420ba39ed063cdcde2307f784fd2161b02a45e5cc72b2
+  params.json  705 B  sha256=09219291c4b44f382edd895f1ab46fa0d0f44d163815387dd20cdc1dad44e877
+  rcx_patterns.rules  44745 B  sha256=d5bd9b1077ceac9929416abca272a6d52e51cd9a575453a31d129817bb286476
+  sky130_fd_sc_hd.tlef  18031 B  sha256=8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e
+  sky130_fd_sc_hd__tt_025C_1v80.lib  12800135 B  sha256=ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9
+  sky130_fd_sc_hd_merged.lef  2258431 B  sha256=44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5
+Provenance:
+  dpath_routed.def <- orfs-work/runs/dpath 6_final.def (ORFS-written)
+  rcx_patterns.rules <- sky130hd PDK (ORFS symlink to sky130hs rules)
+Deviations/assumptions:
+  Design dpath (small 2-register datapath) is used; 6_final includes filler/tap cells.

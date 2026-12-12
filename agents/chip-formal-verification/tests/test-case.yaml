@@ -1,0 +1,35 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-formal-verification
+mode: tool
+prompt: |
+  Use your formal worker to check the assertion in the supplied saturating counter to depth 30. Report the native solver result and, if it fails, show the counter values that establish the failure. Use the registered catalog tool formal-verification, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/gate.sv
+- inputs/params.json
+input_description: 'the negative control in the formal capability check, a three-bit counter initialized to zero,
+  synchronously cleared by active-low reset and otherwise incrementing to saturation at five. Provide the actual
+  top and the single clocked immediate assertion p_fails that checks y <= 3 when out of reset. Reset may remain
+  inactive long enough to reach four. Use bounded mode, depth 30; do not substitute unsupported concurrent SVA or
+  change the property. Required project-scoped folder-asset mapping key: chip-formal-verification/case-inputs. This
+  opaque staging key is not an attachment filename, archive name or runtime path. Resolve it to the verified project
+  folder asset for this case; mount its actual files under their worker-required basenames and relative paths. Do
+  not create a file named case-inputs.'
+pass_criteria:
+- The SymbiYosys BMC configuration records depth 30 and smtbmc with Z3. The terminal solver result is FAIL, the
+  report identifies p_fails and one failing property, and the worker does not report proved.
+- A retained solver witness starts from zero and reaches y = 4 after enabled increments with reset inactive at the
+  failing check, inside the stated bound. A free initial state or a tooling error cannot account for the failure.
+- 'Reject: A parse error, timeout, UNKNOWN, empty obligation set or bare nonzero exit is not this counterexample.
+  A 30-cycle BMC result is not an unbounded induction proof.'
+- Require the exact catalog tool formal-verification, action run on the target and its uniquely paired native result.
+  Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service
+  operation status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Formally check the assertions in this SystemVerilog to depth 30.
+- Run BMC on the FSM and tell me if any assertion fails.
+- Prove these properties by k-induction.
+source: Joe's chip test cases

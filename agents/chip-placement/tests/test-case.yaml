@@ -1,0 +1,38 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-placement
+mode: tool
+prompt: |
+  Run global and detailed placement on this floorplan with the placement worker at a target density of 0.60. Return the legalized placement and distinguish the target from the utilization OpenROAD actually reported. Use the registered catalog tool placement, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/params.json
+- inputs/shift16_floorplan_pdn.def
+- inputs/sky130_fd_sc_hd.tlef
+- inputs/sky130_fd_sc_hd_merged.lef
+input_description: 'a small floorplan DEF with a named top, legal rows and sites, movable connected standard cells,
+  fixed I/O, and existing supply rails. Leave enough row capacity for a target density of 0.60. Required: the matching
+  technology and cell LEFs, site and power-grid binding, plus any library or physical-cell files the binding references.
+  This is ordinary placement, not timing-driven placement. Required project-scoped folder-asset mapping key: chip-placement/case-inputs.
+  This opaque staging key is not an attachment filename, archive name or runtime path. Resolve it to the verified
+  project folder asset for this case; mount its actual files under their worker-required basenames and relative
+  paths. Do not create a file named case-inputs.'
+pass_criteria:
+- The placement settings record 0.60 as a fraction. Achieved utilization is a separate value matching the native
+  design-area report's utilization percentage divided by 100, not an echo of the target.
+- The native detailed-placement and check_placement evidence supports the legality result; the placed DEF preserves
+  the supplied movable instances with legal row/site locations and no overlaps.
+- The measured number of supply rails in and out is preserved and the count of unattached supply pins does not increase;
+  no timing-closure claim follows from placement legality.
+- 'Reject: A placement without a successful legality check, a missing achieved utilization replaced with 0.60, or
+  a placed DEF that dropped a pre-existing supply rail.'
+- Require the exact catalog tool placement, action run on the target and its uniquely paired native result. Verify
+  every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Run global and detailed placement at 0.6 density on this floorplan.
+- Legalize placement and report density.
+- Place the design timing-driven with this SDC.
+source: Joe's chip test cases

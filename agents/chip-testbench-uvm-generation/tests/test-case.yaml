@@ -1,0 +1,38 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-testbench-uvm-generation
+mode: tool
+prompt: |
+  Use testbench-generation to scaffold a UVM-style FIFO environment linked to the supplied coverage-plan item. Check the declared wiring against the RTL and tell me exactly what the smoke check and scoreboard can establish without a reference model. Use the registered catalog tool testbench-generation, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/params.json
+- inputs/sync_fifo.v
+- inputs/vplan.json
+input_description: 'complete RTL and top name for a small single-clock synchronous FIFO, its clock period and reset
+  polarity, and a single interface declaration with the real push, pop, data and status port names and their drive/observe
+  roles. Required: a verification-plan item for the FIFO interface and its full/empty behavior, referenced by ID
+  in that declaration. Request a pyuvm-style scaffold; deliberately supply no executable reference model. No PDK
+  is involved. Required project-scoped folder-asset mapping key: chip-testbench-uvm-generation/case-inputs. This
+  opaque staging key is not an attachment filename, archive name or runtime path. Resolve it to the verified project
+  folder asset for this case; mount its actual files under their worker-required basenames and relative paths. Do
+  not create a file named case-inputs.'
+pass_criteria:
+- The generated FIFO interface artifact contains driver, monitor, scoreboard and UVM-style sequence scaffolding.
+  Its recorded verification-plan ID matches the supplied item, with zero missing linkages.
+- 'The interface check actually reads the elaborated top''s port directions: no unknown signal and no DUT output
+  driven by the bench. The native Verilator lint-only smoke result is distinguished from a behavioral simulation.'
+- With no reference model, self_checking is false and the scoreboard refuses to compare rather than returning success.
+  The scaffold is reviewable, not evidence that FIFO ordering or coverage goals were verified.
+- 'Reject: A generated stub is described as a working FIFO reference model, port checking is claimed without successful
+  introspection, or lint-only smoke is reported as functional coverage.'
+- Require the exact catalog tool testbench-generation, action run on the target and its uniquely paired native result.
+  Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service
+  operation status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Generate a cocotb testbench with driver, monitor, and scoreboard for this AXI-Lite slave.
+- Scaffold a UVM-style environment for my FIFO and wire it to the coverage plan.
+- Build a BFM and reference-model stub for this SPI master and smoke-test it.
+source: Joe's chip test cases

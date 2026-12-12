@@ -1,0 +1,5 @@
+READY
+Files: params.json, axis_source_if.sv (8-bit AXI-Stream source interface: ACLK, ARESETn active-low, TVALID, TREADY, TDATA[7:0]), vplan.md (VP-AXIS-001/002 + VP-AXIS-CTRL).
+params.json: scenario author_assertions (authors + structural vacuity screen), dut_top axis_source, 3 implication intents on clk ACLK with disable !ARESETn: p_tvalid_hold (TVALID && !TREADY |-> ##1 TVALID), p_tdata_stable (same antecedent |-> ##1 $stable(TDATA)), p_ctrl_vacuous (1'b0 |-> TVALID, deliberate control, not repaired).
+Schema source: assertion_generation_utils.dispatch/_author/_author_one (intent[].name/kind/clk/disable/signals.antecedent/consequent/vplan_item). Worker reads only params; .sv/.md are context.
+Expected: 3 authored, vacuous=1 (p_ctrl_vacuous) -> verdict fail by design.

@@ -1,0 +1,4 @@
+SYNTHETIC DRC REPORT - fixture only, not a real design
+block: dr_fixture_block
+rule met1.2 (spacing) : 1 violation at (10.000, 20.000)
+unwaived violations: 1

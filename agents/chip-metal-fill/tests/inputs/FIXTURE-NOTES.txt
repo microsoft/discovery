@@ -1,0 +1,14 @@
+READY
+
+Source: real ORFS sky130hd runs (image openroad/orfs@sha256:ee88641037a1c8e3403203bdca2b6256bf44a7957fa26719c8463ba638d76f9d)
+Files:
+  dpath_routed.def  72872 B  sha256=dff002cdda8907db1cdaaab82b1a823da75a19bfeb3c823e9eeb3b2c99e50545
+  fill.json  2873 B  sha256=42a7826959f8e3eea7c35004246a2123dc9e5d1134dca8e91c0840c3c4d365ff
+  params.json  503 B  sha256=5c9b344587962db4224223ef15938a400c937af512925cde8fcbf0746c511488
+  sky130_fd_sc_hd.tlef  18031 B  sha256=8e99b4e8b016db0713029ebcae6b2cc2aedd9c2c49682e2f23521dd0b1a2085e
+  sky130_fd_sc_hd_merged.lef  2258431 B  sha256=44180aaa0068b1fcb0789f128b090304c01ad48f511d3f7afa66c90b3e176ec5
+Provenance:
+  dpath_routed.def <- orfs-work/runs/dpath 5_2_route.odb (detail-routed, before filler insertion, no FILLS) via write_def
+  fill.json <- ORFS sky130hd platform fill.json (copied from image)
+Deviations/assumptions:
+  none

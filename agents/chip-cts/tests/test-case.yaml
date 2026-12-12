@@ -1,0 +1,40 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-cts
+mode: tool
+prompt: |
+  Use your TritonCTS worker to build the clock tree on the supplied placed shift register with its own SDC and library views. Report the buffers added to clk and the measured insertion delay, keeping a measurement distinct from a budget check. Use the registered catalog tool cts, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/FIXTURE-NOTES.txt
+- inputs/params.json
+- inputs/shift16.sdc
+- inputs/shift16_placed.def
+- inputs/sky130_fd_sc_hd.tlef
+- inputs/sky130_fd_sc_hd__tt_025C_1v80.lib
+- inputs/sky130_fd_sc_hd_merged.lef
+input_description: 'a legal placed DEF of a 16-flop shift register with one unbuffered clock, connected supply rails
+  and space for clock cells. Its SDC defines clk at 10 ns; neither the caller nor the binding declares an insertion-delay
+  budget. Matching sky130A HD technology and cell LEFs, typical-corner Liberty, approved clock-buffer masters, supply
+  names and the binding''s clock and signal wire-RC layers. The 16 original clock pins can be identified in the
+  input DEF. Required project-scoped folder-asset mapping key: chip-cts/case-inputs. This opaque staging key is
+  not an attachment filename, archive name or runtime path. Resolve it to the verified project folder asset for
+  this case; mount its actual files under their worker-required basenames and relative paths. Do not create a file
+  named case-inputs.'
+pass_criteria:
+- The per-clock native log reports a positive buffer addition or resize count for clk and zero unbuffered clocks.
+  The post-CTS DEF retains all 16 sinks; the inserted-instance census is nonempty and contains no master outside
+  the approved set.
+- The propagated-clock reports contain finite skew and insertion delay in ns for clk. Insertion delay agrees with
+  its latency report, has status not_gating and has no budget; missing delay is not the same outcome.
+- 'Reject: An unchanged DEF with only a design-wide buffer count, an unapproved dummy-load cell, lost supply rails
+  or a null delay labeled as meeting budget fails the case. Missing RC or library views block it.'
+- Require the exact catalog tool cts, action run on the target and its uniquely paired native result. Verify every
+  listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Synthesize a clock tree on this placed DEF and report skew.
+- Build CTS and give me insertion delay and buffer count.
+- Balance the clock tree for this design.
+source: Joe's chip test cases

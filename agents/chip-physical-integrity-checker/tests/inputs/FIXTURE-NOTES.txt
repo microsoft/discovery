@@ -1,0 +1,5 @@
+Files: params.json (scenario integrity_check), netlist.v (module TOP: one UNKNOWN instance u0 between input A and output Y; no assign), cells.lib (Liberty-syntax list with cell BUF only).
+Schema verified: physical_integrity_checker_utils._integrity reads pdk_binding (nonempty dict), netlist, liberty (or binding.liberty), required_checks; dispatch scenario 'integrity_check'.
+No odb/def_file supplied, so _openroad_checks returns {} and no OpenROAD/PDK path is used.
+Expected: netlist_assigns=0, unmapped_cells=1 (reports/unmapped_cells.rpt lists UNKNOWN), verdict fail.
+pdk_binding is a synthetic placeholder (nonempty as required); no in-container PDK files relied on.

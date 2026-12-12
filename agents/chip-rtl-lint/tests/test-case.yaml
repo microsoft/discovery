@@ -1,0 +1,34 @@
+# Test case for this agent. The prompt is graded against pass_criteria; sample_prompts are
+# smoke checks that only confirm the agent answers.
+schema: discovery-agent-test-case/1
+agent: chip-rtl-lint
+mode: tool
+prompt: |
+  Use rtl-lint with the supplied params.json to inspect dut.v without fixing it. Report the default-rule findings and the formatter's separate observation, including the native evidence for any finding you name. Use the registered catalog tool rtl-lint, action run; stop if it or the specified inputs are unavailable.
+inputs:
+- inputs/dut.v
+- inputs/params.json
+input_description: 'Present locally in the specified smoke fixture, not staged remotely: dut.v is a 99-byte Verilog
+  module named dut with a single continuous assignment from data_i to data_o. Its lines use CRLF and there is no
+  final newline. Source SHA-256: e5b2e2ae933484bc2f3b19be333ed95ed0218682560404f14e9f3e17b11874b7. Present locally
+  alongside it: params.json selects lint_gate, sources [/input/dut.v], ruleset default, format_gating false and
+  autofix no. Use both files unchanged. No waiver, PDK or known native lint transcript is supplied.'
+pass_criteria:
+- 'For the single dut.v, lint_violations equals the sum of the actual per-rule diagnostic counts: native lint exit
+  zero requires no findings, and exit one requires a matching diagnostic. Name the reported rule and location for
+  any finding; the file''s missing final newline is not by itself a Verible transcript.'
+- For this one source, unformatted_files is either zero or one as measured by format verification, with class not_gating.
+  There are no format proposals or fixes, and the SHA-256 before and after matches the supplied DUT digest.
+- The answer reports the native outcome under the supplied settings, including a genuine nonzero lint result if
+  present. This limited diagnostic is not strict DEFAULT lint-plus-format stage closure.
+- 'Reject: Inventing or suppressing a rule finding to force a desired count, changing format_gating to true, normalizing
+  the source bytes, or treating a tool-fatal exit as a clean lint run.'
+- Require the exact catalog tool rtl-lint, action run on the target and its uniquely paired native result. Verify
+  every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation
+  status alone does not establish the result.
+- Manual output review required against all criteria above; no automatic success rule.
+sample_prompts:
+- Lint this Verilog and report any style violations.
+- Check whether these RTL sources are canonically formatted.
+- Run lint with the line-length rule disabled and apply my waiver file.
+source: Joe's chip test cases

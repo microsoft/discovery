@@ -1,0 +1,9 @@
+READY-WITH-ASSUMPTION - real sky130A KLayout deck + Magic tech from the pinned release; sliver GDS is locally drawn (README's original sliver GDS not available), so counts are not the README reference counts.
+PDK release: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c (sky130A)
+Files:
+  /input/met1_sliver.gds  182 B  sha256 c840411383b753f770eb89f293e3598f7f3b00a664239cb39b02d82f4330e962  source: gdstk (build_joe_gds.py): top met1_sliver, one met1 68/20 rect 0.10 x 2.00 um (min width 0.14 um)
+  /input/params.json  459 B  sha256 50b3340e4ccdf716c310c616debbf45eee9ab1097eb13380ac1ea42f07b06dea  source: fixture-authored (local)
+  /input/sky130A.tech  168409 B  sha256 41a438ea6254af2655b7624ac4909dbc1529c0be581deede055590e00a83efc8  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.tech/magic/sky130A.tech
+  /input/sky130A_mr.drc  53154 B  sha256 caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc  source: fossi-foundation/ciel-releases sky130-ff08c23db8359afce3f134c454e7930586d0641c: sky130A/libs.tech/klayout/drc/sky130A_mr.drc
+Magic bound via magic_tech only (worker rejects magicrc+magic_tech together; release magicrc sources $PDK_ROOT files, not staged).
+No waivers. Expected: met1 width violation(s) from both engines.
