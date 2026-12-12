@@ -5,5 +5,5 @@
   ],
   "prompt": "Use normal_mode_analysis on the C-alpha atoms of 1UBQ.pdb with n_modes set to 3. Return the residue count, mode count and mean square fluctuation from the structure's result row. Do not model changes to the protein.",
   "expected": "The 1UBQ.pdb row in nma.json represents 76 C-alpha sites and the three requested modes. The computed mean_sqflucts is finite and positive for this non-rigid structure. The echoed n_modes setting, a structure count, or a list of suggested mobile sites alone is insufficient.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

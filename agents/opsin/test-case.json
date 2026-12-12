@@ -1,9 +1,9 @@
 {
-  "inputs": "Attach alcohol-name.txt (in test-inputs/). contains only the name ethanol. The native name key preserves the input; the structure is a separate backend result.",
+  "inputs": "Attach alcohol-name.txt (in test-inputs/). Contains only the name ethanol. The native name key preserves the input; the structure is a separate backend result.",
   "files": [
     "alcohol-name.txt"
   ],
   "prompt": "Use name_to_structure on alcohol-name.txt only, with output_format SMILES. Return the single name and the converted SMILES from structures.json. No database lookup or generation of other structures.",
   "expected": "structures.json contains exactly one row named ethanol. The structure in its smiles field decodes to one neutral connected molecule with two carbons, one oxygen and the connectivity C-C-O. Equivalent valid SMILES spellings are acceptable; a same-formula ether, a null value or an echoed name is not a conversion. The wrapper forwards the backend's spelling, so verify connectivity rather than matching a literal string.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values. Automatic answer check (case-insensitive regular expression): ethanol[\\s\\S]*\\b(CCO|OCC|C\\(C\\)O)\\b"
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values. Automatic answer check (case-insensitive regular expression): ethanol[\\s\\S]*\\b(CCO|OCC|C\\(C\\)O)\\b"
 }

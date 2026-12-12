@@ -2,5 +2,5 @@
   "inputs": "No input files needed. Two spellings of ethanol, water and an unclosed ring. The helper canonicalizes before deduplicating and preserves first-seen order.",
   "prompt": "Use validate_smiles_list on OCC, O, CCO, C1CC in that order. Return the list produced by the helper. Do not repair invalid strings, score molecules, start a population or run a search.",
   "expected": "The returned list has exactly two elements, CCO then O: the first ethanol spelling is canonicalized and the later duplicate is omitted. The malformed C1CC contributes no entry. Sorting, echoing all four inputs or rejecting both valid molecules does not pass.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

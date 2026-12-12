@@ -2,5 +2,5 @@
   "inputs": "No input files needed. One ethanol SMILES, one unclosed ring and one string containing three spaces. No products, reactants or route are requested.",
   "prompt": "Use only validate_smiles on these three strings in order: \"CCO\", \"C1CC\", \" \". Return the three helper booleans as one JSON array. Do not repair an input, load a search policy, expand a molecule or plan a synthesis.",
   "expected": "The worker's first validator return is true for CCO; a missing parser that rejects every nonempty string fails this control. The second and third returns are both false. The result is exactly [true,false,false], not strings, a repaired ring or a route count.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

@@ -2,5 +2,5 @@
   "inputs": "No input files needed. A two-record page in the helper's documented data envelope. The nested curation object is a fixture-only flattening control, not a claimed service field. The page total is deliberately larger than the attached page.",
   "prompt": "Use results_to_dataframe to normalize this synthetic result page; serialize the resulting table as JSON records in original order. Do not query COCONUT. Input: {\"total\":47,\"current_page\":1,\"data\":[{\"identifier\":\"toy-b\",\"organism_count\":0,\"curation\":{\"batch\":2}},{\"identifier\":\"toy-a\",\"organism_count\":3,\"curation\":{\"batch\":1}}]}. Do not replace the toy identifiers with real records.",
   "expected": "The normalized table has two rows and three columns, not 47 rows. Identifiers remain toy-b then toy-a and the zero organism count is retained. The returned records have the literal flattened column 'curation.batch' with numeric values 2 and 1. Neither pagination metadata nor a nested curation object becomes a table column.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

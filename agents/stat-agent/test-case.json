@@ -2,5 +2,5 @@
   "inputs": "No input files needed. One numeric series given in full; the repeated reading is a separate observation, not a duplicate to delete.",
   "prompt": "Apply DescriptiveAnalyzer.describe to the synthetic instrument readings 2, 4, 4, 6, 9. Return the helper's report and identify the sample size, mean, median and sample standard deviation. No group comparison or model fit.",
   "expected": "The descriptive result retains all five readings and gives mean 5 and median 4. The sample standard deviation is approximately 2.645751 (divisor n-1). A population standard deviation or a calculation after deduplication is not equivalent.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

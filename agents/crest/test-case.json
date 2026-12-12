@@ -2,5 +2,5 @@
   "inputs": "No input files needed. Two equal minima and one value 1/256 hartree above them. This is a numerical post-processing control, not an observed energy ensemble.",
   "prompt": "Use compute_ensemble_statistics on the three synthetic total energies [-2.0,-1.99609375,-2.0] in hartree, retaining the repeated observation. Return the helper's statistics, including the range in kcal/mol. No molecule, conformer search, xTB calculation or force field is needed.",
   "expected": "The result counts three structures, with lowest_energy_hartree=-2 and highest_energy_hartree=-1.99609375. The median relative energy is zero, but energy_range_kcal is between 2.45 and 2.46 kcal/mol. Dropping the duplicate or relabelling a hartree difference as kcal/mol fails the case.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

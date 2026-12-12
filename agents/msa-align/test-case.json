@@ -1,9 +1,9 @@
 {
-  "inputs": "Attach short-records.fasta (in test-inputs/). contains short_a and short_b, each the same eight characters ACGTACGT. These are artificial formatting controls.",
+  "inputs": "Attach short-records.fasta (in test-inputs/). Contains short_a and short_b, each the same eight characters ACGTACGT. These are artificial formatting controls.",
   "files": [
     "short-records.fasta"
   ],
   "prompt": "Use align with method mafft on short-records.fasta only. Return the aligned FASTA and report its record IDs and alignment length. Do not add sequences, search a database or infer relationships.",
   "expected": "alignment.fasta parses as exactly two records with IDs short_a and short_b. Each aligned string is eight characters long and equals ACGTACGT ignoring letter case. Require the MAFFT result for the supplied file as well as the alignment artifact. An input echo or successful exit without aligned records is not a demonstrated alignment.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

@@ -5,5 +5,5 @@
   ],
   "prompt": "Here's a CP2K output file, stress.out. What's the stress tensor in it? Give me the unit, the matrix and the pressure as your CP2K output parser reports them.",
   "expected": "The native stress_tensor has unit GPa and the three rows [[3,0.5,0],[0.5,6,0],[0,0,9]], including both shear entries. Its derived pressure is -6 GPa (negative trace divided by three), not +6, -18 or an energy. A freshly simulated number is not a parse of this fixture.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

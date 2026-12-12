@@ -2,5 +2,5 @@
   "inputs": "No input files needed. Two synthetic JSON records; the first uses alternate keys name and seq, the second has neither key. No biological characters or identifiers are submitted.",
   "prompt": "Use read_sequences_json only on [{\"name\":\"marks\",\"seq\":\"! ?\"},{}]. Return its ordered list of ID/string pairs as JSON arrays. This is a parser test on punctuation and a missing value. Do not supply real sequences, load a model, embed, fold, design or run inference.",
   "expected": "The first returned pair is ['marks','XX']: the internal space is removed before both nonstandard characters become X. The second pair is ['seq_1',''], using the original zero-based position and retaining the empty value. A tensor shape or a replacement sequence is not a parse.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

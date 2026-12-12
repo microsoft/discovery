@@ -5,5 +5,5 @@
   ],
   "prompt": "Syntax-check counter16.v with the Icarus Verilog syntax-check action as supplied. Report the compiler outcome for that file. Do not edit it, run a simulation or substitute another module.",
   "expected": "The invoked action is iverilog_syntax_check for the supplied counter16.v; the native compile succeeds and emits the wrapper's 'No syntax errors' marker. A version banner, help text, an analysis of the Verilog in prose, or a file-not-found diagnostic is not a compile of this fixture. No repair or simulation is needed.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

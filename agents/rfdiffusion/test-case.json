@@ -5,5 +5,5 @@
   ],
   "prompt": "Give me the chain table for the attached chains.pdb: for each chain, the residue count and the first and last residue numbers.",
   "expected": "The get_pdb_chain_info mapping has only chain A, with two residues starting at 4 and ending at 5. Water residue 91 is excluded: counting all coordinate records gives the wrong count and end. A generated model is not evidence of parsing this text.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

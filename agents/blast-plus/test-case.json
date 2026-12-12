@@ -1,9 +1,9 @@
 {
-  "inputs": "Attach short-records.fasta (in test-inputs/). two eight-base toy records with distinct headers. Use an empty output directory so a pre-existing index cannot pass.",
+  "inputs": "Attach short-records.fasta (in test-inputs/). Two eight-base toy records with distinct headers. Use an empty output directory so a pre-existing index cannot pass.",
   "files": [
     "short-records.fasta"
   ],
   "prompt": "Use makeblastdb once with dbtype nucl and short-records.fasta as the sole input. Retain the nucleotide index files and makeblastdb.json for inspection. I only need the database built for now; I'll search it later.",
   "expected": "makeblastdb.json contains one row with db='short-records' and returncode=0, accompanied by nonempty short-records.nin and short-records.nsq nucleotide index files. An independent read of the generated nucleotide database (BLAST+ blastdbcmd -info) shows 2 sequences and 16 total bases. The wrapper does not return these counts in JSON; an exit code or a count from the input FASTA is not index evidence.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

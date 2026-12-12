@@ -2,5 +2,5 @@
   "inputs": "No input files needed. Stage only the literal one-site XYZ from the prompt in the action's input directory. With no neighbours, ASE EMT's Cu energy is the isolated-atom offset (3.51 eV) and its force is zero.",
   "prompt": "Use optimize_structure with fmax 0.05 on this single nonperiodic XYZ file, isolated-cu.xyz. Report both native EMT energies in eV and the final geometry. This is an isolated-atom reference, not bulk copper. 1 Isolated Cu atom, angstroms Cu 0.0 0.0 0.0",
   "expected": "The isolated-cu.xyz row of optimization.json gives initial and final potential energies of 3.51 eV; a zero energy referenced to an isolated atom is not the EMT convention used here. The written isolated-cu_opt.xyz has exactly one Cu at (0,0,0) within 0.000001 angstrom in each component. No cell or second atom may be substituted.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

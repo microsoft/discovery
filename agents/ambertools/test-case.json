@@ -5,5 +5,5 @@
   ],
   "prompt": "Here's a cpptraj output file, distance.dat. Parse it and give me the two numeric columns as JSON arrays under their original headers.",
   "expected": "The parsed Frame column contains exactly [1,2] as numbers; the second comment is neither a row nor a new header. The Distance column preserves [2.5,1.25] in that order. A figure, an echoed table or one averaged value is not the parsed column pair.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

@@ -5,5 +5,5 @@
   ],
   "prompt": "Check the proposed input directory for dock_ligands. Its sole file is alcohol-example.smi and no receptor_prm was supplied. Report whether this input can be used as-is. Do not convert the file, choose a receptor, invoke docking or produce scores.",
   "expected": "With the named file present, the input check identifies both missing requirements: a ligand SD/SDF file and receptor_prm. The wrapper's diagnostic is 'need ligand SD file and receptor_prm'. No rbdock process, pose file or score is produced. An inaccessible directory, license error, generic process failure or empty list of poses is not evidence of this check.",
-  "evidence": "Response-only task: inspect the final answer against each expected item."
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
 }

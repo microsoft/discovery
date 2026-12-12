@@ -2,5 +2,5 @@
   "inputs": "No input files needed. Pilot .github/smoke/inputs/alignments.sam is the sole attachment. A SAM alignment is not a .fa or .fasta file; no sequence extraction is needed for this check. Not shipped in the catalog: alignments.sam (file type .sam is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
   "prompt": "Check whether cluster accepts a directory whose only input is alignments.sam. Use the supplied directory unchanged. Report the input diagnostic; do not extract reads, build a database, cluster or search other records.",
   "expected": "With alignments.sam visible, the cluster action emits 'no fasta files found'. This is the cluster input filter, not the search action's query diagnostic. No easy-cluster process or clusters_cluster.tsv follows. A missing mount, a failed downstream executable or an empty cluster table does not establish this rejection.",
-  "evidence": "Response-only task: inspect the final answer against each expected item."
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
 }

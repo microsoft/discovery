@@ -2,5 +2,5 @@
   "inputs": "No input files needed. The public arXiv ID is the catalog README's paper-lookup example. Requires an accessible Scigantic MCP connection; list membership is service data.",
   "prompt": "Use one lookup_paper call for arXiv 2103.00020. Return the paper identity and at most one item from each dataset list, clearly separating datasets mentioned in the paper from catalog suggestions. Say if either list is empty. Do not access archives or download data.",
   "expected": "A successful lookup for 2103.00020 identifies Learning Transferable Visual Models From Natural Language Supervision; verify the identity against the connector response. Each reported item is traceable to the correct native list, paperLinks or suggestedArchives. Do not promote a suggestion to a paper citation; an unavailable call is not two empty lists.",
-  "evidence": "Response-only task: inspect the final answer against each expected item."
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
 }

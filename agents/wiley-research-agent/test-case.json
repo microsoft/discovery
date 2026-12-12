@@ -2,5 +2,5 @@
   "inputs": "No input files needed. One natural-language publication search via the configured Wiley Nexus connection. There is no frozen ranking or assumed subscription access.",
   "prompt": "Papers only: make one Wiley Nexus search_publications call with max_results 1 for the question 'How do rain gauges measure precipitation?' Return the matched publication's title, journal and DOI or Wiley link if present. No excerpts, full-text downloads or saved review. Say if there is no hit.",
   "expected": "The paired search_publications response contains a hit for the bounded query. Match the reported title, journal and at least one bibliographic locator (DOI or wol_link) to that hit. No second search, download_publication call, quoted passage or persisted review is needed. A fabricated citation, zero hits or an authorization error is not a demonstrated bibliographic match.",
-  "evidence": "Response-only task: inspect the final answer against each expected item."
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
 }

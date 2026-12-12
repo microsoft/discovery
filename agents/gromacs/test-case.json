@@ -5,5 +5,5 @@
   ],
   "prompt": "Read the attached md.mdp and tell me dt in fs, nstxout_compressed, gen_vel and continuation as one JSON object, as your MDP reader parses them.",
   "expected": "The parsed fields give dt_fs=2 and nstxout_compressed=50. Returning 0.002 as a femtosecond value or leaving the interval unset is incorrect. The same MdpInfo has Boolean gen_vel=false and continuation=true, not the input strings. No trajectory is expected.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

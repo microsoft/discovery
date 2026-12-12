@@ -1,9 +1,9 @@
 {
-  "inputs": "Attach unit-flow.json (in test-inputs/). one abstract unit enters through supply (upper bound 1) and leaves through demand (upper bound 2). The objective maximizes demand; no genes or biological system.",
+  "inputs": "Attach unit-flow.json (in test-inputs/). One abstract unit enters through supply (upper bound 1) and leaves through demand (upper bound 2). The objective maximizes demand; no genes or biological system.",
   "files": [
     "unit-flow.json"
   ],
   "prompt": "Use flux_balance_analysis on unit-flow.json as supplied. Report the solver status, objective value, reaction count and metabolite count from its fba.json row. Do not alter bounds, add reactions or load a biological model.",
   "expected": "The row for unit-flow.json describes two reactions and one metabolite. The solver reports optimal with objective 1: steady-state balance limits demand to supply, not the demand reaction's standalone bound of 2. A model count without the solution is insufficient.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

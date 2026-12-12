@@ -5,5 +5,5 @@
   ],
   "prompt": "Check detect_pockets on a directory containing only nacl.cif, passing the directory rather than the file. Report whether the worker accepts that input as-is. Do not rename or convert it, supply a protein, or detect or rank pockets.",
   "expected": "The PDB-only directory selector logs 'no pdb files found' and returns false (CLI exit 1), before the fpocket executable is called. A missing mount or a parser failure on a file passed directly is not the expected check. Neither pockets.json nor final_results.json is written. This is an unsupported input format, not a measured count of zero pockets. Review the logged diagnostic; there is no structured rejection object.",
-  "evidence": "Response-only task: inspect the final answer against each expected item."
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
 }

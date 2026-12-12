@@ -2,5 +2,5 @@
   "inputs": "No input files needed. Water and ethanol interleaved with an unclosed ring and an unclosed branch. The two invalid records test zero-based indexing, not chemical identity.",
   "prompt": "Use batch_validate_smiles only on [\"O\",\"C1CC\",\"CCO\",\"C(\"]. Return its native batch report, preserving the input indices. Do not repair a string, augment the set, download a tokenizer, load a checkpoint or predict properties.",
   "expected": "The helper reports total=4, valid=2, invalid=2 and validity_rate=0.5. Its accepted strings remain O and CCO in order. invalid_entries consists of index 1 for C1CC and index 3 for C(. Counting a malformed string twice or reporting one-based positions fails the check.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

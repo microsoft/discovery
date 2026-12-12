@@ -2,5 +2,5 @@
   "inputs": "No input files needed. Required reference: Use this conventional four-site FCC aluminium cell, not a prior silicon run or the pilot's NaCl case. POSCAR contents:\nConventional fcc aluminium reference cell, angstroms\n1.0\n4.0 0.0 0.0\n0.0 4.0 0.0\n0.0 0.0 4.0\nAl\n4\nDirect\n0.0 0.0 0.0\n0.0 0.5 0.5\n0.5 0.0 0.5\n0.5 0.5 0.0 Not shipped in the catalog: cubic-al.vasp (file type .vasp is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
   "prompt": "Determine the international space-group symbol and number for cubic-al.vasp using analyze_symmetry with symprec 0.00001. Return the native row for that file rather than inferring the symmetry from the filename.",
   "expected": "symmetry.json is an array with one non-error row naming cubic-al.vasp; that row's number is the integer 225. The same row's international symbol is Fm-3m. The final summary's structures count, an error row, or a result for another cubic crystal does not establish this result.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

@@ -2,5 +2,5 @@
   "inputs": "No input files needed. One public UniProtKB accession from the earlier curated lookup; permitted UniProt access is required. The wrapper projects metadata into uniprot.json.",
   "prompt": "Use query_uniprot with the query accession:P69905 and size 1. Return only the accession, recommended protein name and scientific organism name from the matched entry. No sequence, variant or functional analysis.",
   "expected": "One returned row has accession P69905 and scientific organism name Homo sapiens. Its recommended protein name is Hemoglobin subunit alpha. A query echo, an empty hits array or a name taken from memory does not establish a retrieved match.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }

@@ -5,5 +5,5 @@
   ],
   "prompt": "Here's an OpenMM StateDataReporter log, state.csv. Parse it and give me the step, time_ps and temperature_K arrays in the original row order.",
   "expected": "The parsed step and time_ps columns are numeric [0,50] and [0,0.1]. The zero initial time is retained and time is not converted to femtoseconds. temperature_K is [290,310] for the corresponding rows. A mean of 300 or copied CSV headers without the parsed numeric arrays is insufficient.",
-  "evidence": "Open the agent's tool run (Discovery its tool) and confirm its output supports each expected item; then confirm the final answer reports the same values."
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
 }
