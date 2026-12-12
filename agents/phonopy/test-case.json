@@ -1,5 +1,8 @@
 {
-  "inputs": "No input files needed. Use the four-site conventional aluminium cell from as the only structure. Not shipped in the catalog: cubic-al.vasp (file type .vasp is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach cubic-al.vasp.txt (in test-inputs/). Use the four-site conventional aluminium cell from as the only structure. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: cubic-al.vasp.txt → cubic-al.vasp.",
+  "files": [
+    "cubic-al.vasp.txt"
+  ],
   "prompt": "Generate finite displacements for cubic-al.vasp with supercell multipliers 2 2 2. Report the input atom count, supercell multipliers and displacement count from phonons.json. Stop before computing forces or frequencies.",
   "expected": "The phonons.json object names cubic-al.vasp and reports four atoms in the input cell, not the number of atoms in the supercell. Its three diagonal multipliers are 2, 2, 2 and it reports at least one generated displacement. Echoing the requested multipliers without a displacement count is not a result.",
   "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."

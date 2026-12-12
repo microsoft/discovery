@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach water.xyz (in test-inputs/). Pilot .github/smoke/inputs/water.xyz: three atoms in XYZ format. This directory has no PDB file and is not empty.",
+  "inputs": "Attach water.xyz (in test-inputs/). Pilot.github/smoke/inputs/water.xyz: three atoms in XYZ format. This directory has no PDB file and is not empty.",
   "files": [
     "water.xyz"
   ],

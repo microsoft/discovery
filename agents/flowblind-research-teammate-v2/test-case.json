@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach candidate.csv (in test-inputs/). Use the pilot Git blob for .github/smoke/inputs/candidate.csv: 3504 bytes, SHA-256 75cb751f59de4b47ed09a826d8237a33a33cb789dae7afdb9c61fe25cc23cd94. Its columns are x,y,reference_value,candidate_value. Mount the parent directory read-only; do not regenerate the grid or substitute a CRLF checkout.",
+  "inputs": "Attach candidate.csv (in test-inputs/). Use the pilot Git blob for.github/smoke/inputs/candidate.csv: 3504 bytes, SHA-256 75cb751f59de4b47ed09a826d8237a33a33cb789dae7afdb9c61fe25cc23cd94. Its columns are x,y,reference_value,candidate_value. Mount the parent directory read-only; do not regenerate the grid or substitute a CRLF checkout.",
   "files": [
     "candidate.csv"
   ],

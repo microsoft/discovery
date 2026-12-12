@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach water.xyz (in test-inputs/). Use only pilot .github/smoke/inputs/water.xyz (three Cartesian sites). Do not include the separate dftb_in.hsd from the pilot inputs folder.",
+  "inputs": "Attach water.xyz (in test-inputs/). Use only pilot.github/smoke/inputs/water.xyz (three Cartesian sites). Do not include the separate dftb_in.hsd from the pilot inputs folder.",
   "files": [
     "water.xyz"
   ],

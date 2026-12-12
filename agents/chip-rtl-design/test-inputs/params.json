@@ -1,7 +1,0 @@
-{
-  "scenario": "lint_hygiene",
-  "top": "mux2",
-  "rtl_files": [
-    "/input/mux2.v"
-  ]
-}

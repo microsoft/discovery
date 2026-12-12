@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach counter16.v (in test-inputs/). Pilot .github/smoke/inputs/counter16.v: one synthesizable counter16 module with clock, synchronous reset, enable and a 16-bit count output.",
+  "inputs": "Attach counter16.v (in test-inputs/). Pilot.github/smoke/inputs/counter16.v: one synthesizable counter16 module with clock, synchronous reset, enable and a 16-bit count output.",
   "files": [
     "counter16.v"
   ],

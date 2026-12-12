@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach counter16.v (in test-inputs/). Use the pilot's .github/smoke/inputs/counter16.v and the tool's SKY130 Liberty library. No other Verilog input is a fallback.",
+  "inputs": "Attach counter16.v (in test-inputs/). Use the pilot's.github/smoke/inputs/counter16.v and the tool's SKY130 Liberty library. No other Verilog input is a fallback.",
   "files": [
     "counter16.v"
   ],

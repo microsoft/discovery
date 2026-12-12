@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach short-records.fasta (in test-inputs/). With two identical eight-character toy records. The FASTA is present but no .hmm file is present.",
+  "inputs": "Attach short-records.fasta (in test-inputs/). With two identical eight-character toy records. The FASTA is present but no.hmm file is present.",
   "files": [
     "short-records.fasta"
   ],

@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach counter2_sky130_netlist.v (in test-inputs/). Pilot .github/smoke/inputs/counter2_sky130_netlist.v is the gate-level counter2 module with u_ff0 and u_ff1. Use the bundled SKY130 HD typical Liberty and no supplied SDC.",
+  "inputs": "Attach counter2_sky130_netlist.v (in test-inputs/). Pilot.github/smoke/inputs/counter2_sky130_netlist.v is the gate-level counter2 module with u_ff0 and u_ff1. Use the bundled SKY130 HD typical Liberty and no supplied SDC.",
   "files": [
     "counter2_sky130_netlist.v"
   ],

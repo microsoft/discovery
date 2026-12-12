@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach water.xyz (in test-inputs/). Pilot .github/smoke/inputs/water.xyz is one O,H,H frame, with hydrogens at y=+/-0.757 angstrom. An explicit topology goes directly to MDAnalysis Universe: XYZ is not in the wrapper's directory auto-discovery patterns, and its default protein selection would be empty.",
+  "inputs": "Attach water.xyz (in test-inputs/). Pilot.github/smoke/inputs/water.xyz is one O,H,H frame, with hydrogens at y=+/-0.757 angstrom. An explicit topology goes directly to MDAnalysis Universe: XYZ is not in the wrapper's directory auto-discovery patterns, and its default protein selection would be empty.",
   "files": [
     "water.xyz"
   ],

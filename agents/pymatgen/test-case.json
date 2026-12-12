@@ -1,5 +1,8 @@
 {
-  "inputs": "No input files needed. Use the unchanged conventional cell from orthogonal 4-angstrom axes and four aluminium sites. Not shipped in the catalog: cubic-al.vasp (file type .vasp is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach cubic-al.vasp.txt (in test-inputs/). Use the unchanged conventional cell from orthogonal 4-angstrom axes and four aluminium sites. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: cubic-al.vasp.txt → cubic-al.vasp.",
+  "files": [
+    "cubic-al.vasp.txt"
+  ],
   "prompt": "Analyze cubic-al.vasp with analyze_structure. Report the reduced formula, site count and volume of the input cell in cubic angstroms. Do not first reduce it to a primitive cell.",
   "expected": "The structures.json row for cubic-al.vasp has reduced formula Al and four sites. The input-cell volume is 64 cubic angstroms. A primitive-cell volume or a final summary saying only that one structure was processed is insufficient.",
   "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."

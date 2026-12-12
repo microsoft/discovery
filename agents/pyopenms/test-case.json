@@ -1,5 +1,8 @@
 {
-  "inputs": "No input files needed. Requires a valid synthetic mzML fixture with exactly two centroided spectra: an MS1 scan with one peak (m/z 100, intensity 10) and an MS2 scan of precursor m/z 100 with one peak (m/z 60, intensity 4). No chromatograms or sample metadata. An MGF renamed to mzML is not equivalent. Not shipped in the catalog: toy-scans.mzML (file type .mzML is not on the catalog allowlist). Provide these from the agent owner until the file types are approved.",
+  "inputs": "Attach toy-scans.mzML.txt (in test-inputs/). Requires a valid synthetic mzML fixture with exactly two centroided spectra: an MS1 scan with one peak (m/z 100, intensity 10) and an MS2 scan of precursor m/z 100 with one peak (m/z 60, intensity 4). No chromatograms or sample metadata. An MGF renamed to mzML is not equivalent. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: toy-scans.mzML.txt → toy-scans.mzML.",
+  "files": [
+    "toy-scans.mzML.txt"
+  ],
   "prompt": "Summarize toy-scans.mzML using process_spectra. Return its spectrum count and the count at each observed MS level. Do not identify compounds or infer a base peak that is not in the summary.",
   "expected": "The spectra_summary.json row for toy-scans.mzML reports exactly two spectra. The MS-level histogram contains one level-1 and one level-2 spectrum. A total of two files, two peaks, or two MS1 scans does not satisfy the case.",
   "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."

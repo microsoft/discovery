@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach poly-a.fa (in test-inputs/). Required FASTA text, including the record ID: >blank8\nAAAAAAAA\n. This eight-base homopolymer is a format and no-pairing control.",
+  "inputs": "Attach poly-a.fa (in test-inputs/). Required FASTA text, including the record ID: >blank8\nAAAAAAAA. This eight-base homopolymer is a format and no-pairing control.",
   "files": [
     "poly-a.fa"
   ],

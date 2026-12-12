@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach water.xyz (in test-inputs/). Pilot .github/smoke/inputs/water.xyz contains three Cartesian sites. Verify it is present and is the sole directory entry; there is no PDB or CIF. Start with an empty output directory.",
+  "inputs": "Attach water.xyz (in test-inputs/). Pilot.github/smoke/inputs/water.xyz contains three Cartesian sites. Verify it is present and is the sole directory entry; there is no PDB or CIF. Start with an empty output directory.",
   "files": [
     "water.xyz"
   ],

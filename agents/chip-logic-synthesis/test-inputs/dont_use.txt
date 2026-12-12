@@ -1,3 +1,0 @@
-sky130_fd_sc_hd__probe_p_*
-sky130_fd_sc_hd__probec_p_*
-sky130_fd_sc_hd__lpflow_*

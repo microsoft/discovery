@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach nacl.cif (in test-inputs/). Use only the pilot .github/smoke/inputs/nacl.cif salt crystal, with its original extension. Confirm the file is visible in the input directory and the output directory starts empty.",
+  "inputs": "Attach nacl.cif (in test-inputs/). Use only the pilot.github/smoke/inputs/nacl.cif salt crystal, with its original extension. Confirm the file is visible in the input directory and the output directory starts empty.",
   "files": [
     "nacl.cif"
   ],
