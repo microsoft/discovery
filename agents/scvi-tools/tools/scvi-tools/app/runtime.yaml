@@ -1,0 +1,23 @@
+schema_version: 1
+name: scvi-tools
+status: ready-for-build
+license_review:
+  status: approved
+  source: https://github.com/scverse/scvi-tools/blob/1.3.3/LICENSE
+  notes: BSD-3-Clause code license verified. Validation trains on newly generated synthetic counts; no pretrained weights or third-party datasets are redistributed.
+upstream:
+  url: https://github.com/scverse/scvi-tools
+  revision: 1.3.3
+image_tag: 0.1.0
+python_executable: python3
+model_artifacts: []
+supported_scope:
+  - SCVI and compatible PyTorch scvi-tools models on CUDA.
+  - User-provided raw-count AnnData and model-specific assay annotations.
+  - Synthetic SCVI training and latent inference are checked by the GPU smoke.
+unsupported_scope:
+  - JAX GPU models; the dependency-only JAX installation is CPU-only.
+validation:
+  build_command: python3 /app/build_smoke.py
+  gpu_command: python3 /app/gpu_smoke.py
+  scientific_smoke: Train an SCVI variational model on 32 synthetic cells with 64 genes for two epochs on CUDA; verify finite 32x3 latent embeddings and a nonempty model checkpoint.

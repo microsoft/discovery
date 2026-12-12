@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. The installed analytic harmonic-pair training and held-out data, using the deployed PyTorch/CUDA backend; fresh output directory. Worker-provisioned prerequisite, not an attachment. Confirm the specified fixture and runtime are present on the target; if absent, hold. Do not download or substitute inputs or models.",
+  "prompt": "Run the deployed DeePMD-kit harmonic-pair training smoke on its original GPU fixture. Return the frozen model, training record, held-out errors and finite-difference comparison.",
+  "expected": "The native run completes the reference 2,000 steps on its CUDA backend with a nonempty trained model, log and configuration. Held-out energy RMSE is at most 0.01 eV, force RMSE at most 0.03 eV/angstrom and derivative disagreement at most 0.001 eV/angstrom. Reject: Training loss alone or testing on the training split cannot substantiate the held-out checks. Require this worker invocation, its uniquely paired native result and the underlying measurements or artifacts requested above. The named checks must be booleans in the fresh worker document. Prior author-reported checks are expectations, not observations here.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

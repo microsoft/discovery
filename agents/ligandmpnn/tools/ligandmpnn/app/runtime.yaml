@@ -1,0 +1,29 @@
+schema_version: 1
+name: ligandmpnn
+status: ready-for-build
+license_review:
+  status: approved
+  source: https://github.com/dauparas/LigandMPNN/blob/26ec57ac976ade5379920dbd43c7f97a91cf82de/LICENSE
+  notes: Upstream README explicitly releases both code and model parameters under MIT. Side-chain packing checkpoints are excluded; retain source licenses and notices.
+upstream:
+  url: https://github.com/dauparas/LigandMPNN
+  revision: 26ec57ac976ade5379920dbd43c7f97a91cf82de
+image_tag: 0.1.0
+python_executable: python3
+model_artifacts:
+  - identity: ligandmpnn_v_32_010_25.pt
+    license: MIT
+    license_source: https://github.com/dauparas/LigandMPNN/blob/26ec57ac976ade5379920dbd43c7f97a91cf82de/README.md
+    source: https://files.ipd.uw.edu/pub/ligandmpnn/ligandmpnn_v_32_010_25.pt
+    sha256: 161cd264061fda9680cbb940255522ae42f2966c552d045d87913d9452a80970
+    provisioning: Build downloads only this upstream checkpoint and verifies independently measured SHA256; strict CPU state_dict load and required checkpoint schema are checked at build. No runtime downloads or side-chain packing.
+validation:
+  build_command: python3 /app/build_smoke.py
+  gpu_command: python3 /app/gpu_smoke.py
+  scientific_smoke: Two sequence designs for a synthetic 12-residue backbone with a zinc context atom; require finite overall and ligand-conditioned confidence and valid FASTA.
+compatibility:
+  framework: torch 2.2.1, CUDA 12.1, ProDy 2.4.1, NumPy 1.23.5
+  evidence:
+    - https://github.com/dauparas/LigandMPNN/blob/26ec57ac976ade5379920dbd43c7f97a91cf82de/requirements.txt
+    - https://docs.nvidia.com/cuda/hopper-compatibility-guide/index.html
+  notes: Framework and scientific dependency versions match upstream requirements; CUDA 12.1 supports H100. Image build and GPU execution remain untested locally.

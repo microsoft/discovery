@@ -1,0 +1,20 @@
+schema_version: 1
+name: cryodrgn
+status: ready-for-build
+license_review:
+  status: approved
+  source: https://github.com/ml-struct-bio/cryodrgn/blob/6273c8f3b6c2b76f68a721e465e9f7ef1b69610e/LICENSE
+  notes: GPLv3 source and LICENSE remain in /opt/src/cryodrgn. Official annotated release 4.3.1 resolves to this commit. No external particle data or weights are bundled.
+upstream:
+  url: https://github.com/ml-struct-bio/cryodrgn
+  revision: 6273c8f3b6c2b76f68a721e465e9f7ef1b69610e
+image_tag: 0.1.0
+python_executable: python3
+model_artifacts: []
+supported_scope:
+  - Native cryoDRGN heterogeneous reconstruction training with user-provided particles, poses and optional CTF.
+  - Single-GPU synthetic VAE compatibility test; no molecular heterogeneity or reconstruction accuracy claim.
+validation:
+  build_command: python3 /app/build_smoke.py
+  gpu_command: python3 /app/gpu_smoke.py
+  scientific_smoke: Train the native cryodrgn train_vae for one epoch on eight synthetic 16x16 particles with identity poses on CUDA; verify finite 8x2 latent embeddings, finite training loss and nonempty native model checkpoints.

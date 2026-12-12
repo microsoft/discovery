@@ -1,0 +1,23 @@
+{
+  "model_builders": ["allegro.model.Allegro", "ForceOutput"],
+  "chemical_symbols": ["H"],
+  "r_max": 3.0,
+  "avg_num_neighbors": 1.0,
+  "num_layers": 2,
+  "self_edge_tensor_product": true,
+  "l_max": 1,
+  "parity": "o3_full",
+  "num_tensor_features": 8,
+  "num_bessels_per_basis": 8,
+  "two_body_latent_mlp_latent_dimensions": [16, 16],
+  "two_body_latent_mlp_nonlinearity": "silu",
+  "latent_mlp_latent_dimensions": [16, 16],
+  "latent_mlp_nonlinearity": "silu",
+  "latent_resnet": true,
+  "latent_resnet_coefficients": [1.0, 1.0, 1.0],
+  "env_embed_mlp_latent_dimensions": [],
+  "env_embed_mlp_nonlinearity": null,
+  "edge_eng_mlp_latent_dimensions": [16],
+  "edge_eng_mlp_nonlinearity": null,
+  "model_dtype": "float64"
+}

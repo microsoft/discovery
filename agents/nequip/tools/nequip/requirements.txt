@@ -1,0 +1,11 @@
+torch==2.2.2
+numpy==1.26.4
+scipy==1.12.0
+e3nn==0.5.1
+ase==3.23.0
+PyYAML==6.0.1
+torch-runstats==0.2.0
+torch-ema==0.3
+tqdm==4.66.4
+setuptools==84.1.0
+wheel==0.48.0
