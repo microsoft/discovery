@@ -101,7 +101,7 @@ Do not install anything or run a fit. Give me the Scientific Reasoning prompt ne
 When the briefing finishes (the square **Stop** button disappears), click **+ → Agent → Scientific Reasoning** below **Ask anything**. Its name appears beside the model. Leave the **GPT** menu alone. **Copy and send:**
 
 ```text
-Assess the trade-offs. Query this Bookshelf and use the five observations and six targets above.
+Assess the trade-offs and write a literature review. Query this Bookshelf and use the five observations and six targets above.
 Give bo-doe cited guidance on what to test and where the evidence is uncertain. Do not run a fit.
 ```
 
