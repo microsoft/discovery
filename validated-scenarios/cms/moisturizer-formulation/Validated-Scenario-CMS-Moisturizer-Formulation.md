@@ -12,7 +12,7 @@ Use the guide and all four inputs from **the same revision**. The assistant can 
 
 | Input | Bytes | SHA-256 | Why it is needed |
 |---|---:|---|---|
-| [Formulation brief](files/round-2-input.md) | 4508 | `d968fa925ad248c922fc619ea1f36014fd21a1c0394043f524063d8ec3e0789d` | Product requirements, sample observations, targets and requested outputs. |
+| [Formulation brief](files/round-2-input.md) | 4597 | `6519b0194321675c4718838ea7afb8b3aaa48d7861f2990fd91a23b5c1bc576a` | Product requirements, sample observations, targets and requested outputs. |
 | [Round-one observations](files/round-1-observations.csv) | 585 | `bc89894b2ee21d6320773c6dcd738549557b0d556bda9b5cc24c096ebfb65081` | The same five rows in machine-readable form; no thousands separators. |
 | [Batch-two JSON schema](files/batch-2.schema.json) | 1560 | `a334716074b9bae83e26bea49fb6fdbde3d6b23a1892426a4b7b85ada8a0f6cc` | Validate the lab handoff: batch number, count, factor names, types, bounds and rationale. |
 | [Paper sources](files/paper-sources.json) | 8814 | `b0c148851e25f062aad6e493c7b91f5f182543f0ffde0e28ba3f094e01a43ed3` | Article identifiers, license information and edition-specific checksums. |
@@ -221,7 +221,7 @@ You need the Discovery app, project and model access, file transfer and a browse
 
 1. Click **`AI capabilities`** → **`Bookshelves`** → **`New bookshelf`**. If asked to **`Use Copilot answers`**, proceed only if processing the papers is permitted.
 2. On **`1. Details`**, fill in these fields, then click **`Next`**:
-	- **Name:** `cms-skincare-13`. If taken, choose a new name; do not overwrite an existing shelf.
+	- **Name:** `cms-skincare-13` (exactly; later steps look for this name). If a shelf with this name already exists, don't create another or rename it: stop and tell chat, which reuses it if it holds the same 13 papers.
 	- **Description:** `13 skincare publications for planning the next five moisturizer experiments.`
    - **Answer generation:** select **`GPT-6.1-sol`** or its newer or equivalent model. Leave **`Embedding model`** at the project default.
 	- **Instructions for use** (if shown): `Answer from these skincare papers only. Name the paper supporting each ingredient claim and say when evidence is missing.`

@@ -2,7 +2,7 @@
 
 | Validated Scenario | Description | Availability |
 | --- | --- | --- |
-| [Moisturizer formulation](moisturizer-formulation/README.md) | Use 13 skincare papers and five sample formulations to plan the next five experiments. | Available. Tested end to end on Windows 11 x64 with Podman (15/15). |
+| [Moisturizer formulation](moisturizer-formulation/README.md) | Use 13 skincare papers and five sample formulations to plan the next five experiments. | Guide available; end-to-end validation pending. |
 
 ## Supporting files
 

@@ -187,7 +187,7 @@ observed failure, NOT VERIFIED for missing evidence without a failure, or NOT RU
 
 | Original filename | Bytes | SHA-256 | Purpose | Download |
 | --- | ---: | --- | --- | --- |
-| `round-2-input.md` | 4508 | `d968fa925ad248c922fc619ea1f36014fd21a1c0394043f524063d8ec3e0789d` | Formulation brief and targets | [Download](https://raw.githubusercontent.com/microsoft/discovery/main/validated-scenarios/cms/moisturizer-formulation/files/round-2-input.md) |
+| `round-2-input.md` | 4597 | `6519b0194321675c4718838ea7afb8b3aaa48d7861f2990fd91a23b5c1bc576a` | Formulation brief and targets | [Download](https://raw.githubusercontent.com/microsoft/discovery/main/validated-scenarios/cms/moisturizer-formulation/files/round-2-input.md) |
 | `round-1-observations.csv` | 585 | `bc89894b2ee21d6320773c6dcd738549557b0d556bda9b5cc24c096ebfb65081` | Five synthetic starting observations | [Download](https://raw.githubusercontent.com/microsoft/discovery/main/validated-scenarios/cms/moisturizer-formulation/files/round-1-observations.csv) |
 | `batch-2.schema.json` | 1560 | `a334716074b9bae83e26bea49fb6fdbde3d6b23a1892426a4b7b85ada8a0f6cc` | Format and bounds for batch 2 | [Download](https://raw.githubusercontent.com/microsoft/discovery/main/validated-scenarios/cms/moisturizer-formulation/files/batch-2.schema.json) |
 | `paper-sources.json` | 8814 | `b0c148851e25f062aad6e493c7b91f5f182543f0ffde0e28ba3f094e01a43ed3` | Paper filenames, editions, licenses and checksums | [Download](https://raw.githubusercontent.com/microsoft/discovery/main/validated-scenarios/cms/moisturizer-formulation/files/paper-sources.json) |
