@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CMS moisturizer: five proposed experiments in batch 2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["batch", "experiments"],
+  "properties": {
+    "batch": {"const": 2},
+    "experiments": {
+      "type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "description": "Eight ingredient values are percent by mass. pH is not a mass fraction. Check water balance separately.",
+        "required": ["glycerin", "niacinamide", "hyaluronic_acid", "peptide", "centella", "ceramide", "emollient", "thickener", "pH", "why"],
+        "properties": {
+          "glycerin": {"type": "number", "minimum": 0, "maximum": 10},
+          "niacinamide": {"type": "number", "minimum": 0, "maximum": 10},
+          "hyaluronic_acid": {"type": "number", "minimum": 0, "maximum": 0.5},
+          "peptide": {"type": "number", "minimum": 0, "maximum": 1},
+          "centella": {"type": "number", "minimum": 0, "maximum": 5},
+          "ceramide": {"type": "number", "minimum": 0, "maximum": 0.3},
+          "emollient": {"type": "number", "minimum": 0, "maximum": 20},
+          "thickener": {"type": "number", "minimum": 0, "maximum": 1},
+          "pH": {"type": "number", "minimum": 4, "maximum": 7},
+          "why": {"type": "string", "pattern": "\\S", "description": "One sentence explaining why to test this formulation."}
+        }
+      }
+    }
+  }
+}

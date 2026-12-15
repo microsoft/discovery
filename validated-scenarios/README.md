@@ -1,7 +1,7 @@
 # Validated Scenarios
 
-Explore guided workflows for Microsoft Discovery. Pick a scenario, then run it
-by sending its README's three prompts in a Discovery chat.
+Explore guided workflows for Microsoft Discovery. Check availability, then open
+the scenario README for the appropriate starting point.
 
 ## Choose a scenario
 
@@ -9,7 +9,7 @@ by sending its README's three prompts in a Discovery chat.
 | --- | --- | --- | --- | --- | --- |
 | [BioPharma](biopharma/README.md) | [CDK Target Selection and Lead Discovery](biopharma/cdk-frozen-reference/README.md) | Reruns the analysis of a CDK lead-discovery campaign from its saved results and checks it against the validated reference. | GPT-6 Astra | About 1.5 hours the first time (45 min setup, 45 min run) | Ready to run from its guide link; all required files available. Fresh end-to-end run not yet recorded. |
 | [Bookshelf](bookshelf/README.md) | [SCLC treatment literature research](bookshelf/sclc-literature/README.md) | Builds a Bookshelf from 15 open-access papers and answers a cited research question. | GPT-6 Astra | About 15 to 25 minutes | Available. Tested end to end on Windows 11 x64. |
-| [Chemistry and Materials Science](cms/README.md) | [Moisturizer formulation](cms/moisturizer-formulation/README.md) | Moisturizer formulation research. | Pending | Pending | In preparation; prompt and corpus metadata available. |
+| [Chemistry and Materials Science](cms/README.md) | [Moisturizer formulation](cms/moisturizer-formulation/README.md) | Use five sample formulations and 13 skincare papers to plan the next five experiments. | GPT-6.1-sol | Full run not measured | Guide available; end-to-end validation pending. |
 
 Run times come from each scenario's measured run and vary with your machine and network.
 Found a problem? [Report it](https://github.com/microsoft/discovery/issues/new?template=validated-scenario-feedback.yml) with the scenario, the step and what you saw.
@@ -20,7 +20,7 @@ vertical to browse its scenarios, or select a Validated Scenario directly above.
 ## Start a run
 
 Every Validated Scenario runs the same way: **select the model and send the README's
-three prompts in a Discovery chat.** The first prompt already contains the
+prompts in order in a Discovery chat.** The first prompt already contains the
 guide link. You only need the Discovery app. The assistant reads the guide,
 downloads what it needs, and walks you through setup, the run and checking
 your results.
@@ -44,12 +44,10 @@ with a GitHub Copilot subscription to sign in.
    installing anything and starting the run.
 
 Each scenario README gives the exact clicks, the model and the guide link.
-Available now: **BioPharma** and **Bookshelf**.
-Chemistry and Materials Science is being moved to this format; until then,
-follow the steps in its own README.
+Available now: **BioPharma** and **Bookshelf**. The **Chemistry and Materials Science** moisturizer guide is ready to try while its validation finishes; it switches agents during its run, and its README names the agent for every prompt.
 
 **Do I need Docker?** Usually not. Each README's **What you need** table has a
-**Container runtime** row. BioPharma and Bookshelf need none. Validated Scenarios that
+**Container runtime** row. BioPharma and Bookshelf need none; CMS moisturizer needs one. Validated Scenarios that
 run container tools need one container engine: we recommend free
 [Podman](https://podman.io/docs/installation), and Docker works if you already
 have it. Docker Desktop is never required; it needs a paid per-user
