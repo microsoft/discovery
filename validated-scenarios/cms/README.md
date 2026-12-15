@@ -2,11 +2,11 @@
 
 | Validated Scenario | Description | Availability |
 | --- | --- | --- |
-| [Moisturizer formulation](moisturizer-formulation/README.md) | Explore a literature-informed formulation workflow. | In preparation; prompt and corpus metadata available. |
+| [Moisturizer formulation](moisturizer-formulation/README.md) | Use 13 skincare papers and five sample formulations to plan the next five experiments. | Available. Tested end to end on Windows 11 x64 with Podman (15/15). |
 
 ## Supporting files
 
-See the [moisturizer formulation materials](moisturizer-formulation/README.md#supporting-files).
+See the [13 reference papers](moisturizer-formulation/Validated-Scenario-CMS-Moisturizer-Formulation.md#reference-papers) and [scenario inputs](moisturizer-formulation/README.md#whats-in-the-files).
 
 ## Contribute a Validated Scenario
 

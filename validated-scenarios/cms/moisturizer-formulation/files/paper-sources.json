@@ -1,0 +1,90 @@
+{
+  "id": "cms-moisturizer-round-2-paper-sources",
+  "version": 4,
+  "checkedOn": "2026-12-08",
+  "revisedOn": "2026-12-10",
+  "scope": "The same 13 publications, numbered 01 through 13 for display and new downloads. Existing copies can be matched by PDF size and SHA-256 regardless of filename. The repository contains references, not papers.",
+  "editions": "Use sourceName as the local filename. Each publicPdf identifies the exact public edition checked by size and SHA-256. Verify the downloaded bytes before indexing.",
+  "rights": "Use each paper only if its terms or your organization's license permit uploading and indexing it for this purpose. Preserve attribution; some licenses are noncommercial or restrict adaptations. Free reading access is not an indexing license.",
+  "licenseMetadata": "For each publicPdf, the adjacent JSON object at the same NLM URL with the .json extension records the article identifiers and license_code.",
+  "papers": [
+    {
+      "id": "01", "sourceName": "01_hyaluronic_acid_skin_aging.pdf",
+      "title": "Benefits of topical hyaluronic acid for skin quality and signs of skin aging: From literature review to clinical evidence",
+      "doi": "10.1111/dth.15903", "articleUrl": "https://doi.org/10.1111/dth.15903", "pmid": "36200921", "pmcid": "PMC10078143", "licenseCode": "CC BY-NC-ND",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10078143.1/PMC10078143.1.pdf", "bytes": 2282190, "sha256": "1635338c92ddac4e01609beddf0307040bc40dd2d9b55e76a42fcc36b5853303"}
+    },
+    {
+      "id": "02", "sourceName": "02_ha_glycerin_centella_24h_hydration.pdf",
+      "title": "The 24-hour skin hydration and barrier function effects of a hyaluronic 1%, glycerin 5%, and Centella asiatica stem cells extract moisturizing fluid: an intra-subject, randomized, assessor-blinded study",
+      "doi": "10.2147/CCID.S144180", "articleUrl": "https://doi.org/10.2147/CCID.S144180", "pmid": "28860834", "pmcid": "PMC5560567", "licenseCode": "CC BY-NC",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5560567.1/PMC5560567.1.pdf", "bytes": 256735, "sha256": "377d1d626f7baf4cf84b553a98eef35124178a3ea9c65c17c5082cce61166346"}
+    },
+    {
+      "id": "03", "sourceName": "03_ceramide_cream_hydration.pdf",
+      "title": "Skin hydration is significantly increased by a cream formulated to mimic the skin’s own natural moisturizing systems",
+      "doi": "10.2147/CCID.S177697", "articleUrl": "https://doi.org/10.2147/CCID.S177697", "pmid": "30410378", "pmcid": "PMC6197824", "licenseCode": "CC BY-NC",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6197824.1/PMC6197824.1.pdf", "bytes": 390544, "sha256": "82669130a66a79624be24040019533856880583f50f8b20ae4ce85a84452afb6"}
+    },
+    {
+      "id": "04", "sourceName": "04_biomimetic_lamellar_cream.pdf",
+      "title": "Cosmetic benefit of a biomimetic lamellar cream formulation on barrier function or the appearance of fine lines and wrinkles in randomized proof-of-concept clinical studies",
+      "doi": "10.1111/ics.12499", "articleUrl": "https://doi.org/10.1111/ics.12499", "pmid": "30414275", "pmcid": "PMC6849859", "licenseCode": "CC BY-NC",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6849859.1/PMC6849859.1.pdf", "bytes": 610776, "sha256": "d31ebdaad0ad0c1be5f38c5cf4fb793fc7a9974c495e9ba1158c0725404f9051"}
+    },
+    {
+      "id": "05", "sourceName": "05_niacinamide_stratum_corneum.pdf",
+      "title": "Niacinamide and its impact on stratum corneum hydration and structure",
+      "doi": "10.1038/s41598-025-88899-0", "articleUrl": "https://doi.org/10.1038/s41598-025-88899-0", "pmid": "39929949", "pmcid": "PMC11811021", "licenseCode": "CC BY",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11811021.1/PMC11811021.1.pdf", "bytes": 2922072, "sha256": "1af4af559808367542cbb970db6e56fbefb7f8096183de7e05b2a01a5870cf74"}
+    },
+    {
+      "id": "06", "sourceName": "06_niacinamide_permeability.pdf",
+      "title": "Development and evaluation of niacinamide transdermal formulation by artificial membrane permeability",
+      "doi": "10.1016/j.jsps.2023.05.018", "articleUrl": "https://doi.org/10.1016/j.jsps.2023.05.018", "pmid": "37284416", "pmcid": "PMC10239687", "licenseCode": "CC BY-NC-ND",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10239687.1/PMC10239687.1.pdf", "bytes": 1447021, "sha256": "4c061b4b23dd12e0594d3d3ff3bb219cabc71c0216b641f2bae9790bd0a5cfd1"}
+    },
+    {
+      "id": "07", "sourceName": "07_xerosis_panthenol_niacinamide.pdf",
+      "title": "Efficacy of a Topical Formulation on Skin Hydration and Barrier Function in Individuals With Xerosis: A 28-Day Randomized, Split-Leg, Untreated-Controlled Trial",
+      "doi": "10.1111/jocd.70898", "articleUrl": "https://doi.org/10.1111/jocd.70898", "pmid": "42108609", "pmcid": "PMC13158435", "licenseCode": "CC BY",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13158435.1/PMC13158435.1.pdf", "bytes": 674138, "sha256": "c697323dd2aaa8ea9940a36878353e02229bb9203cb80eee688dc6e1e2c61963"}
+    },
+    {
+      "id": "08", "sourceName": "08_centella_cream_vs_hydrogel.pdf",
+      "title": "Moisturizing and Antiinflammatory Properties of Cosmetic Formulations Containing Centella asiatica Extract",
+      "doi": "10.4103/0250-474x.180247", "articleUrl": "https://doi.org/10.4103/0250-474x.180247", "pmid": "27168678", "pmcid": "PMC4852572", "licenseCode": "CC BY-NC-SA",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4852572.1/PMC4852572.1.pdf", "bytes": 842027, "sha256": "86d5ccadfbc62d61a8607d24b3ef8073e3c25cd7d38f00c9c8b6d43b36281060"}
+    },
+    {
+      "id": "09", "sourceName": "09_centella_wound_healing.pdf",
+      "title": "Topical Application of Centella asiatica in Wound Healing: Recent Insights into Mechanisms and Clinical Efficacy",
+      "doi": "10.3390/pharmaceutics16101252", "articleUrl": "https://doi.org/10.3390/pharmaceutics16101252", "pmid": "39458583", "pmcid": "PMC11510310", "licenseCode": "CC BY",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11510310.1/PMC11510310.1.pdf", "bytes": 989513, "sha256": "efb28f0da5156ca0a065a4cac567e6bd500484343dd1702e0d7c22512e0afb23"}
+    },
+    {
+      "id": "10", "sourceName": "10_os01_peptide_barrier.pdf",
+      "title": "OS-01 Peptide Topical Formulation Improves Skin Barrier Function and Reduces Systemic Inflammation Markers: A Pilot 12-Week Clinical Trial",
+      "doi": "10.1111/jocd.70169", "articleUrl": "https://doi.org/10.1111/jocd.70169", "pmid": "40193112", "pmcid": "PMC11975214", "licenseCode": "CC BY",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11975214.1/PMC11975214.1.pdf", "bytes": 1352989, "sha256": "565bed91d81f4d588bb84f559a64dd848ca4909db80528301d04d6a27ca0d2b3"}
+    },
+    {
+      "id": "11", "sourceName": "11_exosome_peptide_landscape.pdf",
+      "title": "The Innovative and Evolving Landscape of Topical Exosome and Peptide Therapies: A Systematic Review of the Available Literature",
+      "doi": "10.1093/asjof/ojae017", "articleUrl": "https://doi.org/10.1093/asjof/ojae017", "pmid": "38633728", "pmcid": "PMC11023079", "licenseCode": "CC BY",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC11023079.1/PMC11023079.1.pdf", "bytes": 1905361, "sha256": "e39a2b7dd611c34c3020b5c5c4d1812e033d33adc6b7ba94f8d309501f30b9ef"}
+    },
+    {
+      "id": "12", "sourceName": "12_bakuchiol_terminalia_photoaging.pdf",
+      "title": "Prospective, Randomized, Double-Blind Assessment of Supramolecular Bakuchiol and Terminalia Chebula Extract for Facial Photoaging in Chinese Sensitive Skin Population",
+      "doi": "10.1002/hsr2.71629", "articleUrl": "https://doi.org/10.1002/hsr2.71629", "pmid": "41424674", "pmcid": "PMC12715343", "licenseCode": "CC BY-NC-ND",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12715343.1/PMC12715343.1.pdf", "bytes": 975385, "sha256": "deed4daac8d90858322c7d0ee8a9dd944a1a5bf4873d1383b2bbe29f8684a92b"}
+    },
+    {
+      "id": "13", "sourceName": "13_peptide_bakuchiol_emulsion.pdf",
+      "title": "Preliminary Approaches to Cosmeceuticals Emulsions Based on N-ProlylPalmitoyl Tripeptide-56 Acetat-Bakuchiol Complex Intended to Combat Skin Oxidative Stress",
+      "doi": "10.3390/ijms24087004", "articleUrl": "https://doi.org/10.3390/ijms24087004", "pmid": "37108165", "pmcid": "PMC10138778", "licenseCode": "CC BY",
+      "publicPdf": {"url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10138778.1/PMC10138778.1.pdf", "bytes": 10646158, "sha256": "0fa29fc38d340993f071f1f2fd85cbb2f036f16b275da6a412acd91307e381cc"}
+    }
+  ]
+}
