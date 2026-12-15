@@ -108,13 +108,21 @@ Nothing to do yet. Go straight to
 
 ```text
 Set up this Validated Scenario: https://github.com/microsoft/discovery/blob/main/validated-scenarios/bookshelf/sclc-literature/Validated-Scenario-Bookshelf-SCLC-Literature.md
-Read the whole guide and tell me in plain language what this experiment does. Then download the 15 papers into a sclc-papers folder in this project and check each file's size and checksum. Ask me before downloading. After that, create the sclc-literature Bookshelf from those 15 papers yourself with your Bookshelf tool: ask me first, then add all 15 PDFs, start indexing and wait until it is indexed, and tell me which answer model it uses. If your Bookshelf tools can't create a Bookshelf, tell me so, show me the guide's form steps and exact values as a numbered list in your reply, then ask me with clickable choices whether it shows Successful. Then ask it a short test question to confirm it works. Don't ask the research question yet. Finish by telling me whether everything is ready.
+Read the guide and explain the experiment. Ask before downloading the 15 papers into sclc-papers in this project. Verify every size and SHA-256 before building the shelf.
+If your tools can create and index the shelf, ask my permission first. With approval, add all 15 PDFs, wait for indexing to finish and report the answer model if known.
+Report counts, not file cards or a per-file table. If I need to use the form, show the guide’s formatted “Your turn: create the Bookshelf” instructions as your final chat message, not in a step, link or question tool, then wait for my Yes. Make no tool calls while indexing.
+Ask the indexed shelf the guide’s short test question, not the research question. Show the real answer and its citation to one of the 15 papers. Only if readiness passes, say Ready and include this clickable link in your final reply: [Step 2: Run the experiment](https://github.com/microsoft/discovery/blob/main/validated-scenarios/bookshelf/sclc-literature/README.md#step-2-run-the-experiment). Say: Copy the Step 2 prompt and paste it in this chat.
+If blocked, say Blocked, list the checks that passed, name the specific missing or failed item and give the next action. Stop without starting Step 2.
 ```
 
 **B. You downloaded the papers yourself** (guide attached):
 
 ```text
-Set up this Validated Scenario from the attached guide, using the 15 papers already in the sclc-papers folder of this project. Read the whole guide and tell me in plain language what this experiment does. Check each file's size and checksum. Then create the sclc-literature Bookshelf from those 15 papers yourself with your Bookshelf tool: ask me first, then add all 15 PDFs, start indexing and wait until it is indexed, and tell me which answer model it uses. If your Bookshelf tools can't create a Bookshelf, tell me so, show me the guide's form steps and exact values as a numbered list in your reply, then ask me with clickable choices whether it shows Successful. Then ask it a short test question to confirm it works. Don't ask the research question yet. Finish by telling me whether everything is ready.
+Read the attached guide and explain the experiment. Use the 15 papers already in sclc-papers in this project; don’t download anything. Verify every size and SHA-256 before building the shelf.
+If your tools can create and index the shelf, ask my permission first. With approval, add all 15 PDFs, wait for indexing to finish and report the answer model if known.
+Report counts, not file cards or a per-file table. If I need to use the form, show the guide’s formatted “Your turn: create the Bookshelf” instructions as your final chat message, not in a step, link or question tool, then wait for my Yes. Make no tool calls while indexing.
+Ask the indexed shelf the guide’s short test question, not the research question. Show the real answer and its citation to one of the 15 papers. Only if readiness passes, say Ready and include this clickable link in your final reply: [Step 2: Run the experiment](https://github.com/microsoft/discovery/blob/main/validated-scenarios/bookshelf/sclc-literature/README.md#step-2-run-the-experiment). Say: Copy the Step 2 prompt and paste it in this chat.
+If blocked, say Blocked, list the checks that passed, name the specific missing or failed item and give the next action. Stop without starting Step 2.
 ```
 
 **While Step 1 runs:**
@@ -123,43 +131,22 @@ Set up this Validated Scenario from the attached guide, using the 15 papers alre
   runs a command. Click the arrow next to **Allow once** and choose
   **Allow for this session** so you don't have to click each one. That applies
   only to this chat; the assistant still asks before downloading anything.
-- **Collapsed steps:** if a line in the chat ends with an arrow (**>**), click
-  the arrow to expand it and see the details.
 
-**What you'll click in Step 1:** the assistant asks you a few questions with
-buttons. You don't type anything.
+#### Your turn: create the Bookshelf
 
-1. **May I download the 15 papers?** Click **Yes**.
-2. When the papers pass, **you create the Bookshelf yourself** with the
-   steps below. The assistant can't do it, and its chat may hide the steps,
-   so follow them from here. Don't answer its question until you've finished
-   them. If you answer too early, click **Not yet: show me the steps**.
+If Discovery asks you to create the Bookshelf, it shows **Your turn: create the Bookshelf** as a normal chat message with numbered steps and exact field values. Follow them in **AI capabilities**. When all **15 papers** show **`Successful`**, stay with **Discovery**. **Copy and send:**
 
-   1. In the left sidebar, click **AI capabilities** (it opens in a new tab at
-      the top of the app), then **Bookshelves**, then **New bookshelf**. If a
-      box asks **Use GitHub Copilot for Bookshelf answers in this workspace?**,
-      click **Use Copilot answers** (it appears only the first time).
-   2. On **1. Details**, enter **Name** `sclc-literature` and **Description**
-      `Fifteen open-access papers on small-cell lung cancer treatment.` Wait for
-      the model list to load, then under **Answer generation** choose **GPT-6 Astra** (if it isn't
-      listed, choose its newer version or an equivalent model). Leave **Embedding model** below it as it
-      is. Click **Next**.
-   3. On **2. Files**, click **Upload**, choose **Folder**, select the
-      project's `sclc-papers` folder and confirm. Click the arrow next to
-      `sclc-papers` in the file list to expand it and check that 15 PDFs are
-      listed. Click **Next**.
-   4. On **3. Review + create**, check the values and click **Create**.
-   5. Wait while the status shows **Indexing**. Don't type in the chat. When
-      it's done, the status shows **Successful** in green and a pop-up
-      appears. If it shows **Failed**, click **Retry indexing** and wait again.
-3. Go back to the chat by clicking its tab at the top (or your session under
-   **Sessions** on the left), then click **Yes, it shows Successful**.
+```text
+Yes
+```
+
+If Discovery created the shelf with your permission, don’t create another.
 
 **Done when:** all 15 papers pass their checksum, the Bookshelf shows
 **Successful** (in green), and the test question comes back with a citation.
 
 **If you see "Tool execution failed", or a step shows no new messages for
-10 minutes:** click **New session** and paste the same step's prompt again.
+10 minutes outside the manual indexing wait:** click **New session** and paste the same step's prompt again.
 Papers and your Bookshelf are kept.
 
 **What you'll see when Step 1 finishes:** the assistant stops and waits for
@@ -169,11 +156,10 @@ research question has not been asked."* It then shows:
 
 - the short test question and its answer, with the cited paper under
   **Sources** (you can open the PDF there);
-- a table of all 15 papers (R1 to R6, P1 to P9) with their file names, sizes and
-  checksums, each marked **True**. It may open beside the chat.
+- a one-line count: all 15 papers passed size and SHA-256, 18,433,195 bytes.
 
 It may also say it can't confirm the answer model itself. That's expected.
-Paste the Step 2 prompt into the same chat to continue.
+After **Ready**, use the Step 2 link in the reply and paste the prompt into the same chat. If **Blocked**, follow the stated next action instead.
 
 ### Step 2: Run the experiment
 
@@ -185,6 +171,7 @@ The assistant asks the Bookshelf this question (from section 6 of the guide):
 
 ```text
 Ask the research question in section 6 of the guide, using only the sclc-literature Bookshelf. Show me the full answer with a citation for every claim, the second-line comparison table and the list of questions the papers can't answer. Tell me how long it took.
+End your reply with "Next: Step 3 — copy and send:" and the guide's exact Step 3 prompt in its own text block. Then wait.
 ```
 
 **Done when:** you have a full written answer with citations. The assistant
@@ -220,9 +207,3 @@ They are downloaded from PubMed Central, not stored in this repository.
 | --- | ---: | --- | --- | --- |
 | `manifest.json` | 12,774 | `1acc677072de955f44393454cd3f66c856697e4d122b7c8208cd8842f3874711` | Each paper's title, journal, year, DOI, licence, download link and checksum | [Download](files/manifest.json) |
 | `selection_sclc.json` | 1,541 | `c0229224c86755318948290d142729b14e78323d8b101b894e50a5c93c2b9246` | The 15 paper IDs and their roles (6 reviews or guidelines, 9 primary studies) | [Download](files/selection_sclc.json) |
-
-## Status and next steps
-
-- **Tested:** two complete runs on Windows 11 x64 on 2026-11-18. Both passed every check in Step 3.
-- The 15 papers, download links and checksums were checked on 2026-11-17.
-- The papers are recorded as CC BY 4.0. Keep attribution when you share the answer.
