@@ -160,7 +160,7 @@ Check your answer against the acceptance criteria in section 6 of the guide. Sho
 
 1. Click **`AI capabilities`** → **`Bookshelves`** → **`New bookshelf`**. If asked **`Use GitHub Copilot for Bookshelf answers in this workspace?`**, click **`Use Copilot answers`**.
 2. On **`1. Details`**, fill in these fields, then click **`Next`**:
-   - **Name:** `sclc-literature`. If taken, choose a new name; do not overwrite an existing shelf.
+   - **Name:** `sclc-literature` (exactly; later steps look for this name). If a shelf with this name already exists, don't create another or rename it: stop and tell chat, which reuses it if it holds the same 15 papers.
    - **Description:** `Fifteen open-access papers on small-cell lung cancer treatment.`
    - **Answer generation:** wait for the model list to load, then select **`GPT-6 Astra`** or its newer or equivalent model. Leave **`Embedding model`** as it is.
 3. On **`2. Files`**, click **`Upload`** → **`Folder`**. Select **`sclc-papers`** and click **`Select Folder`**. Expand **`sclc-papers`** and check for **`15 PDFs`**, then click **`Next`**. If the folder isn’t visible, ask chat for its verified local path.
