@@ -1,4 +1,4 @@
-# Validated Scenario — CMS: Which five moisturizer formulations should we test next?
+# Validated Scenario — CMS: Moisturizer Formulation
 
 Use five sample formulations and 13 skincare papers to plan the next five experiments for a daily face lotion. Start with the [README checklist](README.md#checklist) or use the [prompts below](#copy-paste-prompts-same-as-the-readme).
 
