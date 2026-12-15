@@ -1,4 +1,4 @@
-# Validated Scenario CMS — Which five moisturizer formulations should we test next?
+# Validated Scenario CMS — Moisturizer Formulation
 
 ## Checklist
 
@@ -8,9 +8,19 @@
 
 ## What this Validated Scenario does
 
-Which five formulations should a lab test next for a light, pumpable daily lotion? Of the five examples supplied, one meets the hydration, water-loss, viscosity, tack and stability targets, but costs **USD 5.60/kg** against a **USD 4.60/kg** limit.
+Formulation scientists develop a product by making a few versions, measuring them, and deciding what to make next. Each round of lab work is slow and expensive, so the choice of what to test next matters.
 
-You build a **Bookshelf**, a searchable library of 13 skincare papers. **Scientific Reasoning** uses the papers to explain the trade-offs in five synthetic observations. **bo-doe** (Bayesian optimization and design of experiments) uses that assessment and the observations to recommend the next five lab tests. Its predictions are not measurements.
+This Validated Scenario plans the next round for a light, pumpable daily face lotion for normal-to-dry skin. A lab has already made and measured **five sample formulations** (synthetic data supplied with this guide). Each sets **nine variables**: eight ingredient percentages (glycerin, niacinamide, hyaluronic acid, peptide, Centella extract, ceramide, an emollient blend and a thickener) plus pH. Each was scored on **six targets**: day-28 hydration, water-loss (TEWL) reduction, viscosity, tack, stability and raw-material cost. One sample meets the first five targets but costs **USD 5.60/kg**, against a **USD 4.60/kg** limit. None meets all six.
+
+In one Discovery chat, you will:
+
+- Build a **Bookshelf**, a searchable library of **13 skincare papers**, and check that it cites them correctly.
+- Use **Scientific Reasoning** to read the papers and the five samples, and explain the trade-offs, with citations.
+- Use **bo-doe** (Bayesian optimization and design of experiments) to fit a model for each of the six targets and **recommend five new formulations** for the lab, each with a reason and predicted results with uncertainty.
+- Get three files: `batch-2.json` for the lab, `recommendation.md` (a written report) and `report.html` (an interactive report).
+- **Check the run against 15 acceptance criteria**, so you can see it did what it claims.
+
+Five samples are very few for nine variables, so the models are weak and the predictions are not measurements. The point is a well-reasoned next round of experiments, not a finished product. This plans one round only; it doesn't run the lab or later rounds.
 
 ## What you need
 
