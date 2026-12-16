@@ -193,14 +193,15 @@ def test_dependabot_monitors_each_supported_ecosystem():
         }]
         # Only Docker runtime-image minor bumps may be ignored. Conditions that
         # set only update-types never apply to security updates.
-        for condition in update.get("ignore", []):
-            assert update["package-ecosystem"] == "docker"
-            assert condition.keys() == {"dependency-name", "update-types"}
-            assert condition["update-types"] == ["version-update:semver-minor"]
-        if update.get("ignore"):
+        if update["package-ecosystem"] == "docker":
             assert {c["dependency-name"] for c in update["ignore"]} == {
                 "*python", "*ubuntu", "nvidia/cuda", "pytorch/pytorch", "r-base",
             }
+            for condition in update["ignore"]:
+                assert condition.keys() == {"dependency-name", "update-types"}
+                assert condition["update-types"] == ["version-update:semver-minor"]
+        else:
+            assert "ignore" not in update
         assert update.get("rebase-strategy", "auto") != "disabled"
         groups = update["groups"]
         assert any(
