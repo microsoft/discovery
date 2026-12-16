@@ -190,10 +190,16 @@ repository-wide dependency protection is separate from the catalog-scoped
 content scanners. Dependencies written only in Dockerfile `RUN pip install`
 commands are not pip manifests and are not discovered by these globs.
 
+Docker minor tag bumps for Python, Ubuntu, CUDA, PyTorch and R base images
+change the runtime or OS, such as Python 3.12 to 3.15, so they are ignored and
+left to agent owners; patch updates continue. FlowBlind's tool Dockerfiles are
+excluded because they must match attested package copies.
+
 Security-update PRs retain their separate groups and GitHub's separate limit.
-Monthly schedules, cooldowns, version-only `allow.update-types`, and routine
-PR limits do not delay security updates. Automatic rebasing remains enabled
-because disabling it would also affect security PRs. Existing PRs are not
+Monthly schedules, cooldowns, version-only `allow.update-types`,
+`update-types`-only `ignore` rules, and routine PR limits do not delay security
+updates. Automatic rebasing remains enabled because disabling it would also
+affect security PRs. Existing PRs are not
 automatically closed. Five routine open slots are not a monthly creation quota.
 
 See the [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
