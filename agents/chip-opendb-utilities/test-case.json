@@ -1,0 +1,12 @@
+{
+  "inputs": "Attach params.json, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd_merged.lef, two_inv.def (in test-inputs/). One DEF for a small block containing two named standard-cell instances and a named signal connecting them. The DEF is the reference for the design name, masters and connected pins; do not also supply an ODB input. Required: a nonempty PDK binding pointing to the corresponding technology LEF and cell LEF containing both instance masters and pin definitions. No timing corner is needed for conversion. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
+  "files": [
+    "params.json",
+    "sky130_fd_sc_hd.tlef.txt",
+    "sky130_fd_sc_hd_merged.lef",
+    "two_inv.def"
+  ],
+  "prompt": "Convert the supplied two-instance DEF to an OpenDB database with opendb-utilities and the bound LEFs. Return the database and the input and output fingerprints so the converted block can be checked against the original. Use the registered catalog tool opendb-utilities, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The native conversion reads the specified LEFs and DEF and writes one nonempty ODB. On inspection the database contains the original block name, the same two instances and masters, and the same pin connections on the named signal. The conversion envelope records one written database artifact and native engine exit zero; the recorded SHA-256 values for the input DEF, LEFs and output ODB match their respective bytes. Reject: A renamed copy of the input DEF, an empty ODB, or a database missing the named net or either of its two cell connections. Require the exact catalog tool opendb-utilities, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

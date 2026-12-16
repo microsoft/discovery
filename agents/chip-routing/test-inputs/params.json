@@ -1,0 +1,31 @@
+{
+  "scenario": "route",
+  "top": "shift16",
+  "def_file": "/input/shift16_cts.def",
+  "sdc": "/input/shift16.sdc",
+  "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+  "cell_lef": [
+    "/input/sky130_fd_sc_hd_merged.lef"
+  ],
+  "liberty": [
+    "/input/sky130_fd_sc_hd__tt_025C_1v80.lib"
+  ],
+  "bottom_layer": "met1",
+  "top_layer": "met5",
+  "pdk_binding": {
+    "pdk": "sky130A",
+    "stdcell_library": "sky130_fd_sc_hd",
+    "corner": "tt_025C_1v80",
+    "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+    "cell_lef": [
+      "/input/sky130_fd_sc_hd_merged.lef"
+    ],
+    "liberty": [
+      "/input/sky130_fd_sc_hd__tt_025C_1v80.lib"
+    ],
+    "routing_layers": {
+      "bottom_layer": "met1",
+      "top_layer": "met5"
+    }
+  }
+}

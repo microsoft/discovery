@@ -109,3 +109,11 @@ compliance so review can proceed without re-running.
 Code coverage (this agent) is structural; **functional coverage** (covergroups /
 cover properties) is owned by the Functional Coverage Agent. Both feed the
 verification-plan closure judged by the PPA Signoff and Design Review Agent.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your Verilator coverage worker to run the supplied ALU regression unchanged. Report line and toggle hit counts and point me to the reachable operation the vectors missed. Use the registered catalog tool code-coverage, action run; stop if it or the specified inputs are unavailable.
+```
