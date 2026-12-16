@@ -2,12 +2,12 @@ import json
 from importlib.metadata import version
 from pathlib import Path
 
-import dgl
 import matgl
 import torch
 from matgl.ext.pymatgen import Structure2Graph
 from pymatgen.core import Lattice, Structure
 
+from backend_checks import validate_backend_versions as validate_backend_versions, verify_backend
 from runtime_utils import check_finite, check_sha256
 
 MODEL_CHECKSUMS = {
@@ -15,19 +15,6 @@ MODEL_CHECKSUMS = {
     "state.pt": "a9aa723705bd1a242ec8749332f137811c4a94e17995a564f8f94a9aca68061b",
     "model.json": "0408617094914af6ad42419ec5a5a61c1940a9326191a660989871c824c857f0",
 }
-
-
-def validate_backend_versions(dgl_version: str, torch_version: str, cuda_version: str, matgl_version: str) -> None:
-    if (dgl_version, torch_version.split("+")[0], cuda_version, matgl_version) != (
-        "1.1.3+cu121", "2.2.0", "12.1", "1.0.0"
-    ):
-        raise RuntimeError("Expected MatGL1.0.0/DGL1.1.3+cu121/Torch2.2.0 CUDA12.1, never CPU-only DGL")
-
-
-def verify_backend() -> None:
-    validate_backend_versions(version("dgl"), torch.__version__, torch.version.cuda, version("matgl"))
-    if dgl.backend.backend_name != "pytorch":
-        raise RuntimeError("MatGL requires the genuine DGL PyTorch backend")
 
 
 def calculate(device: str) -> dict:

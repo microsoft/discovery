@@ -10,5 +10,5 @@ RUN useradd --create-home --uid 10001 appuser && mkdir -p /input /output /workdi
 USER appuser
 WORKDIR /workdir
 RUN python3 -c "import pathlib, matgl_utils, runtime_utils; assert pathlib.Path.cwd() != pathlib.Path('/app'); assert pathlib.Path(matgl_utils.__file__).parent == pathlib.Path('/app'); assert pathlib.Path(runtime_utils.__file__).parent == pathlib.Path('/app')"
-RUN python3 /app/build_smoke.py
+RUN python3 -m pip check && python3 /app/build_smoke.py
 CMD ["/bin/bash"]

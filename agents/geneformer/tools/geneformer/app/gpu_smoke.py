@@ -4,6 +4,7 @@ import numpy as np
 import torch
 from datasets import Dataset
 from geneformer import get_embs
+from embedding_checks import checked_embedding_values
 from geneformer_utils import quick_setup, save_final_results
 from scientific import create_model
 
@@ -43,20 +44,17 @@ def main():
     if torch.equal(initial, model.bert.embeddings.word_embeddings.weight.detach()):
         raise RuntimeError("Native gene token embeddings did not train")
     model.eval()
-    embeddings = get_embs(model, data, emb_mode="cell", layer_to_quant=-1,
-                          pad_token_id=0, forward_batch_size=2,
-                          token_gene_dict={i: f"synthetic_gene_{i}" for i in range(2, 64)},
-                          special_token=False, silent=True)
-    if embeddings.device.type != "cuda" or tuple(embeddings.shape) != (4, 32):
-        raise RuntimeError("Official Geneformer embedding device/shape mismatch")
-    values = embeddings.cpu().numpy()
-    if not np.isfinite(values).all() or values.std() <= 0:
-        raise RuntimeError("Invalid official Geneformer cell embeddings")
+    values, device_evidence = checked_embedding_values(
+        model, get_embs, data, emb_mode="cell", layer_to_quant=-1,
+        pad_token_id=0, forward_batch_size=2,
+        token_gene_dict={i: f"synthetic_gene_{i}" for i in range(2, 64)},
+        special_token=False, silent=True,
+    )
     embeddings_path = directory / "cell_embeddings.npy"
     model_path = directory / "synthetic_model.pt"
     np.save(embeddings_path, values)
     torch.save(model.state_dict(), model_path)
-    summary = {"backend": torch.cuda.get_device_name(0), "embedding_shape": list(values.shape),
+    summary = {"backend": torch.cuda.get_device_name(0), **device_evidence, "embedding_shape": list(values.shape),
                "masked_gene_losses": losses, "initialization": "scratch tiny BERT",
                "embedding_implementation": "official geneformer.get_embs", "compatibility_only": True}
     save_final_results(summary, {"embeddings": embeddings_path, "checkpoint": model_path},
