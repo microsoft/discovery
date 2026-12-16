@@ -65,8 +65,8 @@ import numpy, rdkit, plotly, PIL
 assert sys.version_info[:2] == (3, 12)
 assert os.getuid() == 10001
 assert numpy.__version__ == '1.26.4'
-assert rdkit.__version__ == '2026.09.1'
-assert plotly.__version__ == '7.0.0'
+assert rdkit.__version__ == '2026.09.2'
+assert plotly.__version__ == '7.1.0'
 assert PIL.__version__ == '13.0.0'
 assert not Path('/etc/pip.conf').exists()
 for directory in ['/output', '/workdir', os.environ['HOME']]:
