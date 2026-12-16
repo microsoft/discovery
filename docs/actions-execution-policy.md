@@ -200,7 +200,10 @@ historical observations as current enforcement evidence.
 
 [Update Registry](../.github/workflows/update-registry.yml) independently creates
 PRs and still needs `REGISTRY_APP_ID` and `REGISTRY_APP_PRIVATE_KEY`. Do not remove
-those credentials as part of this retirement.
+those credentials as part of this retirement. This schedule/manual publisher
+runs only on current `main`: its job-scoped `GITHUB_TOKEN` has Contents-write
+for branch pushes, while the App needs only Contents-read and Pull-requests-write
+to open the PR. This does not grant writes to PR validation workflows.
 
 ## Verification and ongoing ownership
 
