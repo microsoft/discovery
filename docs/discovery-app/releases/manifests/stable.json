@@ -1,7 +1,7 @@
 {
   "ring": "stable",
   "latestVersion": "1.1.1",
-  "minimumVersion": "1.1.0",
+  "minimumVersion": "1.0.1",
   "schemaVersion": 1,
   "platforms": {
     "osx-arm64": {
