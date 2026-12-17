@@ -68,14 +68,14 @@ jobs:
         # parse must not fail an unrelated contributor's PR. Scheduled and
         # push runs stay gating so the breakage is raised for triage.
         continue-on-error: ${{ github.event_name == 'pull_request' }}
-        uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: ${{ matrix.language }}
           config-file: ${{ matrix.config }}
 
       - name: Analyze
         continue-on-error: ${{ github.event_name == 'pull_request' }}
-        uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: "/language:${{ matrix.language }}/scope:${{ matrix.scope }}"
           output: codeql-results
@@ -129,7 +129,7 @@ jobs:
       - name: Upload agents SARIF
         if: ${{ github.event.pull_request.head.repo.full_name == github.repository || github.event_name != 'pull_request' }}
         continue-on-error: true
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: devskim-agents.sarif
           category: devskim-agents
@@ -137,7 +137,7 @@ jobs:
       - name: Upload starter-kits SARIF
         if: ${{ github.event.pull_request.head.repo.full_name == github.repository || github.event_name != 'pull_request' }}
         continue-on-error: true
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: devskim-starter-kits.sarif
           category: devskim-starter-kits
@@ -145,7 +145,7 @@ jobs:
       - name: Upload skills SARIF
         if: ${{ github.event.pull_request.head.repo.full_name == github.repository || github.event_name != 'pull_request' }}
         continue-on-error: true
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: devskim-skills.sarif
           category: devskim-skills
