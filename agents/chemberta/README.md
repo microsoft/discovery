@@ -215,3 +215,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use batch_validate_smiles only on ["O","C1CC","CCO","C("]. Return its native batch report, preserving the input indices. Do not repair a string, augment the set, download a tokenizer, load a checkpoint or predict properties.
+```

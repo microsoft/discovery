@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Analyze only the supplied FASTA record in poly-a.fa with fold_rna. Report the record ID, length, dot-bracket structure and minimum free energy in kcal/mol. Do not redesign or extend the sequence.
+```

@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach water.xyz (in test-inputs/). Pilot.github/smoke/inputs/water.xyz contains three Cartesian sites. Verify it is present and is the sole directory entry; there is no PDB or CIF. Start with an empty output directory.",
+  "files": [
+    "water.xyz"
+  ],
+  "prompt": "Check the structure_search input directory containing only water.xyz. Pass the directory, not the individual file, and leave target_dir unset. Report the worker's exact input diagnostic. Do not convert the XYZ, supply a query or target, or perform a structure search or alignment.",
+  "expected": "With the mounted XYZ present, the worker logs 'no query structures found' and returns false (CLI exit 1) before easy-search. An absent mount or a Foldseek executable error is not this rejection. No aln.m8 or final_results.json is written. An empty alignment from a completed search is not equivalent. The rejection is logged as text, so verify the diagnostic rather than expecting a JSON result.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

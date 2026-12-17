@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Summarize toy-scans.mzML using process_spectra. Return its spectrum count and the count at each observed MS level. Do not identify compounds or infer a base peak that is not in the summary.
+```

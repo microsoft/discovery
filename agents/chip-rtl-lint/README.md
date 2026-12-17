@@ -162,3 +162,11 @@ and overlays the current worker without software installation. Append
 `services-instructions.md` to the source agent instructions. Jobs are capped at
 2 CPU / 4Gi. `CDE_JSON=` in native logs reproduces the exact persisted envelope
 even when failed Services jobs omit assets; completed/fail is not pass.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use rtl-lint with the supplied params.json to inspect dut.v without fixing it. Report the default-rule findings and the formatter's separate observation, including the native evidence for any finding you name. Use the registered catalog tool rtl-lint, action run; stop if it or the specified inputs are unavailable.
+```

@@ -222,3 +222,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Apply DescriptiveAnalyzer.describe to the synthetic instrument readings 2, 4, 4, 6, 9. Return the helper's report and identify the sample size, mean, median and sample standard deviation. No group comparison or model fit.
+```

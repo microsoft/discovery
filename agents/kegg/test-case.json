@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Single public compound ID from the 790ff1d curated case. The worker saves the response as text; it does not project ENTRY or NAME into JSON. Requires approved KEGG access.",
+  "prompt": "Use query_kegg with operation get for the single compound C00001. From the returned flat file, report its ENTRY identifier and one common NAME. Do not retrieve pathways or related entries. If the permitted lookup is unavailable, report that instead.",
+  "expected": "The same record in kegg_result.txt has ENTRY C00001 and lists Water under NAME (case-insensitive). The query identifier alone is not a retrieved entry. A byte count, a search-hit list or the name supplied without a successful record retrieval is insufficient. Only one compound record is in scope.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

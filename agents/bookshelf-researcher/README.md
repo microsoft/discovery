@@ -129,3 +129,11 @@ Microsoft Discovery team contact: discovery-catalog@microsoft.com
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Evidence extraction only. Two supplied excerpts: [1] Gauge log, Table 1: 'Trial A recorded 12 mm of rain.' [2] Calibration note, section 2: 'Gauge resolution is 0.5 mm; no uncertainty estimate was made.' How much rain was recorded, what is the resolution, and what uncertainty was reported? Return only one JSON object with rainfall_mm, resolution_mm, uncertainty_mm (numbers or null) and citation_numbers (two integers in rainfall, resolution order). Use only these excerpts; no tools, searches or invented sources.
+```

@@ -261,3 +261,11 @@ for catalog changes. Use the public
 [Microsoft Discovery issue tracker](https://github.com/microsoft/discovery/issues)
 for support and catalog feedback. Security issues must follow the repository's
 coordinated-disclosure process instead of being filed publicly.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use prepare-study once with the unchanged candidate.csv mounted at /mnt/input/candidate.csv. Set researchGoal='Prepare a regional agreement study comparing the reference and candidate values across spatial regions in this file.', quantity='synthetic values', referenceMeaning='reference values', candidateMeaning='candidate values', coordinateUnit='mm', valueUnit='units', provenance='synthetic test data', license='CC0'. Return the native preparation response, including the declaration preview, and stop. I only want the preparation step and its declaration preview for now; I'll run the study later.
+```

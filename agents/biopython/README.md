@@ -66,3 +66,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use parse_sequences on short-records.fasta and return the records.json rows in order. Report IDs and lengths; do not translate, identify or deduplicate the records.
+```

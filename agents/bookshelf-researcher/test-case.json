@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Two fictional, numbered excerpts reproduced in full. They are not an indexed shelf or evidence that any document was retrieved.",
+  "prompt": "Evidence extraction only. Two supplied excerpts: [1] Gauge log, Table 1: 'Trial A recorded 12 mm of rain.' [2] Calibration note, section 2: 'Gauge resolution is 0.5 mm; no uncertainty estimate was made.' How much rain was recorded, what is the resolution, and what uncertainty was reported? Return only one JSON object with rainfall_mm, resolution_mm, uncertainty_mm (numbers or null) and citation_numbers (two integers in rainfall, resolution order). Use only these excerpts; no tools, searches or invented sources.",
+  "expected": "The JSON attributes rainfall 12 mm to source 1 and resolution 0.5 mm to source 2, in that order. uncertainty_mm is null: the stated resolution is not an uncertainty estimate. Grade only the answer's typed values and citations, not retrieval or indexing.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

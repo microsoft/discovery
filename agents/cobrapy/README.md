@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use flux_balance_analysis on unit-flow.json as supplied. Report the solver status, objective value, reaction count and metabolite count from its fba.json row. Do not alter bounds, add reactions or load a biological model.
+```

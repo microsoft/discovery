@@ -136,3 +136,11 @@ Agent and tool definitions, Microsoft publisher metadata, and container sources
 are present. Deployment and output promotion must be validated in the target
 workspace. See the [authoring guide](../../docs/authoring-guides/agent-authoring-guide.md)
 and [contribution workflow](../../CONTRIBUTING.md).
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use visualize_molecule for CCO with name ethanol and 2D only. Return the PNG and SVG depictions. Keep the default size and normal execution confirmation; no gallery, conformer, structure file or interactive plot.
+```

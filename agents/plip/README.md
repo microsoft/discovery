@@ -65,3 +65,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Check the directory containing only hydrogen-pair.xyz with PLIP's profile_interactions input check. Pass the directory, not the file path. Report the diagnostic for the supplied format; do not convert the file, download a complex or invent contacts.
+```

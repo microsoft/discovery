@@ -132,3 +132,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use count_atoms on OCCO and return the helper's two counts as a JSON array in their original order. Label their meanings in the answer. Do not embed a conformer, compute a score or modify the molecule.
+```

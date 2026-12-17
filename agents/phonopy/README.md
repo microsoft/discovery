@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Generate finite displacements for cubic-al.vasp with supercell multipliers 2 2 2. Report the input atom count, supercell multipliers and displacement count from phonons.json. Stop before computing forces or frequencies.
+```

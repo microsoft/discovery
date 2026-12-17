@@ -39,3 +39,11 @@ No scientific GraphQL query is supplied. Inspect actual tool calls, output, and 
 ## Contributing
 
 Follow the [Discovery agent authoring guide](../../docs/authoring-guides/agent-authoring-guide.md) and [contribution guidance](../../CONTRIBUTING.md). The provisional publisher details require confirmation by the responsible owner.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Entity identity only: use search_entities once for psoriasis and check whether disease identifier MONDO_0005083 is among the returned candidates. Report the exact matching ID and entity type, or say no match. Stop before any association or evidence queries. Preserve the normal per-call approval.
+```

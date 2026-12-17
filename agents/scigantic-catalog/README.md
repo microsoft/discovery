@@ -197,3 +197,11 @@ For issues with this catalog entry, open a discussion in the
 Improvements to this agent definition are welcome. Please read
 [CONTRIBUTING.md](../../CONTRIBUTING.md) in the repository root for the catalog's submission flow,
 schema requirements and PR checks.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use one lookup_paper call for arXiv 2103.00020. Return the paper identity and at most one item from each dataset list, clearly separating datasets mentioned in the paper from catalog suggestions. Say if either list is empty. Do not access archives or download data.
+```

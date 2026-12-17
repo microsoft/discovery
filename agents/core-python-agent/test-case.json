@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach alcohol-example.smi (in test-inputs/). Contains CCO, with two carbons and one oxygen. Only one molecule is present.",
+  "files": [
+    "alcohol-example.smi"
+  ],
+  "prompt": "Read the one SMILES line in alcohol-example.smi and use molecular_utils.count_atoms on it. Return the helper's two numbers as one JSON array in its documented order. Do not add hydrogens, generate coordinates or estimate biological properties.",
+  "expected": "The reply gives the JSON array [3,1]: two integers in order, first the heavy-atom count, then the heteroatom count. JSON whitespace is immaterial. A Python tuple, extra element, swapped counts or the [0,0] fallback is not the requested result.",
+  "evidence": "Inspect the helper call on the attached CCO record and both returned counts. Parse the array in the final answer as JSON and check its type, length and integer values. An answer match alone does not prove a helper call. Automatic answer check (case-insensitive regular expression): \\[\\s*3\\s*,\\s*1\\s*\\]"
+}

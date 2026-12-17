@@ -1,0 +1,10 @@
+{
+  "inputs": "Attach params.json, storage_blk.v (in test-inputs/). Plain Verilog for a small storage block with a four-bit positive-edge register, two bits of level-sensitive latch storage and a two-bit asynchronous-reset register. All eight Q bits are observable; there is one flop clock and no test-mode reset override. Request four chains and supply the design's scan-cell binding for context. This is pre-insertion structural analysis of RTL, not a mapped scan netlist or an ATPG pattern set.",
+  "files": [
+    "params.json",
+    "storage_blk.v"
+  ],
+  "prompt": "Use your native scan-analysis worker to size a four-chain plan for the supplied storage block. Count eligible bits and identify what prevents the rest from being treated as ordinary scan storage. Use the registered catalog tool chip-dft, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "Yosys-derived counts are eight sequential bits, four eligible scan bits, two latch hazards and two asynchronous set/reset hazards; vector declarations are not counted as single storage bits. The four-chain budget gives a planned maximum length of one for the four eligible bits. The structural coverage estimate is 50%, with hazards present and pass_with_caveats, not a clean design or measured fault coverage. Reject: A denominator of four eligible bits that gives 100%, or claims of chain insertion, successful shifting or stuck-at fault coverage from scan analysis alone, fails this case. Require the exact catalog tool chip-dft, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

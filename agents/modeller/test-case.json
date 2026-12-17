@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Empty case parameters and empty input directory. The wrapper imports MODELLER before checking its three case parameters; this check requires an already usable installation.",
+  "prompt": "Check build_model with only its input and output directories specified and with no alignment, target or template parameters. Report the specific prerequisite diagnostic and stop. Do not supply defaults, request a license, retrieve a template or build a model.",
+  "expected": "After successful import, the native diagnostic is 'alignment, target, and template params are required'. All three are absent; no structure is an input. No AutoModel or output model is created. 'MODELLER unavailable (license?)' is an environment blocker, not a passing parameter rejection.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

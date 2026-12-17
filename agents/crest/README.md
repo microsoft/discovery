@@ -144,3 +144,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use compute_ensemble_statistics on the three synthetic total energies [-2.0,-1.99609375,-2.0] in hartree, retaining the repeated observation. Return the helper's statistics, including the range in kcal/mol. No molecule, conformer search, xTB calculation or force field is needed.
+```

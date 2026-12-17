@@ -1,0 +1,11 @@
+{
+  "id": "unit_flow",
+  "version": "1",
+  "compartments": {"c": "abstract compartment"},
+  "metabolites": [{"id": "unit", "name": "one unit of flow", "compartment": "c"}],
+  "genes": [],
+  "reactions": [
+    {"id": "supply", "name": "supply", "metabolites": {"unit": 1}, "lower_bound": 0, "upper_bound": 1, "gene_reaction_rule": ""},
+    {"id": "demand", "name": "demand", "metabolites": {"unit": -1}, "lower_bound": 0, "upper_bound": 2, "objective_coefficient": 1, "gene_reaction_rule": ""}
+  ]
+}

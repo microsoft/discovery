@@ -130,3 +130,11 @@ changes an otherwise passing result to `not_assessable`, retaining the original
 execution verdict and progress evidence. Measured mapping QoR remains available,
 but no area target or timing acceptance is invented. A native mapping failure
 remains a failure.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Map the supplied registered mux with chip-logic-synthesis at the bound slow corner using a 100 MHz target. Report mapped cell count, library area and any prohibited cells, keeping the mapping result separate from timing or area acceptance. Use the registered catalog tool chip-logic-synthesis, action run; stop if it or the specified inputs are unavailable.
+```

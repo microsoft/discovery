@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach identical-peaks.mgf.txt (in test-inputs/). Contains two synthetic mass spectra. The directory contains neither an NMRPipe file nor Bruker acquisition data. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: identical-peaks.mgf.txt → identical-peaks.mgf.",
+  "files": [
+    "identical-peaks.mgf.txt"
+  ],
+  "prompt": "Check whether process_nmr can read the directory containing only identical-peaks.mgf as NMR data. Report the native diagnostic. Leave the filename and contents unchanged; do not convert the spectrum, synthesize an NMR dataset or report any peaks.",
+  "expected": "With the MGF present, the NMRPipe filename filter finds no candidate and the Bruker directory reader rejects the input. The worker diagnostic starts with 'no readable NMR data:'. The action stops without an nmr_summary.json dataset row. A missing mount, an import failure, or reporting the two MGF records as NMR datasets is not the intended rejection.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

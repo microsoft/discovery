@@ -115,3 +115,11 @@ User prompt → LLM (scenario inference) → Python script
 
 See the repository's CONTRIBUTING.md for guidelines on adding new scenarios, solvers,
 or mesh generation capabilities.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Check this pipe_flow request as written using the structured run action: {"scenario":"pipe_flow","diameter":0}. Return the input diagnostic. Do not replace the diameter, switch scenarios, generate a script, mesh the pipe or run a solver.
+```

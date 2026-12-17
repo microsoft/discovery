@@ -291,3 +291,11 @@ on the immutable original Services engine image without installing software.
 `services-instructions.md` is appended to the source agent instructions.
 Jobs are capped at 2 CPU / 4Gi. The worker emits the exact persisted envelope as
 `CDE_JSON=` so failed jobs that omit output assets remain auditable.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use rtl-design's Yosys hygiene check on this mux to tell me whether it elaborates as combinational logic without latches. Base the answer on the elaborated design, not just a reading of the Verilog. Use the registered catalog tool rtl-design, action run; stop if it or the specified inputs are unavailable.
+```

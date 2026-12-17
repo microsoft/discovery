@@ -1,0 +1,68 @@
+{
+  "objective": "ORFS sky130hd full flow of dpath at clock period 8.0 ns",
+  "status": "completed",
+  "pdk_binding": {
+    "pdk": "sky130A",
+    "stdcell_library": "sky130_fd_sc_hd",
+    "corner": "tt_025C_1v80"
+  },
+  "inputs_ref": {
+    "design": "dpath",
+    "flow": "OpenROAD-flow-scripts",
+    "image": "openroad/orfs@sha256:ee88641037a1c8e3403203bdca2b6256bf44a7957fa26719c8463ba638d76f9d",
+    "native_report": "dse_p8_6_report.json",
+    "native_report_sha256": "cf02c3586152e5ac5e784a7deb9f442889380dd1622c682f4a98667e2063cafd",
+    "sdc": "dse_p8_6_final.sdc"
+  },
+  "config": {
+    "clock_period_ns": 8.0
+  },
+  "results": {
+    "power_mw": {
+      "value": 0.147871,
+      "unit": "mW",
+      "basis": "measured",
+      "source": "6_report.json finish__power__total (OpenROAD report_power, tt_025C_1v80)"
+    },
+    "achieved_frequency_mhz": {
+      "value": 125.0,
+      "unit": "MHz",
+      "basis": "measured",
+      "source": "constrained clock 8.0 ns met: finish__timing__setup__ws=5.39877 ns, tns=0"
+    },
+    "fmax_mhz": {
+      "value": 384.434,
+      "unit": "MHz",
+      "basis": "measured",
+      "source": "6_report.json finish__timing__fmax"
+    },
+    "setup_ws_ns": {
+      "value": 5.39877,
+      "unit": "ns"
+    },
+    "hold_ws_ns": {
+      "value": 0.493351,
+      "unit": "ns"
+    },
+    "cell_area_um2": {
+      "value": 619.344,
+      "unit": "um^2"
+    }
+  },
+  "qor_metrics": {
+    "power_mw": 0.147871,
+    "achieved_frequency_mhz": 125.0
+  },
+  "validation": {
+    "verdict": "pass",
+    "note": "ORFS flow completed through 6_report; setup/hold met"
+  },
+  "progress": {
+    "gate_closed": true,
+    "alignment_severity": "none"
+  },
+  "provenance": {
+    "assembled_by": "joe-inputs/_build_pd_fixtures.py from native ORFS 6_report.json",
+    "note": "CDE wrapper assembled from native ORFS metrics; values copied verbatim"
+  }
+}

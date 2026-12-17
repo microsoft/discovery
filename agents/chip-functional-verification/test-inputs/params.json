@@ -1,0 +1,8 @@
+{
+  "scenario": "run_sim",
+  "top": "tb",
+  "rtl_files": ["/input/dut.v"],
+  "testbench_files": ["/input/tb_dut.v"],
+  "generation": "2012",
+  "wave_format": "vcd"
+}
