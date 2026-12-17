@@ -71,5 +71,5 @@ See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's 
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Use optimize_structure with fmax 0.05 on this single nonperiodic XYZ file, isolated-cu.xyz. Report both native EMT energies in eV and the final geometry. This is an isolated-atom reference, not bulk copper. 1 Isolated Cu atom, angstroms Cu 0.0 0.0 0.0
+Use optimize_structure with fmax 0.05 on the attached isolated-cu.xyz. Report both native EMT energies in eV and the final geometry. This is an isolated-atom reference, not bulk copper.
 ```
