@@ -4,7 +4,7 @@
 
 Microsoft Discovery is the AI for Science platform that enables agentic-driven scientific research and development. Discovery Toolbox provides an end-to-end deployment and management experience — including instantiation of agents, tools, models, knowledge bases (Bookshelves), and the supercomputer compute pool — plus subscription-wide resource inventory with cascade tear-down, declarative validation plans, live agent chat, and a `@discovery` chat participant for natural-language operations.
 
-**Current version:** `v1.11.99`
+**Current version:** `v1.12.62`
 
 ---
 
@@ -20,6 +20,12 @@ Microsoft Discovery is the AI for Science platform that enables agentic-driven s
 
 Finish active Toolbox operations before installation/reload. An extension
 update does not rewrite existing Azure resources or deployed agent instructions.
+
+Before a long run, you can select **Fresh Discovery DP sign-in** on Pre-flight
+or Checklist, or explicitly request `freshDpSignIn: true` in chat preflight.
+Normal DP checks do not request a new session. Workspace access and future
+silent renewal are not guaranteed; failures include provider codes and
+correlation IDs when VS Code supplies them.
 
 ---
 
@@ -38,7 +44,7 @@ update does not rewrite existing Azure resources or deployed agent instructions.
 
 - **Onboarding Journey** — Guided 6-step path (Discover → Evaluate → Engage → Triage → Onboard → Deploy & Build) with curated links to the Azure announcement, MS Learn docs, and solutions page.
 - **Dashboard** — At-a-glance health of every section with colored status tiles, KPI/hybrid metric tiles, and completion tracking.
-- **Chat Progress** — Current Discovery tool calls, paged reads and live tracked operations, separate from the latest deployment/validation rail, durable run history and the editable `@discovery` plan. A returned call is not a passed check or verified cleanup; other extensions and Copilot reasoning are not observed.
+- **Chat Progress** — Current Discovery tool calls, paged reads and live tracked operations, separate from the latest deployment/validation rail, durable run history and the editable `@discovery` plan. Open the rail during preflight to see elapsed time from the start of the checks, not from when you opened the page. A returned call is not a passed check or verified cleanup; other extensions and Copilot reasoning are not observed.
 - **Starter Kits** — One-click deploy of official Microsoft Discovery starter kits (curated domain agent bundles — chemistry, silicon, life sciences, physics) from the public `microsoft/discovery` registry, in a gallery page or in chat.
 - **Tenant & Subscription Switcher** — Switch the toolbox's target by picking a tenant, then a subscription under it, or find a subscription's owning tenant from just its id.
 - **Guided Quota Requests** — A quota-request builder that pre-checks the required resource providers (a model-quota request stalls until Microsoft.CognitiveServices is registered), offers one-click registration, and drives a semi-automated portal form filler.
@@ -47,7 +53,7 @@ update does not rewrite existing Azure resources or deployed agent instructions.
 - **Deployment Settings** — Region + resource group selectors that act as both the deployment target for new infrastructure and the management scope used to discover existing deployments.
 - **Permission Auditing** — Enumerate 15 RBAC roles with member resolution (users, groups, service principals, managed identities) across subscription, RG, and child-resource scopes.
 - **Role Summary** — 3-persona capability matrix (Platform Admin · Scientist · Reader) showing what each persona can and can't do based on current role assignments.
-- **Quota Management** — vCPU and AI Foundry TPM quotas per region with one-click quota-form data generation; NetApp Files reported informationally.
+- **Quota Management** — vCPU and AI Foundry TPM quotas, and net-new Container Apps **managed environment** slots. Pre-flight checks regional quota and counts distinct visible environments across the subscription. When the direct count or visibility is incomplete it walks every visible group. **Compare ACA environment counts** or `discovery_checkContainerAppQuota({"compareResourceGroups":true})` checks both methods. Inventory-read permission gaps alone warn. A prior global quota rejection remains visible with its date and correlation; with fresh sufficient regional headroom and other required evidence complete, it does not block a new deployment or prove global quota is clear. Current regional or confirmed scoped shortages still block, and Azure may reject the new write. Inventory is neither the backend counter nor a cleanup roster.
 - **Region Readiness** — Per-region readiness preflight: vCPU/GPU headroom, node-pool SKU availability (with an allowlisted-alternative recommendation), model TPM, and network/security guardrails side-by-side, with a region picker (home regions by default; add any region to vet a cross-region target).
 - **Network Security** — Inspect the Discovery control-plane identity, NSP Perimeter Joiner role, assignment and subscription Reader. Unreadable identity remains unverified; evidence quality and current deployment blocking are separate. Permission-writing actions require a verified assignee.
 - **Checklist** — The end-to-end Validation Checklist: one dense, linear table that walks a whole deployment top-to-bottom (every pre-flight check, then every validation stage) with live status, collapsible detail, and an Input column of the resource names each stage will create. Reflects both chat- and UI-driven runs.
@@ -74,6 +80,58 @@ update does not rewrite existing Azure resources or deployed agent instructions.
 - **Reset to First-Run** — Clear all local settings and cached state to return the toolbox to a clean first-run experience — handy for demos or escaping stale state. Right-click the **Introduction** sidebar group; your deployed Azure resources are not affected.
 
 ## Enabling deployment and cleanup
+
+The scope banner shows friendly Azure names when available; hover for full IDs. If it says **Azure sign-in required**, choose **Open Azure Login**, then **Sign In** on the Azure Scope page.
+
+**Deployment > Workbench v2 (greenfield)** (Advanced view) can suggest available names and create the named resource group with explicit approval. Add projects as needed; each gets its own delegated /27. Review ARM what-if, then separately approve the billable stack and temporary capacity probe. Follow progress on the page or in Chat Progress; after reload use **Check status** for the same group. Test chat separately as the assigned Scientist. No existing workspace is upgraded.
+
+New Workbench v2 deployment previews follow `mdToolbox.workbench.detailedTrace` (**on by default**; uncheck **Record detailed local trace** or pass `detailedTrace: false` on `preview` / `createGroupAndPreview` to opt out) and return a `tracePath` that the deployment inherits. It records HTTP attempts, checks, successful and failed ARM operations, and missing evidence, not bodies, tokens or provider-internal steps. Expand **Detailed trace (local JSONL)** for the path. Status-only snapshots remain opt-in (**Record a separate read-only status snapshot trace** or `detailedTrace: true` on `status`). Old traces are pruned automatically within a bounded local budget. Nothing is uploaded; review resource names and IDs before sharing.
+
+To pre-grant `Network Contributor` on `discovery-vnet` to `AIFSPInfrastructure` (`92c174ac-8e41-4815-a1b7-d81b19ab03ce`) in Wave 4 before workspace creation, enable **Pre-grant VNet Network Contributor to Discovery service principal** before preview (chat: `pregrantDiscoveryVnetRole: true`). Toolbox checks the tenant object ID silently via Microsoft Graph. Only a selected-tenant `403 Authorization_RequestDenied` permits an independently confirmed `discoveryServicePrincipalObjectId`, shown as not Graph-verified before approval. A tenant or identity mismatch, 404, or service failure blocks the optional grant before group creation.
+
+In subscriptions where subnet-NSG policy stamps an incompatible default NSG onto bare subnets, enable **Attach deployment-owned subnet NSGs** before preview (chat: `attachSubnetNsgs: true`). Toolbox creates `nsg-discovery-vnet-agw` (`GatewayManager` TCP `65200-65535` + `Internet` HTTPS `443`) on `dasApplicationGatewaySubnet` and `nsg-discovery-vnet-subnets` on all other subnets during VNet creation so normal cleanup owns them. Use **Inspect VNet & NSGs** (chat: `discovery_inspectNetwork`) for read-only VNet, subnet, NSG rule, and Application Gateway v2 compliance inspection.
+
+For a new end-to-end run, use **Validation > Setup** or `discovery_runE2EValidation`. Both use the same reviewed Workbench v2 stack; later stages consume its verified outputs. Standard Bicep deployment remains the v1 path. Local validation history identifies the deployment version independently of outcome; historical evidence that cannot establish a generation is shown as **Unknown**.
+
+Select a Discovery **home region** (`eastus`, `swedencentral`, `uksouth`). Compute defaults to home; an optional **compute region** places the network, storage account, identity and managed workloads there. Quota and the fresh Cosmos DB and Azure AI Search capacity probe target compute. GHCP AI features and Extensions use the template defaults (currently on); each can be changed for this deployment only. In `discovery_workbenchV2`, use `options` for local choices and `computeRegion` for cross-region preview. Deployment rechecks the exact initial gateway subnet: a confirmed NSG conflict blocks; incomplete evidence warns. No preview rules out later policy remediation. Without `attachSubnetNsgs`, Toolbox never creates or changes NSGs or policy.
+
+Before stack submission, Workbench checks the compute region for both the output account’s **StorageV2 / Standard_GRS** offering and the workspace’s **Cosmos Geo backup** support. A confirmed restriction or missing regional offering blocks that stack. Neither a partial catalog read nor a basic capacity probe proves backup support. No lower redundancy is substituted. After failure, **Check status** also reports the current group run tag and parent-declared managed resource links where available; these are not deletion permissions.
+
+If a controller has captured a failed stack for cleanup, the normal chat and drawer teardown recheck the run-owned group and allowed resources. A changed preview, a forced managed-group delete or a replay is refused. A cleanup receipt is not evidence that every managed group is absent.
+
+For a reviewed supercomputer, cleanup also waits for exact node-pool absence and an empty parent collection before deleting the parent. It does not repeat the child delete to make the listing change.
+
+An unqualified not-found response can be checked again for up to ten minutes using reads only. A different target or access failure does not establish absence; no parent or group delete follows an unverified result.
+
+If a reviewed cleanup stops, Activity Log records are matched to the specific parent and child. An update or role removal by Azure during an earlier deletion is not a new cleanup target.
+
+In **Post-deployment validation**, choose **Production** or **Dev**. Production has no dev registration requirement. For Dev, **Check dev subscription access** is read-only and needs the workspace tenant and subscription, not a resource group or successful deployment. An authorized administrator can use **Enable dev Workbench access** when the feature is unregistered, or **Propagate registered dev feature** if only propagation is missing. Both require `mdToolbox.advancedDevProxy.allowDeploys` and explicit approval for that subscription. Toolbox waits for `DiscoveryExperminetalDev` to be `Registered` before re-registering `Microsoft.Discovery`, then verifies the result. Recheck or track the operation ID instead of resubmitting. For an earlier external propagation, record the administrator's confirmation locally; two current registration states alone do not prove the sequence. No roles are granted.
+
+Recheck infrastructure without redeploying: the page compares reviewed/live subnet CIDRs, checks compiled-route Blob CORS and gateway/router HTTP 200, and reconciles missing outputs without treating inventory as readiness. After verified infrastructure (or owner confirmation for a pre-provisioned project), the assigned Scientist tests a fresh session, model and selected agent, including a no-tools reply. ARM does not verify that experience or the tester's browser access.
+
+In **Check status**, `Japan East` and `japaneast` identify the same resource location. Missing or different regions remain unverified. A successful readback does not change the original validation or mark skipped tests as passed.
+
+When a matching series planner requests a keep-only review, the toolbox can verify that the original live foundation must stay outside the next runs' cleanup. That review does not prepare a delete, retry a deployment, or change the earlier outcome.
+
+During preview the page shows the current check or ARM phase. Warnings are yellow and advisory. Blocking errors are red and do not offer deployment. Expand **Planned creates** to see what would change, not what has already been created.
+
+Non-corporate Workbench v2 stacks never receive the Microsoft corporate Key Vault/NSP skip tag. For a verified corporate subscription, preview and approval show whether the workspace and supercomputer will receive it; `mdToolbox.workspace.skipKvNspAssociation=false` opts out. This does not change the gateway subnet NSG requirements or update existing resources.
+
+During deployment, a failed child does not mean ARM has finished the parent. Use **View deployment errors in Activity Log** to find the affected resource, provider reason and correlation ID for this run.
+
+On terminal failure, **Check status** also shows related Azure Activity Log errors from the failed Discovery resource's linked managed group during the observed deployment window. Page and chat keep those events separate from the primary failure, retain their own correlation IDs, and report unavailable or incomplete reads. No resource or policy is changed.
+
+For a linked authorization failure, **Check status** and chat show the denied action, linked target, principal and downstream request ID when Azure returns them. Current IAM reads show applicable role coverage, grant creation relative to the recorded denial, and scoped deny evidence. If Azure returns only a wrapper or denies a diagnostic read, the missing facts stay unverified. Share the deployment correlation and UTC observation time with support; current IAM cannot prove a past propagation delay.
+
+On a failed deployment, **Review support details → Copy support details** copies the Azure correlation, exact workspace and managed groups when known, UTC search window, redacted errors and unavailable fields. Chat returns the same `supportDetails.text` and supports `copySupportDetails` with the returned `supportId` and original scope. Review it before sharing; nothing is sent, retried or changed automatically.
+
+To remove one locally submitted test deployment, select its original group in **Workbench v2 → Track deployment → Delete deployment…**. With Cleanup enabled, one native confirmation covers the owned group cascade, bounded retries, supported compute force and irreversible Foundry account/Key Vault purges. Preview is optional. Chat: `discovery_workbenchV2(action=deleteDeployment)` with the exact tenant, subscription and group; `previewDeleteDeployment` and `cleanupStatus` are read-only. Check status for verified absence or remaining resources. Toolbox cannot override Azure locks, protected subnet links or purge protection. **Review retained Foundry account** remains available for narrower account-only recovery; ordinary and bulk teardown are unchanged.
+
+A validation cleanup that timed out can later report its recorded targets absent without changing the original result or sending a second purge. On a live stack, gateway health and attachment ownership are separate observations. A local binding can be verified when only the VNet view lists external references matching the expected VMSS NIC shape. Their ownership is unverified; any local mismatch or unexpected external reference holds reconciliation. Toolbox never follows them into another subscription.
+
+After deployment approval, a successful capacity check still waits for confirmed deletion of its temporary group. **Check status** shows cleanup observations for up to 60 minutes. Unverified cleanup stops stack submission; verify the named probe group before previewing the existing empty target again.
+
+Ordinary readiness probes do not impose that wait. Chat Progress reports advisory warnings and the original cleanup scope separately from capacity. Strict E2E and Workbench launches recognize each other as active foundations. When storage is linked to an existing project, its tags, including its dedicated subnet ID, are retained.
 
 Select your tenant and subscription in **Azure Scope**, then run **Pre-flight**.
 Chat writes require `mdToolbox.advancedDevProxy.allowDeploys`; deletion also
@@ -219,6 +277,30 @@ queuing an image build.
 
 ### Review the evidence before acting
 
+Missing `#` suggestions do not prove Discovery tools are disabled. In the
+intended editor, request `discovery_getConfig` with `settingsOnly: true` to
+verify the loaded build and settings without querying Azure. Use **Validation
+Results** for run stages and verifiers; a completed chat call is not a
+completed validation.
+
+Where a matching campaign companion is available, **Inventory → Review campaign probe cleanup** selects an exact standalone group without a workspace row. Chat offers the same read-only selection and review via `discovery_teardownFoundation` → `ownedProbe`. Only the reviewed IDs and phases may execute. A changed target, association or newly retained account requires a fresh review; never switch to a generic resource-group teardown to bypass it.
+
+Where a matching series planner is available, a read-only check can verify that each stopped trial's retained network is isolated from new groups. A failed teardown can leave an isolated VNet, NAT gateway and public IP; charges may continue. Scheduling evidence is not cleanup approval: the old resources remain untouched and the original failures remain recorded.
+
+For a stopped regional capacity test, the review checks the original Azure correlations, terminal group deletion, and current absence before treating late probe notifications as history. An ARM what-if is a preview, not a deployment; its returned create roster can corroborate an accepted preview.
+
+A later success notification for a storage-account or identity deletion is not proof of a new request. The review checks the original group DELETE, the earlier success for that exact child and its current absence. Unexplained activity still stops the review.
+
+A protected provider link that points to its own subnet is distinguished from an external owner using the VNet, subnet, scoped link collection and subscription environment inventory. The link stays in place.
+
+With a compatible campaign controller, say **“Run 5 fresh Workbench validations in series, approved to proceed.”** Use a count of 1 for one run. One native kickoff reviews the exact new disposable groups, create-only stacks and normal owned cleanup. Keep the host open. A confirmed compute-region shortage fails the affected slot, not the other regions; actual scope-wide denials, unexpected ARM what-if, unconfirmed writes and ambiguous ownership still hold the series. Reports distinguish workload results from cleanup still pending, failed or unknown. **Review unused slots** prepares a new decision on the original untouched files and routes without replaying an attempt or approving cleanup of an old group. Standalone deployment keeps its separate group and stack confirmations.
+
+Keep the original first-slot manifest in the Toolbox profile that wrote it. A copy with identical bytes under a different slot is not the reviewed file. Chat and the Marathon page distinguish a file-binding mismatch from a changed workspace, group or compute region.
+
+The provider's release of an injection probe's subnet link is separate from VNet or group deletion. The reviewer checks the exact link, the Container Apps application's identity and registration, its completed operations, and the live subnet. A returned release receipt is scheduling evidence, not permission to remove anything.
+
+The retained-probe review checks operation history and present-day isolation separately. One live-account DELETE can report HTTP 200 and later report backend completion while its original purge is running. Toolbox checks the target, caller and operation identities and verifies both accounts are absent; it does not count success messages as requests. Independent findings are shown together. An ambiguous second request still blocks.
+
 The optional internal-only campaign controller is not included in this customer
 extension. Its automation reuses the public validation, probe and cleanup
 services; it does not bypass their gates or authorize customer telemetry upload.
@@ -229,6 +311,9 @@ services; it does not bypass their gates or authorize customer telemetry upload.
 	excludes every known Discovery home from cross-region compute without
 	removing same-region slots. Standalone planning defaults false; approved
 	manifests and past cross-region classifications are unchanged.
+	An optional integer `routeSeed` gives repeatable randomized pairings over
+	the eligible pool instead of ranking by history. Review the complete ordered
+	matrix; a seed neither approves nor launches any work.
 - An unreadable Graph identity is unverified, not proof of a missing service
 	principal or role. Silent diagnostics do not grant permissions or request
 	consent. Existing authentication, policy, quota and safety gates still apply.
@@ -267,6 +352,19 @@ services; it does not bypass their gates or authorize customer telemetry upload.
 	properties and bounded owner reads; incomplete evidence stays unverified.
 	Preserve provider errors and correlation IDs for supported investigation.
 	Do not force-delete or patch an association to bypass a cleanup blocker.
+	A newly reviewed Workbench validation series can use a verified subnet join
+	while the same run's tagged disposable account purge completes. It requires a
+	correlated purge receipt and spare regional quota. No second slot or campaign
+	closure is permitted on a pending purge; other probe and capacity gates remain.
+- The agent-injection probe creates an Entra-only Foundry account. A verified
+  join requires its delegated subnet's service association link; it does not
+  establish the Discovery provider's access or role propagation.
+  **Test with approved NSG…** in Validation Setup, or `approvedNsgId` in chat,
+  binds a dedicated, network-owner-approved NSG on the first agent subnet create
+  and verifies it before and after the join. Chat requires explicit tenant,
+  subscription and region. The probe samples NSG changes for 15 minutes from
+  the initial binding; later remediation is unknown. The NSG stays outside cleanup.
+  No policy, workspace deployment default or gateway subnet is changed.
 - Agent-injection cleanup is tracked separately: it verifies account deletion,
 	permanent purge, association release and normal RG deletion. Follow the
 	cleanup correlation ID; do not start a competing teardown or reload while
@@ -324,4 +422,4 @@ Found a bug, want a feature, or have general feedback? Open an issue on the [mic
 
 ---
 
-<sub>Package version **v1.11.99** &middot; built from `6e11e85` on 2026-12-02T00:15:50.416Z.</sub>
+<sub>Package version **v1.12.62** &middot; built from `e3a6435` on 2026-12-18T16:53:24.745Z.</sub>

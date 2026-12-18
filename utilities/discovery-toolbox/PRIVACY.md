@@ -223,6 +223,6 @@ pre-filled body before submitting — the GitHub issue is public.
 
 ---
 
-<sub>Privacy notice for Discovery Toolbox **v1.11.99** · built from `6e11e85` on 2026-12-02T00:15:50.416Z.</sub>
+<sub>Privacy notice for Discovery Toolbox **v1.12.62** · built from `e3a6435` on 2026-12-18T16:53:24.745Z.</sub>
 
 <sub>This public Toolbox notice is distributed in the [`microsoft/discovery`](https://github.com/microsoft/discovery/tree/main/utilities/discovery-toolbox) release folder. Other installed extensions have their own policies; for VS Code's privacy practices see the [VS Code privacy statement](https://code.visualstudio.com/license).</sub>
