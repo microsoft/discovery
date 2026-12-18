@@ -1,19 +1,15 @@
 name: uniprot
 type: agent
 version: 1.0.0
-associated_tools:
-  - agents/uniprot/tools/uniprot
 publisher:
   name: Microsoft
   contact: discovery-catalog@microsoft.com
   support_url: https://techcommunity.microsoft.com/category/azure/discussions/microsoft-discovery-discussions
   party: 1p
 description: >
-  Query the UniProt knowledgebase for protein sequences, functional annotations, and cross-references via its
-  public REST API.
+  Retrieve UniProt protein records, sequences and annotation evidence through direct REST requests.
 tags:
   - bioinformatics
   - proteins
-  - annotations
-  - uniprot
-  - api
+  - rest
+  - container-free
