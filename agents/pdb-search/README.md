@@ -1,133 +1,40 @@
+# PDB Search - direct REST
 
-# PDBSearch Tool & Agent Deployment Guide
+[pdb-search.agent.md](./pdb-search.agent.md) replaces the PDBSearch container
+and helper modules with RCSB Search, Data and coordinate downloads.
 
-This guide provides step-by-step instructions for deploying the PDBSearch tool and its associated agent to the Microsoft Discovery platform.
+## Setup and use
 
-## Overview
+The [agent profile](./pdb-search.agent.md) contains all runtime requirements,
+connection/authentication settings and execution instructions. This README is
+usage documentation; [metadata.yaml](./metadata.yaml) is catalog-only.
+Neither this README nor metadata is required to run the installed profile.
 
-PDBSearch enables advanced search and retrieval of biomolecular structures from the RCSB Protein Data Bank (PDB). This deployment includes:
+Follow the [installation guide](../README.md#install-in-copilot).
+Allow `search.rcsb.org`, `data.rcsb.org` and `files.rcsb.org` over HTTPS.
+No key or scientific Python packages are needed.
 
-- **Dockerfile**: Used for creation of the PDBSearch tool container image
-- **Tool Definition**: Configuration for the PDBSearch tool
-- **Agent Definition**: AI agent configuration for PDBSearch
+> Find five hemoglobin structures, retrieve their methods, resolution and
+> ligand metadata, then download mmCIF files for the two selected entries.
 
-## Prerequisites
+The profile supplies a minimal search JSON body and submission command.
+Verify `result_set`/`total_count`, then fetch detail from the separate Data
+API. Test a valid zero-match/HTTP 204 response separately from an error.
 
-Before starting the deployment, ensure you have:
+## Behavior and limitations
 
-1. Access to Microsoft Discovery platform
-2. Azure Container Registry (ACR) with appropriate permissions
-3. Docker installed locally for image building
-4. Azure CLI or PowerShell for resource management
+The profile retains complete entry/entity identifiers, pages search results
+and uses actual polymer/nonpolymer entity IDs. It prefers mmCIF when legacy
+PDB format is unavailable, with an explicit warning.
 
-## Build Docker Image
+Custom plots, RDKit work, PDB Insights ranking/preparation, protonation and
+geometric analysis are not included. Outputs use the shared
+[output contract](../README.md#execution-and-output-contract), with actual
+downloaded files rather than claimed or fabricated artifacts.
 
-### Step 1: Build and Publish Docker Image
+## Sources
 
-
-   ```bash
-   docker build -t pdbsearch:latest .
-   ```
-
-2. **Tag the image** for your Azure Container Registry:
-
-   ```bash
-   docker tag pdbsearch:latest mycontainerregistry.azurecr.io/pdbsearch:latest
-   ```
-
-   > Replace `mycontainerregistry` with your actual ACR name
-
-3. **Login to Azure Container Registry**:
-
-   ```bash
-   az acr login --name mycontainerregistry
-   ```
-
-4. **Push the image** to your container registry:
-
-   ```bash
-   docker push mycontainerregistry.azurecr.io/pdbsearch:latest
-   ```
-
-## File Structure
-
-```text
-pdbSearch/
-├── Dockerfile                          # Container image definition
-├── PDBSearch-tool-definition.yaml      # Tool configuration (YAML)
-├── PDBSearch-agent-definition.yaml     # Agent configuration (YAML)
-├── app/                               # Application source code
-│   ├── io_utils.py                    # I/O utilities
-│   ├── pdb_search.py                  # Main search logic
-│   ├── pdb_utils.py                   # Structure retrieval utilities
-│   ├── search_utils.py                # Search utilities
-└── README.md                          # This deployment guide
-```
-
-## Key Configuration Details
-
-### Agent Capabilities
-
-The PDBSearch agent provides:
-
-- **Advanced Structure Search**: Search by resolution, organism, ligand, and more
-- **Structure Retrieval**: Download and analyze PDB entries
-- **Flexible File Management**: Saves results and structures with appropriate naming conventions
-
-## Usage
-
-### Basic Queries
-
-| Prompt | Description |
-|--------|-------------|
-| "Search for human insulin structures with resolution better than 2.0 Å" | Multi-criteria protein search |
-| "Download the PDB file for entry 1UBQ" | Single structure retrieval |
-| "What ligands are bound in PDB entry 4HHB?" | Ligand information lookup |
-| "Find all structures deposited in the last week" | Weekly release monitoring |
-
-### Advanced Analysis
-
-| Prompt | Description |
-|--------|-------------|
-| "Find X-ray structures of EGFR from Homo sapiens with resolution < 2.5 Å and list their ligands" | Advanced multi-criteria search with ligand extraction |
-| "Download all structures for UniProt P00918 and compare their resolutions" | Batch download with quality comparison |
-| "Search for structures containing ATP and generate a resolution distribution plot" | Search with visualization |
-| "Generate an HTML report for the top 10 highest-resolution kinase structures" | Automated reporting |
-
-## Architecture
-
-This agent operates as a `kind: prompt` agent within Discovery Studio.
-
-    User Input → PDB Search (LLM) → PDB Search Tool (Container) → Results
-
-- **Model:** Configured via the `{{model}}` parameter at deploy time
-- **Tool:** PDB Search container for managing and analyzing protein structure data from RCSB PDB
-
-## Configuration
-
-| Parameter | Description | Example |
-|---|---|---|
-| `{{model}}` | Azure AI Foundry model deployment name | `gpt-4o` |
-
-
-## Support
-
-For issues or questions, open a GitHub issue:
-<https://github.com/microsoft/discovery-catalog/issues>
-
-Microsoft Discovery team contact: discovery-catalog@microsoft.com
-
-
-## Tools
-
-| Tool | Path | Description |
-|---|---|---|
-| `pdbSearch` | `tools/PDBSearch/` | PDBSearch is a tool designed for managing and analyzing protein structure data from the RCSB Protein Data Bank (PDB). It facilitates searching, dow... |
-
-## Known Limitations
-
-No known limitations at this time. If you encounter issues, please report them via the support channel above.
-
-## Contributing
-
-This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+- [RCSB Search API](https://search.rcsb.org)
+- [RCSB Data API](https://data.rcsb.org)
+- [Original agent](https://github.com/microsoft/discovery/tree/fc8d06fccab4093d0bb460806faf6142e2866b2e/agents/pdb-search)
+- [Catalog metadata](./metadata.yaml)

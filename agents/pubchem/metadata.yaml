@@ -1,15 +1,15 @@
 name: pubchem
 type: agent
 version: 1.0.0
-associated_tools:
-  - agents/pubchem/tools/PubChem
 publisher:
   name: Microsoft
   contact: discovery-catalog@microsoft.com
   support_url: https://techcommunity.microsoft.com/category/azure/discussions/microsoft-discovery-discussions
   party: 1p
 description: >
-  Tool for accessing chemical information from the PubChem database using the PubChem API.
+  Retrieve PubChem compound records and stored structures through direct REST requests.
 tags:
   - cheminformatics
   - database
+  - rest
+  - container-free
