@@ -2,7 +2,7 @@
 
 ## Checklist
 
-1. **[Set up](#step-1-set-up-and-confirm-the-environment).** Open a [new project chat](#before-you-start-open-a-project-and-a-chat) and send the Step 1 prompt. Click **Yes** to the one setup question. When chat says setup is ready, close the chat tab and reopen the same chat from **Sessions**.
+1. **[Set up](#step-1-set-up-and-confirm-the-environment).** Open a [new project chat](#before-you-start-open-a-project-and-a-chat) and send the Step 1 prompt. Chat tells you what it found and what it needs to set up; click **Yes** to continue. When chat says setup is ready, close the chat tab and reopen the same chat from **Sessions**.
 2. **[Run the experiment](#step-2-run-the-experiment).** Send the Step 2 prompt. If chat asks about a choice the handbook leaves open, pick an option. Wait for the results links.
 3. **[Verify the results](#step-3-check-your-results-against-the-acceptance-criteria).** Send the Step 3 prompt. Chat checks every acceptance criterion, builds the HTML report and gives a verdict.
 
@@ -73,14 +73,14 @@ If a tool permission request appears, use the **▾ arrow** next to **Allow Once
 
 ```text
 Set up this Validated Scenario: https://github.com/faranm-stack/discovery/blob/docs/siphy-corespi-scenario/validated-scenarios/siphy/corespi-spec-to-rtl/Validated-Scenario-SiPhy-CoreSPI-Spec-to-RTL.md
-Read the guide and follow its section 5 setup. Check for a running Podman or Docker engine, the four chip agents, the
-chip-report-gen skill and the three tool images; reuse anything already working. List only what is missing and ask me
-once, as a Yes/No question, before installing, starting or building anything. Download the handbook into sources/ and
+Read the guide and follow its section 5 setup. Check whether this computer already has Podman or Docker, the four chip
+agents, the chip-report-gen skill and the three tool images. Tell me what you found and will reuse, and what you need
+to set up, then ask me once, as a Yes/No question, before using, installing, starting or building anything. Download the handbook into sources/ and
 verify its size and SHA-256. Do not run the design flow. When everything is ready, tell me to close this chat tab and
 reopen it from Sessions, then show the Step 2 prompt in its own text block and wait.
 ```
 
-**What you'll see:** one Yes/No question listing only what's missing, such as installing Podman, adding the four agents and building the three tool images. After you click **Yes**, chat installs and checks everything, then says setup is ready.
+**What you'll see:** chat lists what's **already on this computer** (for example, Podman or Docker) and will be used, and what it **needs to set up**, such as installing Podman, switching it to root mode, adding the four agents and building the three tool images. One Yes/No question covers both. If you have nothing installed, it sets up everything. After you click **Yes**, chat sets up and checks everything, then says setup is ready.
 
 **Then:** close the chat tab and reopen the **same chat** from **Sessions** on the left, so the four new agents are loaded. Don't start a new session.
 

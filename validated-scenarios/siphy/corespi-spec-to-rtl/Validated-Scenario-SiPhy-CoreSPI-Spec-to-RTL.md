@@ -2,7 +2,7 @@
 
 Turn Microchip's public CoreSPI handbook into a reference specification, synthesizable RTL and an independently verified design, using four Discovery chip agents. Start with the [README checklist](README.md#checklist) or use the [prompts below](#copy-paste-prompts-same-as-the-readme).
 
-1. **Set up:** Discovery checks for a container engine, installs the four chip agents and the report skill, builds the three tool images and downloads the handbook. One Yes/No approval covers anything missing.
+1. **Set up:** Discovery checks for a container engine, installs the four chip agents and the report skill, builds the three tool images and downloads the handbook. Discovery says what's already installed and will be reused, and what it will set up; one Yes/No approval covers both.
 2. **Run the experiment:** the four agents write the specification, RTL, lint and formatting fixes, a testbench, a simulation and a waveform.
 3. **Verify results:** Discovery checks every acceptance criterion, builds the offline HTML report and gives a verdict.
 
@@ -16,9 +16,9 @@ Use the same chat for all three steps and stay with **Discovery**; it calls the 
 
 ```text
 Set up this Validated Scenario: https://github.com/faranm-stack/discovery/blob/docs/siphy-corespi-scenario/validated-scenarios/siphy/corespi-spec-to-rtl/Validated-Scenario-SiPhy-CoreSPI-Spec-to-RTL.md
-Read the guide and follow its section 5 setup. Check for a running Podman or Docker engine, the four chip agents, the
-chip-report-gen skill and the three tool images; reuse anything already working. List only what is missing and ask me
-once, as a Yes/No question, before installing, starting or building anything. Download the handbook into sources/ and
+Read the guide and follow its section 5 setup. Check whether this computer already has Podman or Docker, the four chip
+agents, the chip-report-gen skill and the three tool images. Tell me what you found and will reuse, and what you need
+to set up, then ask me once, as a Yes/No question, before using, installing, starting or building anything. Download the handbook into sources/ and
 verify its size and SHA-256. Do not run the design flow. When everything is ready, tell me to close this chat tab and
 reopen it from Sessions, then show the Step 2 prompt in its own text block and wait.
 ```
@@ -100,26 +100,29 @@ No Bookshelf is used.
 
 ## 5. Setup — one reproducible reference path
 
-**Step 1 only. Do not run the design flow.**
+**Step 1 only. Do not run the design flow.** Assume the user has nothing installed: no container engine, no agents, no images. Check what's already there, then ask one question that covers both what you'll reuse and what you'll install.
 
-1. **Check, then ask once.** Check read-only:
-   - a running container engine (`podman info`, then `docker info`); installed but stopped counts as present;
-   - **resource limits:** the chip agents always run containers with `--cpus=2 --memory=4g --pids-limit=256`. Check `podman info --format "{{.Host.CgroupControllers}}"`: it must list `cpu`, `memory` and `pids`. An empty list means Podman's machine runs rootless (the Windows default), which can't apply limits. Count that as missing: the fix is root mode (step 2);
-   - the four agent companions in `.github/agents/` and their sources in `discovery_catalog/<name>/`;
-   - `.github/skills/chip-report-gen/`;
-   - the three images (`podman image inspect <tag>` or `docker image inspect <tag>`);
-   - `sources/CoreSPI_HB.pdf` with the recorded size and SHA-256.
+1. **Check quietly (read-only; don't ask the user anything yet):**
+   - **Container engine:** Podman (`podman --version`, `podman machine list`, `podman info`), then Docker (`docker --version`, `docker info`). Note whether each is installed, running, and for Podman, its mode.
+   - **Resource limits:** the chip agents always run containers with `--cpus=2 --memory=4g --pids-limit=256`. For Podman, `podman info --format "{{.Host.CgroupControllers}}"` must list `cpu`, `memory` and `pids`. An empty list means its machine runs rootless (the Windows default), which can't apply the limits; the fix is root mode.
+   - **Agents:** the four companions in `.github/agents/` and their sources in `discovery_catalog/<name>/`.
+   - **Report skill:** `.github/skills/chip-report-gen/`.
+   - **Images:** the three tags (`podman image inspect <tag>` or `docker image inspect <tag>`).
+   - **Handbook:** `sources/CoreSPI_HB.pdf` with the recorded size and SHA-256.
+2. **Show what you found, then ask once.** In plain language, list two groups:
+   - **Already on this computer, will be used:** for example *"Podman is installed. I'll use it."* or *"Docker is installed and running. I'll use it."* Name each existing item, including agents or images from an earlier run.
+   - **Needs to be set up:** only what's missing or not usable, with what it does. For example *"Podman, the free program that runs the chip tools"*, *"switch Podman to root mode so the tools can be limited to 2 CPUs and 4 GB (this restarts Podman and affects every project on this computer)"*, *"the four chip agents"*, *"three tool images (a few GB of downloads, about 5 minutes)"*, *"the CoreSPI handbook (0.5 MB)"*.
 
-   Reuse everything that works. List only what's missing in plain language and ask once, as a **Yes/No** question, for example: *"To run the chip tools on this computer, I need to install Podman (the program that runs them), add the four chip agents and build three tool images (a few GB of downloads). May I set them up now? This won't start the design."* Don't ask the user which engine they have, and don't send them to a terminal. On **No**, stop and keep what's done.
-2. **Install, only after Yes:**
-   - **Root mode:** if Podman lacks the `cpu`, `memory` or `pids` controllers, run `podman machine stop`, `podman machine set --rootful`, `podman machine start`, and recheck the controllers. Images built in rootless mode aren't visible in root mode, so build or rebuild the three images after switching. Say in the Yes/No question that this restarts Podman's machine and switches it to root mode for all projects on this computer. Docker Desktop doesn't need this.
+   End with one **Yes/No** question that covers both groups, for example: *"May I use what's already here and set up the rest? This won't start the design."* If nothing is missing, ask *"May I use these to continue?"* If both engines are present, prefer one that is already running and can apply the limits; don't ask the user to choose. Don't send the user to a terminal. On **No**, stop and keep everything as it was.
+3. **Set up, only after Yes:**
    - **Engine:** if neither engine is installed, install Podman for Windows from its official installer, initialize it with `podman machine init --rootful`, start its machine, and recheck `podman info`. If an engine is installed but stopped, start it instead of reinstalling.
+   - **Root mode:** if Podman lacks the `cpu`, `memory` or `pids` controllers, run `podman machine stop`, `podman machine set --rootful`, `podman machine start`, and recheck the controllers. Images built in rootless mode aren't visible in root mode, so build or rebuild the three images after switching. Docker Desktop doesn't need this.
    - **Agents:** use the [agent installer](https://github.com/microsoft/discovery/blob/4b0af02943d73676c08a2293cf8019732440bfee/skills/add-example-agents/SKILL.md), **Local Copilot** target, at revision `4b0af02943d73676c08a2293cf8019732440bfee`, for exactly `hardware-spec-dev`, `chip-rtl-design`, `chip-rtl-lint` and `chip-functional-verification`. It writes `discovery_catalog/<name>/` and `.github/agents/<name>.agent.md`. Don't overwrite existing companions without asking.
    - **Report skill:** copy `skills/chip-report-gen/` at the same revision into `.github/skills/chip-report-gen/`.
    - **Images:** build each missing image from its pinned build context (`discovery_catalog/<agent>/tools/<tool>`) with the engine found above; never rebuild a present image, and never push. Record build time separately.
    - **Handbook:** download it from the URL in [sources](files/sources.json) into `sources/CoreSPI_HB.pdf` and check the size and SHA-256. On a mismatch, report **Blocked**; don't substitute another edition.
-3. **Recheck without running the flow:** each image runs with the agents' exact limits (`--rm --pull=never --read-only --network=none --cpus=2 --memory=4g --pids-limit=256`) and reports its tool version; the handbook hash matches; the four companions and the skill are present. Report the result as a short checklist.
-4. **Hand off:** say **Setup is ready**. Tell the user to close this chat tab and reopen the same chat from **Sessions** so the new agents load, then show the Step 2 prompt in its own text block and wait. If anything is blocked, name it and the next action instead.
+4. **Recheck without running the flow:** each image runs with the agents' exact limits (`--rm --pull=never --read-only --network=none --cpus=2 --memory=4g --pids-limit=256`) and reports its tool version; the handbook hash matches; the four companions and the skill are present. Report the result as a short checklist.
+5. **Hand off:** say **Setup is ready**. Tell the user to close this chat tab and reopen the same chat from **Sessions** so the new agents load, then show the Step 2 prompt in its own text block and wait. If anything is blocked, name it and the next action instead.
 
 ## 6. Fixed prompt + matching output
 
