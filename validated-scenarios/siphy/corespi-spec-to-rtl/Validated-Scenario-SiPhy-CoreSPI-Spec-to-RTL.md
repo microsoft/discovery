@@ -104,6 +104,7 @@ No Bookshelf is used.
 
 1. **Check, then ask once.** Check read-only:
    - a running container engine (`podman info`, then `docker info`); installed but stopped counts as present;
+   - **resource limits:** the chip agents always run containers with `--cpus=2 --memory=4g --pids-limit=256`. Check `podman info --format "{{.Host.CgroupControllers}}"`: it must list `cpu`, `memory` and `pids`. An empty list means Podman's machine runs rootless (the Windows default), which can't apply limits. Count that as missing: the fix is root mode (step 2);
    - the four agent companions in `.github/agents/` and their sources in `discovery_catalog/<name>/`;
    - `.github/skills/chip-report-gen/`;
    - the three images (`podman image inspect <tag>` or `docker image inspect <tag>`);
@@ -111,12 +112,13 @@ No Bookshelf is used.
 
    Reuse everything that works. List only what's missing in plain language and ask once, as a **Yes/No** question, for example: *"To run the chip tools on this computer, I need to install Podman (the program that runs them), add the four chip agents and build three tool images (a few GB of downloads). May I set them up now? This won't start the design."* Don't ask the user which engine they have, and don't send them to a terminal. On **No**, stop and keep what's done.
 2. **Install, only after Yes:**
-   - **Engine:** if neither engine is installed, install Podman for Windows from its official installer, initialize and start its machine, and recheck `podman info`. If an engine is installed but stopped, start it instead of reinstalling.
+   - **Root mode:** if Podman lacks the `cpu`, `memory` or `pids` controllers, run `podman machine stop`, `podman machine set --rootful`, `podman machine start`, and recheck the controllers. Images built in rootless mode aren't visible in root mode, so build or rebuild the three images after switching. Say in the Yes/No question that this restarts Podman's machine and switches it to root mode for all projects on this computer. Docker Desktop doesn't need this.
+   - **Engine:** if neither engine is installed, install Podman for Windows from its official installer, initialize it with `podman machine init --rootful`, start its machine, and recheck `podman info`. If an engine is installed but stopped, start it instead of reinstalling.
    - **Agents:** use the [agent installer](https://github.com/microsoft/discovery/blob/4b0af02943d73676c08a2293cf8019732440bfee/skills/add-example-agents/SKILL.md), **Local Copilot** target, at revision `4b0af02943d73676c08a2293cf8019732440bfee`, for exactly `hardware-spec-dev`, `chip-rtl-design`, `chip-rtl-lint` and `chip-functional-verification`. It writes `discovery_catalog/<name>/` and `.github/agents/<name>.agent.md`. Don't overwrite existing companions without asking.
    - **Report skill:** copy `skills/chip-report-gen/` at the same revision into `.github/skills/chip-report-gen/`.
    - **Images:** build each missing image from its pinned build context (`discovery_catalog/<agent>/tools/<tool>`) with the engine found above; never rebuild a present image, and never push. Record build time separately.
    - **Handbook:** download it from the URL in [sources](files/sources.json) into `sources/CoreSPI_HB.pdf` and check the size and SHA-256. On a mismatch, report **Blocked**; don't substitute another edition.
-3. **Recheck without running the flow:** each image runs `--network=none` and reports its tool version; the handbook hash matches; the four companions and the skill are present. Report the result as a short checklist.
+3. **Recheck without running the flow:** each image runs with the agents' exact limits (`--rm --pull=never --read-only --network=none --cpus=2 --memory=4g --pids-limit=256`) and reports its tool version; the handbook hash matches; the four companions and the skill are present. Report the result as a short checklist.
 4. **Hand off:** say **Setup is ready**. Tell the user to close this chat tab and reopen the same chat from **Sessions** so the new agents load, then show the Step 2 prompt in its own text block and wait. If anything is blocked, name it and the next action instead.
 
 ## 6. Fixed prompt + matching output
@@ -191,6 +193,7 @@ Completion means a validated response, not first token. Record setup separately 
 - **Chat stuck on "Cancelling…" or "Could not switch agents":** don't interrupt a running response. If it persists after the reply ends, close the chat tab and reopen the same chat from **Sessions** once.
 - **Agents not found in Step 2:** the chat wasn't reopened after Step 1. Close the tab and reopen the same chat from **Sessions**; don't reinstall.
 - **Engine unavailable:** run `podman machine start` (or start Docker), then retry the step. Don't install a second engine.
+- **`crun: open memory.max ... No such file or directory`, or `controller cpu/pids is not available`:** Podman's machine is rootless and can't apply the agents' resource limits. Switch it to root mode (`podman machine stop`, `podman machine set --rootful`, `podman machine start`), rebuild the three images, and rerun Step 1. Don't remove the limits from the agents.
 - **Image build fails:** keep the build log; check network access to the registries in the Dockerfiles. Don't switch to unpinned images.
 - **Lint fails (for example `always-comb`, `line-length`):** expected repair loop. Route diagnostics to `chip-rtl-design`, then rerun all checks on the new RTL. `always_comb` means the RTL is a SystemVerilog subset; tools need SystemVerilog mode.
 - **Report exits 2 with "VCD exceeds 1000000 value records":** rerender to a new file with an explicit `--max-changes` limit; don't drop transitions.

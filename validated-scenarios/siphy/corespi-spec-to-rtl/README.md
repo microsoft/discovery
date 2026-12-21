@@ -38,7 +38,7 @@ timing closure, formal proof or silicon signoff.
 |---|---|
 | Discovery app | [Download](../../../README.md) · [Install guide](../../../docs/discovery-app/install.md). |
 | Model | Use **GPT-6.1-sol**. If it isn't listed, choose its newer version or an equivalent model and record what you used. |
-| Container engine | The three chip tools run in local containers, so you need **one** running engine: **Podman** (recommended, free) or Docker. If you have neither, chat offers to install Podman in Step 1. Docker Desktop is not required. |
+| Container engine | The three chip tools run in local containers, so you need **one** running engine: **Podman** (recommended, free) or Docker. If you have neither, chat offers to install Podman in Step 1. Podman must run in **root mode** so the tools can be limited to 2 CPUs and 4 GB; if yours doesn't, chat offers to switch it, which restarts Podman's machine. Docker Desktop is not required. |
 | Internet | Step 1 downloads the four agents, the report skill, the handbook (about 0.5 MB) and the tool images' base layers. Step 2 runs offline. |
 | Computer | Windows 11 x64 recommended. The tool images are `linux/amd64`. Each tool container uses up to 2 CPUs and 4 GB of memory. Allow about 10 GB of disk for the images. No minimum has been validated. |
 | Python | Not required. The report renderer uses Python 3.10+ if installed; otherwise it runs inside one of the tool containers. |
