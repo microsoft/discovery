@@ -1,16 +1,15 @@
 name: clinical-trials
 type: agent
 version: 1.0.0
-associated_tools:
-  - agents/clinical-trials/tools/ClinicalTrials
 publisher:
   name: Microsoft
   contact: discovery-catalog@microsoft.com
   support_url: https://techcommunity.microsoft.com/category/azure/discussions/microsoft-discovery-discussions
   party: 1p
 description: >
-  Tool for accessing clinical trial data from ClinicalTrials.gov. Access over 400,000 clinical studies from around
-  the world.
+  Search and retrieve ClinicalTrials.gov API v2 study records through direct REST requests.
 tags:
   - clinical-trials
   - database
+  - rest
+  - container-free
