@@ -588,6 +588,35 @@ def _persist_solver_evidence(mode, log):
     print("NATIVE_SOLVER_LOG=" + log, flush=True)
 
 
+def _sby_terminal_status(log, returncode):
+    """Require consistent native terminal evidence and a matching process exit."""
+    records = re.findall(
+        r"^(?:SBY[ \t]+\S+[ \t]+\[[^\r\n]*\][ \t]+)?"
+        r"DONE\b([^\r\n]*)", log, re.M)
+    if not records:
+        raise ValueError("missing SymbiYosys terminal verdict")
+    terminals = set()
+    for record in records:
+        match = re.fullmatch(
+            r" \((PASS|FAIL|UNKNOWN|ERROR|TIMEOUT|CANCELLED), rc=(-?\d+)\)[ \t]*",
+            record)
+        if not match:
+            raise ValueError("malformed SymbiYosys terminal verdict")
+        terminals.add(match.groups())
+    if len(terminals) != 1:
+        raise ValueError("conflicting SymbiYosys terminal verdicts")
+    status, reported_code = terminals.pop()
+    if int(reported_code) != returncode:
+        raise ValueError(
+            f"SymbiYosys terminal exit code {reported_code} disagrees with "
+            f"process exit code {returncode}")
+    if (status == "PASS") != (returncode == 0):
+        raise ValueError(
+            f"SymbiYosys terminal verdict {status} is inconsistent with "
+            f"process exit code {returncode}")
+    return status
+
+
 def _prove(params):
     if not shutil.which("sby"):
         return _cde(objective="formal", status="failed",
@@ -662,13 +691,16 @@ prep -top {top}
     open(os.path.join(_OUTPUT_DIR, "formal.log"), "w").write(out)
     open(os.path.join(_OUTPUT_DIR, "formal.sby"), "w").write(sby_text)
     _persist_solver_evidence("formal", out)
-    # SymbiYosys prints a terminal `DONE (PASS|FAIL|UNKNOWN|ERROR, rc=N)` line and
-    # exits 0 only on PASS. PASS/FAIL are valid analysis results; ERROR is a tool
-    # error; UNKNOWN is inconclusive.
-    passed = bool(re.search(r"DONE \(PASS", out))
-    failed = bool(re.search(r"DONE \(FAIL", out))
-    unknown = bool(re.search(r"DONE \(UNKNOWN", out))
-    errored = bool(re.search(r"DONE \(ERROR", out))
+    try:
+        terminal_status = _sby_terminal_status(out, proc.returncode)
+    except ValueError as exc:
+        return _cde(objective=f"formal verification of {top}", status="failed",
+                    error=f"{exc}; see formal.log", validation={"verdict": "fail"},
+                    provenance={"engine": "SymbiYosys (sby)", "log": "formal.log"})
+    passed = terminal_status == "PASS"
+    failed = terminal_status == "FAIL"
+    unknown = terminal_status == "UNKNOWN"
+    errored = terminal_status in ("ERROR", "TIMEOUT", "CANCELLED")
 
     # ------------------------------------------------------------------
     # (A) GATING METRICS -- DETERMINISTIC AND FAIL-CLOSED.
@@ -724,12 +756,12 @@ prep -top {top}
     else:
         failing_properties = None          # unknown / errored -> not assessed
     named_population = len(_failed_named) or None
-    if errored and not (passed or failed):
+    if errored:
         return _cde(objective=f"formal verification of {top}", status="failed",
-                    error="SymbiYosys error; see formal.log:\n" + out[-1500:],
+                    error=f"SymbiYosys {terminal_status}; see formal.log:\n" + out[-1500:],
                     validation={"verdict": "fail"},
                     provenance={"engine": "SymbiYosys (sby)", "log": "formal.log"})
-    if failed and not passed:
+    if failed:
         verdict, note = "fail", f"assertion violated within depth {depth} (counterexample)"
     elif passed:
         verdict, note = "pass", (
@@ -737,8 +769,6 @@ prep -top {top}
             else f"assertions hold to bounded depth {depth}")
     elif unknown:
         verdict, note = "review", "inconclusive (UNKNOWN); inspect formal.log"
-    elif proc.returncode == 0:
-        verdict, note = "pass", f"assertions hold to depth {depth}"
     else:
         verdict, note = "review", "inconclusive; inspect formal.log"
     status = "completed" if verdict in ("pass", "fail", "review") else "failed"
@@ -942,11 +972,16 @@ prep -top {top}
     open(os.path.join(_OUTPUT_DIR, "cover.log"), "w").write(out)
     open(os.path.join(_OUTPUT_DIR, "cover.sby"), "w").write(sby_text)
     _persist_solver_evidence("cover", out)
-    passed = bool(re.search(r"DONE \(PASS", out))
-    errored = bool(re.search(r"DONE \(ERROR", out))
-    if errored and not passed:
+    try:
+        terminal_status = _sby_terminal_status(out, proc.returncode)
+    except ValueError as exc:
         return _cde(objective=f"formal cover of {top}", status="failed",
-                    error="SymbiYosys cover error; see cover.log:\n" + out[-1500:],
+                    error=f"{exc}; see cover.log", validation={"verdict": "fail"},
+                    provenance={"engine": "SymbiYosys (sby)", "log": "cover.log"})
+    passed = terminal_status == "PASS"
+    if terminal_status in ("ERROR", "TIMEOUT", "CANCELLED"):
+        return _cde(objective=f"formal cover of {top}", status="failed",
+                    error=f"SymbiYosys cover {terminal_status}; see cover.log:\n" + out[-1500:],
                     validation={"verdict": "fail"},
                     provenance={"engine": "SymbiYosys (sby)", "log": "cover.log"})
     # sby's summary block (see sby_core.py `_summary`) prints one
@@ -961,7 +996,11 @@ prep -top {top}
         r"reached cover statement (\S+) at \S+", out)))
     unreached_names = _unreached_cover_names(out)
     cover_targets_reached = len(reached_names)
-    cover_targets_unreached = 0 if passed else len(unreached_names)
+    cover_targets_unreached = None
+    if passed:
+        cover_targets_unreached = 0
+    elif terminal_status == "FAIL" and unreached_names:
+        cover_targets_unreached = len(unreached_names)
     if passed:
         verdict, note = "pass", (
             f"{cover_targets_reached}/{cover_targets_reached} cover targets "
