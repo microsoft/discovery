@@ -1,0 +1,3 @@
+REMARK length control
+ATOM
+END

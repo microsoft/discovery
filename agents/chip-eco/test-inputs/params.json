@@ -1,0 +1,12 @@
+{
+  "scenario": "analyze_violations",
+  "sta_report": "/input/dpath_report_checks.rpt",
+  "clock_period_ns": 10.0,
+  "total_endpoints": 16,
+  "corner_name": "tt_025C_1v80",
+  "pdk_binding": {
+    "pdk": "sky130A",
+    "stdcell_library": "sky130_fd_sc_hd",
+    "corner": "tt_025C_1v80"
+  }
+}

@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use equilibrate once at fixed temperature 300 K and pressure 101325 Pa. Set composition to AR:1 and mechanism to the built-in gri30.yaml, with no input mechanism file. Return equilibrium.json, including the entire major-species map. No fuel, combustion or temperature sweep.
+```

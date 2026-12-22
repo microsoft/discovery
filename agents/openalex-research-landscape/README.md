@@ -203,3 +203,11 @@ For issues with this catalog entry, open a discussion in the
 Improvements to this agent definition are welcome. Read
 [CONTRIBUTING.md](../../CONTRIBUTING.md) in the repository root for the catalog's submission flow,
 schema requirements, and PR checks.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Make one get_work lookup for DOI 10.1038/nmat3066. Return only the work title, year, DOI and OpenAlex work link from the record. No citation expansion, landscape search or full text. If no record is available, report that.
+```

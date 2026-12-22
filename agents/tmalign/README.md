@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use align_structures once with ubq-copy.pdb as query and 1UBQ.pdb as the explicit reference. Return both length-normalized TM-scores and the RMSD from the actual alignment. Do not fetch other structures.
+```

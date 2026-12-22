@@ -145,3 +145,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+I have two candidate target files, header.cif and header.pdb. Check each one with your target-file validator, in that order, and return both validation results as an array without file paths. I only want to know whether they'd be accepted as targets before I start a design.
+```

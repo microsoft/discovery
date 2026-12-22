@@ -93,3 +93,11 @@ User (Verilog RTL) --> Yosys Agent --> yosys_synth action
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md).
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Synthesize counter16.v once with counter16 as the top module and sky130 as the PDK. Return the mapped netlist and the synthesis report for that input. No timing, simulation or additional design is requested.
+```

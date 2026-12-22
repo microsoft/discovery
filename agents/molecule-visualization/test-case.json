@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One inline ethanol SMILES and the lowercase filename stem ethanol. Omit include_3d; the single-molecule action defaults to 2D.",
+  "prompt": "Use visualize_molecule for CCO with name ethanol and 2D only. Return the PNG and SVG depictions. Keep the default size and normal execution confirmation; no gallery, conformer, structure file or interactive plot.",
+  "expected": "ethanol_2d.png decodes as a nonblank 600-by-450 image; ethanol_2d.svg parses as SVG with drawn bond paths for the same two-bond molecule. Both depicted artifacts must exist, not just filenames or an approved invocation. No 3D HTML, SDF, PDB or XYZ depiction is requested or produced.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

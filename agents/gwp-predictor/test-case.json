@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One ordinary ethanol SMILES, without an explicit hydrogen atom or a compound lookup.",
+  "prompt": "Use compute_features only on CCO. Return its atom counts for C, O, H and heavy atoms from the feature dictionary. Do not load an ensemble, predict warming potential or propose molecules.",
+  "expected": "The feature dictionary counts two carbons, one oxygen and six hydrogens, including the implicit hydrogens. The heavy-atom count is three, not nine. A predicted score or a SMILES echo does not supply the feature result.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

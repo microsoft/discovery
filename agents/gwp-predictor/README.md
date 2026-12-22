@@ -177,3 +177,11 @@ Issues: https://github.com/microsoft/microsoft-discovery-samples/issues
 ## Contributing
 
 See the repository's CONTRIBUTING guidelines.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use compute_features only on CCO. Return its atom counts for C, O, H and heavy atoms from the feature dictionary. Do not load an ensemble, predict warming potential or propose molecules.
+```

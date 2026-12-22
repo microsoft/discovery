@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach cubic-al.vasp.txt (in test-inputs/). Is the conventional FCC aluminium cell, with four sites and three orthogonal 4-angstrom edges. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: cubic-al.vasp.txt → cubic-al.vasp.",
+  "files": [
+    "cubic-al.vasp.txt"
+  ],
+  "prompt": "Read cubic-al.vasp as supplied and use structures_to_summary on that one existing structure. Return its formula, atom count, space-group number and cell volume. Do not load a generator, relax the cell or sample structures.",
+  "expected": "The single summary row gives reduced formula Al and num_atoms=4. A primitive-cell summary is not interchangeable with the input here. The same row has space_group_number=225 and volume_A3=64. A symmetry failure reported as -1 or a newly generated structure is not a match.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

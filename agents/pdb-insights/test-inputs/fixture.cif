@@ -1,0 +1,4 @@
+data_fixture
+_refine.ls_d_res_high 2.40
+_refine.ls_R_factor_R_free ?
+_refine.ls_R_factor_R_work 0.19

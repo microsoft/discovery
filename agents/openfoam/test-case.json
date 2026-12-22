@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Pass the literal object as a single-line params_json string. The zero diameter is the only overridden physical parameter; the other pipe defaults are positive.",
+  "prompt": "Check this pipe_flow request as written using the structured run action: {\"scenario\":\"pipe_flow\",\"diameter\":0}. Return the input diagnostic. Do not replace the diameter, switch scenarios, generate a script, mesh the pipe or run a solver.",
+  "expected": "The pipe setup rejects diameter before computing Reynolds number or making a mesh. Its diagnostic is 'diameter must be positive, got 0'. The native final_results.json summary reports the failed setup and its diagnostic, with no simulation or pressure-drop metrics. An outer completed status, JSON decoding error or downstream solver failure is not evidence of this check.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

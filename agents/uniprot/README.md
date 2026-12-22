@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use query_uniprot with the query accession:P69905 and size 1. Return only the accession, recommended protein name and scientific organism name from the matched entry. No sequence, variant or functional analysis.
+```

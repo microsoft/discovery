@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One public CID via the catalog's PubChemPy compound lookup; requires permitted PubChem access. The generated script chooses its output layout.",
+  "prompt": "Look up just CID 702 in PubChem. Return the CID, molecular formula and connectivity SMILES from that compound record. If lookup is unavailable, report that instead of supplying values from memory.",
+  "expected": "The returned PubChem record, not the lookup argument, identifies CID 702 and molecular formula C2H6O. The record's connectivity SMILES denotes ethanol (PubChem: CCO), not its same-formula ether isomer. An answer without the retrieved record or one based on a failed lookup is not evidence.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

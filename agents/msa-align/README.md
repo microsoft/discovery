@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use align with method mafft on short-records.fasta only. Return the aligned FASTA and report its record IDs and alignment length. Do not add sequences, search a database or infer relationships.
+```

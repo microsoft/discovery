@@ -68,3 +68,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the SIRIUS formula action on unknown1.ms only. Report up to three candidate neutral formulas from the resulting project and the precursor/adduct they explain. Do not search for structures or assign a compound identity. Say if no candidate table is available.
+```

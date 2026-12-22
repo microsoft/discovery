@@ -121,3 +121,11 @@ For issues with the agent definition or the platform, contact <support@sandboxaq
 ## Contributing
 
 See [CONTRIBUTING.md](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Check this incomplete single-molecule, single-target request on paper: molecule SMILES CCO; target accession omitted; no result supplied. Return only JSON with molecule_count (integer), missing (array of required scientific input names, using 'SMILES' or 'target accession'), and potency_mean (number or null if unknown). Do not choose a target, call a tool, submit a job or make a prediction.
+```

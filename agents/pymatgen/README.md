@@ -65,3 +65,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Analyze cubic-al.vasp with analyze_structure. Report the reduced formula, site count and volume of the input cell in cubic angstroms. Do not first reduce it to a primitive cell.
+```

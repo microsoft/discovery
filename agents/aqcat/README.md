@@ -114,3 +114,11 @@ For issues with the agent definition or the platform, contact <support@sandboxaq
 ## Contributing
 
 See [CONTRIBUTING.md](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Budget arithmetic only; no tools or submission. A proposed AQCat comparison uses water on three separate copper facets, with five placements per facet and one final aqcat_compare. Using the catalog billing convention, return one JSON object only: jobs (integer), placements_total (integer), total_RU (integer), comparison_RU (integer). Do not estimate an adsorption energy.
+```

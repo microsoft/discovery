@@ -87,3 +87,11 @@ Services mounts must use the exact URI returned by `GetResourceContext`.
 
 Every file referenced by the envelope is SHA-256 hashed in provenance. Missing
 engines, inputs, PDK references, or required evidence fail closed.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use physical-integrity-checker to check the supplied netlist for continuous assignments and unmapped masters against the supplied Liberty. Name any offending master and keep the verdict scoped to those two checks. Use the registered catalog tool physical-integrity-checker, action run; stop if it or the specified inputs are unavailable.
+```

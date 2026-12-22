@@ -160,3 +160,11 @@ Follow the [catalog contribution workflow](../../CONTRIBUTING.md) and
 Rerun the container tests after changing the image or example. The repository's
 privileged PR workflows validate catalog data but do not execute submitted tool
 code. Do not hand-edit the generated catalog registry.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Describe x and y in observations.csv in R. Report the number of rows, the missing-value count in each column and the two arithmetic means without dropping rows. Retain the executed R script and session information; do not fit a model. Preserve the normal execution confirmation.
+```

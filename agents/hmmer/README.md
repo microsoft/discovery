@@ -65,3 +65,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Check whether the supplied directory can be used as-is by hmmsearch. It contains only short-records.fasta; no other inputs or parameters are supplied. Report the worker's input diagnostic. Do not build a profile, search for sequences or replace the input.
+```

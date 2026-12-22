@@ -68,3 +68,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use query_materials once with the formula Si. Report the material ID and formula of the first returned row in materials.json; do not rank polymorphs or request structures. If authorized service access is unavailable, stop without supplying a remembered ID.
+```

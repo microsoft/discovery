@@ -1,0 +1,4 @@
+dt = 0.002 ; time step in ps
+nstxout_compressed = 50
+gen_vel = no
+continuation = yes

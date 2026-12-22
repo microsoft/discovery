@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach one-read.sam.txt (in test-inputs/). Is a synthetic SAM with one unmapped record. Keep the original basename and provide no other files. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: one-read.sam.txt → one-read.sam.",
+  "files": [
+    "one-read.sam.txt"
+  ],
+  "prompt": "Use the build_tree input check on the directory containing only one-read.sam. Is this read-alignment file accepted as a multiple-alignment input? Report the worker's diagnostic without converting the file, supplying another alignment or inferring a tree.",
+  "expected": "With the SAM actually present, the action reports 'no alignment files found': a SAM read alignment is not one of the worker's accepted multiple-alignment file types. There is no IQ-TREE invocation or treefile. A missing binary, a missing input directory or a tree inferred from replacement data does not demonstrate the format check.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

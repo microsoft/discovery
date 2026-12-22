@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Single public bibliographic record from the earlier curated task. Use the PubMed metadata record; NCBI access is a prerequisite.",
+  "prompt": "Fetch only the PubMed citation for PMID 23193287 and return its PMID and publication title. No related-article search, abstract, full-text download or literature synthesis.",
+  "expected": "One fetched PubMed citation has PMID 23193287 in the record itself, not merely in the query. Its article title is GenBank, ignoring terminal punctuation. A journal title, a different year's record with the same article title, or an unavailable service does not satisfy both checks.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

@@ -258,3 +258,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use get_box_dimensions_from_data_file on the supplied quick-test data.lj. Report Lx, Ly, Lz and volume in the file's reduced length and volume units. These are reduced Lennard-Jones units, not angstroms.
+```

@@ -1,0 +1,7 @@
+{
+  "inputs": "Attach only isolated-cu.xyz from test-inputs. It is a three-line XYZ with one Cu at the origin and no periodic cell. Use a fresh output directory.",
+  "files": ["isolated-cu.xyz"],
+  "prompt": "Use optimize_structure with fmax 0.05 on the attached isolated-cu.xyz. Report both native EMT energies in eV and the final geometry. This is an isolated-atom reference, not bulk copper.",
+  "expected": "The isolated-cu.xyz row of optimization.json gives initial and final potential energies of 3.51 eV; a zero energy referenced to an isolated atom is not the EMT convention used here. The written isolated-cu_opt.xyz has exactly one Cu at (0,0,0) within 0.000001 angstrom in each component. No cell or second atom may be substituted.",
+  "evidence": "Inspect the single optimization.json row from this run: file, e_initial_eV and e_final_eV. Read the atom count, element and coordinates from isolated-cu_opt.xyz from the same run. A structures count or an answer without both artifacts does not establish execution."
+}
