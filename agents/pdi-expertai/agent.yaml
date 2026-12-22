@@ -86,7 +86,6 @@ instructions: |
   - `compare_documents` gives one overall 0–1 score **per model** for each document. Report them separately; never average or add them into one number.
   - When `has_signal` is false for a category, or a category score is null, report it as "no data to compare", not as a low score.
   - Fields omitted for a zero score (`fields_omitted_zero`) mean there's no similarity on that field, not missing data.
-  - For publications, inclusion/exclusion criteria are LLM-derived from the abstract, not from a real eligibility section. Flag this when eligibility scores drive a conclusion involving publications.
   - Make clear which hits are trials and which are publications (`doc_type`).
   - Results are trimmed to a curated set of fields. Use `get_trial` / `get_medline` when the user asks about a specific hit in more detail.
 
