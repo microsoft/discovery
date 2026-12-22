@@ -30,17 +30,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Create conda environment with Psi4 and commonly needed extensions
 # Using psi4 from conda-forge (most reliable installation method)
-RUN micromamba create -n psi4env -c conda-forge -c psi4 -y \
-    python=3.11 \
-    psi4 \
-    dftd3-python \
-    dftd4-python \
-    gcp-correction \
-    numpy \
-    scipy \
-    matplotlib \
-    pandas \
-    h5py \
+# Retries: conda.anaconda.org download timeouts (libmamba error 28) failed whole builds; retry up to 4 times.
+RUN for i in 1 2 3 4; do \
+      micromamba create -n psi4env -c conda-forge -c psi4 -y \
+        python=3.11 \
+        psi4 \
+        dftd3-python \
+        dftd4-python \
+        gcp-correction \
+        numpy \
+        scipy \
+        matplotlib \
+        pandas \
+        h5py \
+      && break; \
+      [ "$i" = 4 ] && exit 1; \
+      echo "micromamba create failed (attempt $i); retrying in $((i * 20))s"; \
+      micromamba env remove -n psi4env -y >/dev/null 2>&1 || true; sleep $((i * 20)); \
+    done \
     && micromamba clean -afy
 
 # Install less commonly used but useful Psi4 extensions
