@@ -65,3 +65,11 @@ merges multiple GDS files into one top-level GDS. This is the tapeout deliverabl
 The final GDSII must pass DRC and LVS on the assembled GDS before it is
 tapeout-ready. This agent produces the deliverable; the DRC and LVS agents own the
 gates.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your KLayout DEF streamout worker to package inv_tile from the supplied routed design and cell GDS. Reopen the written GDS and check the inverter geometry and all four top-level port labels against those inputs. Use the registered catalog tool gds-assembly, action run; stop if it or the specified inputs are unavailable.
+```

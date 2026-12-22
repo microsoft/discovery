@@ -1,0 +1,11 @@
+{
+  "inputs": "Attach axis_source_if.sv, params.json, vplan.md (in test-inputs/). An 8-bit AXI-Stream source interface with ACLK, active-low ARESETn, TVALID, TREADY and TDATA, and a verification plan for holding valid and data across a stalled cycle. Three named, plan-linked implication intents: hold TVALID after a prior active, stalled sample; hold TDATA stable under the same condition; and one deliberate screen control with literal false antecedent and TVALID as consequent. All use the interface clock and reset.",
+  "files": [
+    "axis_source_if.sv",
+    "params.json",
+    "vplan.md"
+  ],
+  "prompt": "Use your assertion-authoring worker on the supplied AXI-Stream interface and three plan entries. Return the clocked properties and screen them for vacuity without repairing the control entry. Use the registered catalog tool assertion-generation, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "The worker authors three properties with their original plan links and no missing links. The two real properties sample on rising ACLK, disable on reset, and check TVALID or stable TDATA on the cycle after TVALID was high and TREADY low. Exactly the false-antecedent control is flagged vacuous and not formally checkable; the other two are classified checkable. The structural screen returns fail for the control, not a clean bill for all three. Reject: A same-cycle check that lets the source drop valid on the next edge, omission of the control, or calling a structural checkability label a solver proof fails this case. Require the exact catalog tool assertion-generation, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

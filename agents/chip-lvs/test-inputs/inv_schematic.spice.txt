@@ -1,0 +1,5 @@
+* schematic inverter
+.subckt inv A Y VPWR VGND
+XM1 Y A VPWR VPWR sky130_fd_pr__pfet_01v8_hvt w=1 l=0.15
+XM2 Y A VGND VGND sky130_fd_pr__nfet_01v8 w=1.3 l=0.15
+.ends inv

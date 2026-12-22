@@ -1,0 +1,13 @@
+{
+  "scenario": "convert_def_to_odb",
+  "def_file": "/input/two_inv.def",
+  "output_odb": "two_inv.odb",
+  "pdk_binding": {
+    "pdk": "sky130A",
+    "stdcell_library": "sky130_fd_sc_hd",
+    "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+    "cell_lef": [
+      "/input/sky130_fd_sc_hd_merged.lef"
+    ]
+  }
+}
