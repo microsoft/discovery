@@ -122,3 +122,11 @@ regenerate; do not hand-edit generated files. Shared helper changes belong in
 the [runtime template](../../scaffolding/templates/runtime_utils.py).
 The generator references are valid in this knowledge base; after copying an
 individual folder to another catalog, maintain it there as a standalone agent.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Run the deployed DeePMD-kit harmonic-pair training smoke on its original GPU fixture. Return the frozen model, training record, held-out errors and finite-difference comparison.
+```

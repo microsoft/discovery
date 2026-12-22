@@ -1,0 +1,21 @@
+schema_version: 1
+name: geneformer
+status: ready-for-build
+license_review:
+  status: approved
+  source: https://huggingface.co/ctheodoris/Geneformer/blob/1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5/README.md
+  notes: Official immutable repository model-card frontmatter explicitly states apache-2.0. Source, model card and a complete Apache-2.0 license are retained. Only source files are downloaded, not pretrained models, gene dictionaries, or training corpora.
+upstream:
+  url: https://huggingface.co/ctheodoris/Geneformer
+  revision: 1f7fbae4e469a5f4f1af8c111a529cfe1b3829f5
+image_tag: 0.1.0
+python_executable: python3
+model_artifacts: []
+supported_scope:
+  - Official Geneformer embedding, tokenization, classification and perturbation source APIs with separately provided matching model-generation dictionaries.
+  - Default pretrained dictionaries/checkpoints are intentionally not installed; provide authorized explicit dictionary paths and model directories.
+  - Native get_embs is tested with a scratch-trained tiny BERT and synthetic ranked gene-token fixture.
+validation:
+  build_command: python3 /app/build_smoke.py
+  gpu_command: python3 /app/gpu_smoke.py
+  scientific_smoke: Train a tiny Geneformer-compatible masked-language BERT for two CUDA steps on four synthetic ranked-gene token sequences, then use official Geneformer get_embs to compute finite 4x32 nonpadding cell embeddings on CUDA. No pretrained foundation-model or perturbation accuracy claim.

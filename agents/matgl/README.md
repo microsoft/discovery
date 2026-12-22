@@ -121,3 +121,11 @@ regenerate; do not hand-edit generated files. Shared helper changes belong in
 the [runtime template](../../scaffolding/templates/runtime_utils.py).
 The generator references are valid in this knowledge base; after copying an
 individual folder to another catalog, maintain it there as a standalone agent.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the deployed MatGL/DGL GPU worker for its two-atom materials fixture and return energy, forces and stress. Identify the backend and device used by the actual graph and output tensors.
+```
