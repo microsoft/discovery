@@ -47,10 +47,13 @@ def _normalize_params(p):
                 if s.startswith("{"):
                     p[k] = _j.loads(s)
                     print(f"[run.py] parsed JSON-string {k} into an object", flush=True)
-                elif s.lower().endswith(".json") and _o.path.isfile(s):
-                    with open(s, encoding="utf-8-sig") as _fh:
+                elif s.lower().endswith(".json"):
+                    path = _input_path(s)
+                    if not _o.path.isfile(path):
+                        continue
+                    with open(path, encoding="utf-8-sig") as _fh:
                         p[k] = _j.load(_fh)
-                    print(f"[run.py] loaded {k} object from {s}", flush=True)
+                    print(f"[run.py] loaded {k} object from {path}", flush=True)
             except Exception as _e:
                 print(f"[run.py] could not coerce {k} to an object: {_e}", flush=True)
     return p
@@ -58,6 +61,8 @@ def _normalize_params(p):
 
 
 TOOL = "soc-integration"
+_INPUT_DIR, _APP_INPUT_DIR = "/input", "/app/input"
+_OUTPUT_DIR, _APP_OUTPUT_DIR = "/output", "/app/outputs"
 
 
 def log(msg):
@@ -70,31 +75,53 @@ def _clean_arg(arg):
                .replace("\u2018", "'").replace("\u2019", "'"))
 
 
-def _bridge_mounts():
-    """Agents sometimes mount data at /app/input and /app/outputs instead of /input and /output.
-    Point the standard paths at those mounts so params are found and results are kept."""
-    for alt, std in (("/app/input", "/input"), ("/app/outputs", "/output")):
+def _mount_dir(standard, alternate):
+    """Use the alternate for a missing/empty image directory, not an active standard mount."""
+    if (not os.path.isdir(alternate) or os.path.islink(standard)
+            or os.path.ismount(standard)):
+        return standard
+    if not os.path.exists(standard):
+        return alternate
+    try:
+        if os.listdir(standard):
+            return standard
+    except OSError:
+        return standard  # Not an unused directory we can identify.
+    # ismount() cannot distinguish a same-filesystem bind mount on Linux. An
+    # explicitly mounted but still empty /output belongs to the caller, too.
+    if sys.platform == "linux":
         try:
-            if not os.path.isdir(alt) or os.path.islink(std):
-                continue
-            if os.path.isdir(std):
-                if os.listdir(std):
-                    continue  # the standard path is in use; leave it
-                os.rmdir(std)
-            os.symlink(alt, std)
-            log(f"Using {alt} as {std}")
-        except OSError as e:
-            log(f"Could not map {alt} to {std}: {e}")
+            with open("/proc/self/mountinfo", "rb") as mounts:
+                if any(line.split()[4:5] == [os.fsencode(standard)] for line in mounts):
+                    return standard
+        except OSError:
+            pass
+    return alternate
+
+
+def _output_dir():
+    # Match the worker's existing output overrides for both writing and readback.
+    return (os.environ.get("CHIP_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR")
+            or _mount_dir(_OUTPUT_DIR, _APP_OUTPUT_DIR))
+
+
+def _input_path(value):
+    # A params file at /app/input can still refer to /input/<attachment>.
+    prefix = _INPUT_DIR + os.sep
+    if isinstance(value, str) and value.startswith(prefix):
+        return os.path.join(_mount_dir(_INPUT_DIR, _APP_INPUT_DIR), value[len(prefix):])
+    return value
 
 
 def _find_params_file():
-    for path in ("/input/input.json", "/input/params.json",
-                 "/input/parameters.json", "/input/tool_input.json"):
+    directory = _mount_dir(_INPUT_DIR, _APP_INPUT_DIR)
+    for name in ("input.json", "params.json", "parameters.json", "tool_input.json"):
+        path = os.path.join(directory, name)
         if os.path.exists(path):
             try:
                 with open(path) as f:
                     data = _normalize_params(json.load(f))
-                if "scenario" in data:
+                if isinstance(data, dict) and "scenario" in data:
                     return data
             except Exception as e:
                 log(f"Error reading {path}: {e}")
@@ -124,10 +151,11 @@ def _authoritative_exit_code(path=None):
 
 def run_from_params(params):
     import soc_integration_utils as utils
-    utils.quick_setup(output_dir="/output", work_dir="/workdir")
+    output_dir = _output_dir()
+    utils.quick_setup(output_dir=output_dir, work_dir="/workdir")
     results = {}
     try:
-        results = utils.dispatch(params)
+        results = utils.dispatch(params, resolve_input_path=_input_path)
     except Exception as e:
         results = {"tool": TOOL, "status": "failed", "error": str(e),
                    "validation": {"verdict": "fail", "note": str(e)},
@@ -135,7 +163,12 @@ def run_from_params(params):
                    "input_parameters": dict(params)}
     finally:
         utils.save_final_results(results)
-    return _authoritative_exit_code()
+    if output_dir == "/output":
+        return _authoritative_exit_code()
+    path = os.path.join(output_dir, "common_design_envelope.json")
+    if not os.path.exists(path):
+        path = os.path.join(output_dir, "final_results.json")
+    return _authoritative_exit_code(path)
 
 
 def _fail_closed(error, params=None):
@@ -154,14 +187,15 @@ def _fail_closed(error, params=None):
     if params is not None:
         results["input_parameters"] = (
             params if isinstance(params, dict) else {"raw": str(params)})
+    output_dir = _output_dir()
     try:
         import soc_integration_utils as utils
-        utils.quick_setup(output_dir="/output", work_dir="/workdir")
+        utils.quick_setup(output_dir=output_dir, work_dir="/workdir")
         utils.save_final_results(results)
     except Exception as _e:
         try:
-            os.makedirs("/output", exist_ok=True)
-            with open("/output/final_results.json", "w", encoding="utf-8") as _f:
+            os.makedirs(output_dir, exist_ok=True)
+            with open(os.path.join(output_dir, "final_results.json"), "w", encoding="utf-8") as _f:
                 json.dump(results, _f, indent=2, default=str)
         except Exception:
             pass
@@ -171,7 +205,6 @@ def _fail_closed(error, params=None):
 
 def main():
     log("=== CHIP SOC-INTEGRATION RUN.PY STARTING ===")
-    _bridge_mounts()
     if len(sys.argv) > 1:
         arg = _clean_arg(sys.argv[1].strip())
         if arg.startswith("{"):

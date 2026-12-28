@@ -824,7 +824,7 @@ def _partition(params):
     )
 
 
-def dispatch(params):
+def dispatch(params, *, resolve_input_path=None):
     s = params.get("scenario")
     # Each scenario has its own implementation. Routing them all to _partition
     # made four advertised capabilities indistinguishable: asking for an
@@ -832,6 +832,8 @@ def dispatch(params):
     # and reported success.
     def _pad_connectivity(params):
         from pad_connectivity_preflight import check_pad_connectivity
+        if resolve_input_path is not None and "netlist_path" in params:
+            params = dict(params, netlist_path=resolve_input_path(params["netlist_path"]))
         return check_pad_connectivity(params)
 
     handlers = {"assemble": _assemble, "partition_budget": _partition,
@@ -957,9 +959,9 @@ def _capture_params(params):
 try:
     _dispatch_undecorated = dispatch
 
-    def dispatch(params):  # noqa: F811
+    def dispatch(params, *, resolve_input_path=None):  # noqa: F811
         _capture_params(params)
-        return _dispatch_undecorated(params)
+        return _dispatch_undecorated(params, resolve_input_path=resolve_input_path)
 except NameError:  # pragma: no cover - a tool without dispatch()
     pass
 

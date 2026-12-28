@@ -68,6 +68,7 @@ def _normalize_params(p):
 
 
 TOOL = "logic-synthesis"
+_INPUT_DIR = "/input"
 
 
 def log(msg):
@@ -81,13 +82,13 @@ def _clean_arg(arg):
 
 
 def _find_params_file():
-    for path in ("/input/input.json", "/input/params.json",
-                 "/input/parameters.json", "/input/tool_input.json"):
+    for name in ("input.json", "params.json", "parameters.json", "tool_input.json"):
+        path = os.path.join(_INPUT_DIR, name)
         if os.path.exists(path):
             try:
                 with open(path) as f:
                     data = _normalize_params(json.load(f))
-                if "scenario" in data:
+                if isinstance(data, dict) and "scenario" in data:
                     log(f"Found params file: {path}")
                     return data
             except Exception as e:
@@ -129,7 +130,13 @@ def run_from_params(params):
                    "input_parameters": dict(params)}
     finally:
         utils.save_final_results(results)
-    code = _authoritative_exit_code()
+    if utils._OUTPUT_DIR == "/output":
+        code = _authoritative_exit_code()
+    else:
+        path = os.path.join(utils._OUTPUT_DIR, "common_design_envelope.json")
+        if not os.path.exists(path):
+            path = os.path.join(utils._OUTPUT_DIR, "final_results.json")
+        code = _authoritative_exit_code(path)
     log(f"Authoritative persisted exit code={code}")
     return code
 
