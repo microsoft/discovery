@@ -197,8 +197,8 @@ DFM/recommended rules, litho decks, and defect-density data are consumed from
 
 ## Test case
 
-The runnable case in `test-case.json` sends this prompt:
+The four-bar GDS is external. The case is blocked until its owner-approved version and checksum match the staged file. The prompt is:
 
 ```text
-Use your KLayout lithography worker on the supplied four-bar GDS and its geometric screening limits. Tell me which drawn patterns it flags and which aspects of printability it did not evaluate. Use the registered catalog tool chip-dfm, action run; stop if it or the specified inputs are unavailable.
+Use your KLayout lithography worker on the supplied four-bar GDS and its geometric screening limits. Tell me which drawn patterns it flags and which aspects of printability it did not evaluate. Use the registered catalog tool chip-dfm, action run, only after verifying the approved external layout pin; stop if it, the tool or the staged inputs are unavailable.
 ```

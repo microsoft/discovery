@@ -5,7 +5,7 @@
   "pdk_binding": {
     "pdk": "sky130A",
     "stdcell_library": "sky130_fd_sc_hd",
-    "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+    "tech_lef": "/input/sky130_fd_sc_hd.tlef.txt",
     "cell_lef": [
       "/input/sky130_fd_sc_hd_merged.lef"
     ]

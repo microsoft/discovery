@@ -107,8 +107,8 @@ all available input and output artifacts.
 
 ## Test case
 
-The runnable case in `test-case.json` sends this prompt:
+Both input layouts are external. Require the owner-approved version and checksum for each; the expected-difference record is not a substitute for either GDS. The prompt is:
 
 ```text
-Use streamout-xor to compare the supplied reference and candidate GDS at their common top cell. Return the difference geometry, its polygon count, its area and the layer on which it occurs. Use the registered catalog tool streamout-xor, action run; stop if it or the specified inputs are unavailable.
+Use streamout-xor to compare the supplied reference and candidate GDS at their common top cell. Return the difference geometry, its polygon count, its area and the layer on which it occurs. Use the registered catalog tool streamout-xor, action run, only after verifying the approved pin for each layout; stop if either pin, either layout or the tool is unavailable.
 ```

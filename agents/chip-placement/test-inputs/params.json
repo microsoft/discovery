@@ -2,7 +2,7 @@
   "scenario": "place",
   "top": "shift16",
   "def_file": "/input/shift16_floorplan_pdn.def",
-  "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+  "tech_lef": "/input/sky130_fd_sc_hd.tlef.txt",
   "cell_lef": [
     "/input/sky130_fd_sc_hd_merged.lef"
   ],
@@ -13,7 +13,7 @@
     "pdk": "sky130A",
     "stdcell_library": "sky130_fd_sc_hd",
     "corner": "tt_025C_1v80",
-    "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+    "tech_lef": "/input/sky130_fd_sc_hd.tlef.txt",
     "cell_lef": [
       "/input/sky130_fd_sc_hd_merged.lef"
     ],

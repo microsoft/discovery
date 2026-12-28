@@ -66,10 +66,10 @@ The final GDSII must pass DRC and LVS on the assembled GDS before it is
 tapeout-ready. This agent produces the deliverable; the DRC and LVS agents own the
 gates.
 
-## Test case
+## Test cases
 
-The runnable case in `test-case.json` sends this prompt:
+**Streamout.** The case binds the open-source `sky130_fd_sc_hd.gds` that ships in the tool image's pinned ORFS base (`/OpenROAD-flow-scripts/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds`, SHA-256 `15240e34c50e4241…`), so no external library is staged. It grades the four DEF top-port labels on the technology's declared `.label` purposes (69/5, 70/5, 72/5). It needs the label-suffix fix in microsoft/discovery#384.
 
 ```text
-Use your KLayout DEF streamout worker to package inv_tile from the supplied routed design and cell GDS. Reopen the written GDS and check the inverter geometry and all four top-level port labels against those inputs. Use the registered catalog tool gds-assembly, action run; stop if it or the specified inputs are unavailable.
+Use the registered catalog tool gds-assembly, action run, with the supplied streamout parameters for inv_tile. Report the written GDS top cell, the GDS layer/datatype used to label each DEF top port (A, VDD, VSS, Y), and how many of the four ports were verified on the written GDS. Stop if the tool or inputs are unavailable.
 ```

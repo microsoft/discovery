@@ -8,14 +8,14 @@
     "tt_025C_1v80"
   ],
   "references": {
-    "tech_lef": "/input/sky130_fd_sc_hd__nom.tlef",
+    "tech_lef": "/input/sky130_fd_sc_hd__nom.tlef.txt",
     "stdcell_lef": "/input/sky130_fd_sc_hd.lef",
     "liberty": "/input/sky130_fd_sc_hd__tt_025C_1v80.lib",
-    "drc_rules": "/input/sky130A_mr.drc",
+    "drc_rules": "/input/sky130A_mr.drc.txt",
     "lvs_rules": "/input/sky130A_lvs_MISSING.tcl",
-    "layermap": "/input/sky130A.map",
-    "metal_stack": "/input/sky130_fd_sc_hd__nom.tlef",
-    "spice_models": "/input/sky130.lib.spice",
+    "layermap": "/input/sky130A.map.txt",
+    "metal_stack": "/input/sky130_fd_sc_hd__nom.tlef.txt",
+    "spice_models": "/input/sky130.lib.spice.txt",
     "cell_models": "/input/sky130_fd_sc_hd.v",
     "primitives": "/input/primitives.v"
   },

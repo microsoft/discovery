@@ -1,4 +1,12 @@
 ####################################
+# global connections: create VDD/VSS and tie the sky130_fd_sc_hd supply/body pins to them
+####################################
+add_global_connection -net {VDD} -pin_pattern {^VPWR$} -power
+add_global_connection -net {VDD} -pin_pattern {^VPB$} -power
+add_global_connection -net {VSS} -pin_pattern {^VGND$} -ground
+add_global_connection -net {VSS} -pin_pattern {^VNB$} -ground
+global_connect
+####################################
 # voltage domains
 ####################################
 set_voltage_domain -name {CORE} -power {VDD} -ground {VSS}

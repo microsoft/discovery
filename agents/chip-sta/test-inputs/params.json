@@ -3,7 +3,7 @@
   "top": "dpath",
   "netlist": "/input/dpath.v",
   "sdc": "/input/dpath.sdc",
-  "spef": "/input/dpath.spef",
+  "spef": "/input/dpath.spef.txt",
   "liberty": [
     "/input/sky130_fd_sc_hd__tt_025C_1v80.lib"
   ],
