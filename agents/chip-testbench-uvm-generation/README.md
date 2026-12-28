@@ -6,7 +6,7 @@ Node-agnostic verification-environment generator that builds reusable UVM-style 
 
 The prompt agent delegates to the bundled native worker. The canonical `tools/testbench-generation/Dockerfile` builds this package independently; it does not require another chip-agent image, a shared-family build, or a private registry image. Existing worker source and native verdict gates are preserved. Legacy campaign and Services notes below describe historical runs, not validation of this migrated recipe.
 
-Public build bases: the digest-pinned GHDL 5.1.1 GCC Ubuntu 24.04 and Verilator 5.036 images named in the Dockerfile. Base images must satisfy the target repository's current allowlist; a pinned digest does not itself establish policy approval.
+Public build bases: the digest-pinned GHDL 5.1.1 GCC Ubuntu 24.04 and Verilator 5.054 images named in the Dockerfile. Base images must satisfy the target repository's current allowlist; a pinned digest does not itself establish policy approval.
 
 ## Prerequisites
 

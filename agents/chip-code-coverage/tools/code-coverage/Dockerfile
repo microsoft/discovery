@@ -19,7 +19,7 @@ RUN python3 -m venv --system-site-packages /opt/cocotb && \
 ENV PATH=/opt/cocotb/bin:/opt/ghdl/bin:/usr/local/bin:$PATH
 COPY verify_simulator_toolchain.py /opt/verify_simulator_toolchain.py
 RUN python3 /opt/verify_simulator_toolchain.py
-RUN verilator --version | grep -F 'Verilator 5.036' && ghdl --version | grep -iq gcc && gcov --version && \
+RUN verilator --version | grep -F 'Verilator 5.054' && ghdl --version | grep -iq gcc && gcov --version && \
 		python3 -c "import cocotb, cocotb_coverage.coverage, cocotb_coverage.crv, coverage, vcdvcd; assert cocotb.__version__ == '2.0.1'"
 LABEL org.discovery.cocotb.version="2.0.1" org.discovery.cocotb-coverage.version="2.0" org.discovery.ghdl.backend="gcc-13.3-self-consistent-gcov"
 RUN mkdir -p /workdir /input /output /app

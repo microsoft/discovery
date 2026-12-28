@@ -6,7 +6,7 @@ Node-agnostic code coverage agent. Measures and closes structural coverage (line
 
 The prompt agent delegates to the bundled native worker. The canonical `tools/code-coverage/Dockerfile` builds this package independently; it does not require another chip-agent image, a shared-family build, or a private registry image. Existing worker source and native verdict gates are preserved. Legacy campaign and Services notes below describe historical runs, not validation of this migrated recipe.
 
-Public build bases: the digest-pinned GHDL 5.1.1 GCC Ubuntu 24.04 and Verilator 5.036 images named in the Dockerfile. Verilator is copied from its official image instead of recompiling both release and debug binaries. Base images must satisfy the target repository's current allowlist; a pinned digest does not itself establish policy approval.
+Public build bases: the digest-pinned GHDL 5.1.1 GCC Ubuntu 24.04 and Verilator 5.054 images named in the Dockerfile. Verilator is copied from its official image instead of recompiling both release and debug binaries. Base images must satisfy the target repository's current allowlist; a pinned digest does not itself establish policy approval.
 
 ## Prerequisites
 
