@@ -38,7 +38,7 @@ chip-rtl-lint: Check the RTL with the default lint rules and canonical formattin
 chip-functional-verification: Create an independent, self-checking testbench from the specification, run simulation, and produce a VCD waveform.
 If the RTL changes, repeat all checks on the final version. Report PASS only when design checks, lint, formatting, and simulation all pass. Otherwise, report the actual failure.
 
-Save the RTL, testbench, waveform, and a short results summary, and provide links to them. Save all generated files—including RTL, testbench, logs, waveform, and results summaries—under results/<unique-run-id>/ in this project, rather than under sessions/.
+Save the RTL, testbench, waveform, and a short results summary, and provide links to them. Save all generated files—including RTL, testbench, logs, waveform, and results summaries—in a new folder named results/corespi-YYYYMMDD-HHMM/ (the current date and time) in this project, rather than under sessions/.
 
 When finished, end with "Next: Step 3 - copy and send:" and the guide's Step 3 prompt in its own text block. Then wait.
 ```
@@ -111,7 +111,7 @@ No Bookshelf is used.
    - **Handbook:** `sources/CoreSPI_HB.pdf` with the recorded size and SHA-256.
 2. **Show what you found, then ask once.** In plain language, list two groups:
    - **Already on this computer, will be used:** for example *"Podman is installed. I'll use it."* or *"Docker is installed and running. I'll use it."* Name each existing item, including agents or images from an earlier run.
-   - **Needs to be set up:** only what's missing or not usable, with what it does. For example *"Podman, the free program that runs the chip tools"*, *"switch Podman to root mode so the tools can be limited to 2 CPUs and 4 GB (this restarts Podman and affects every project on this computer)"*, *"the four chip agents"*, *"three tool images (a few GB of downloads, about 5 minutes)"*, *"the CoreSPI handbook (0.5 MB)"*.
+   - **Needs to be set up:** only what's missing or not usable, with what it does. For example *"Podman, the free program that runs the chip tools"*, *"switch Podman to root mode so the tools can be limited to 2 CPUs and 4 GB (this restarts Podman and affects every project on this computer)"*, *"the four chip agents"*, *"three tool images (a few GB of downloads, about 10 minutes)"*, *"the CoreSPI handbook (0.5 MB)"*.
 
    End with one **Yes/No** question that covers both groups, for example: *"May I use what's already here and set up the rest? This won't start the design."* If nothing is missing, ask *"May I use these to continue?"* If both engines are present, prefer one that is already running and can apply the limits; don't ask the user to choose. Don't send the user to a terminal. On **No**, stop and keep everything as it was.
 3. **Set up, only after Yes:**
@@ -140,7 +140,7 @@ chip-rtl-lint: Check the RTL with the default lint rules and canonical formattin
 chip-functional-verification: Create an independent, self-checking testbench from the specification, run simulation, and produce a VCD waveform.
 If the RTL changes, repeat all checks on the final version. Report PASS only when design checks, lint, formatting, and simulation all pass. Otherwise, report the actual failure.
 
-Save the RTL, testbench, waveform, and a short results summary, and provide links to them. Save all generated files—including RTL, testbench, logs, waveform, and results summaries—under results/<unique-run-id>/ in this project, rather than under sessions/.
+Save the RTL, testbench, waveform, and a short results summary, and provide links to them. Save all generated files—including RTL, testbench, logs, waveform, and results summaries—in a new folder named results/corespi-YYYYMMDD-HHMM/ (the current date and time) in this project, rather than under sessions/.
 ```
 
 **Open behavior:** this is a fresh project, so `knowledge/CORESPI_HB.md` is written new. Where the handbook leaves a consequential behavior open (for example a reset or error case), ask the user once, grouped, with a recommended option for each; record each answer in the contract as a labeled original decision. Don't silently adopt defaults.
@@ -185,7 +185,7 @@ Report                  results/<run-id>/report.html
 
 | Stage | Measured / Estimated | Completion | Conditions |
 |---|---|---|---|
-| Setup (engine, agents, images) | Not measured | **Pending** | Dominated by the first image build. |
+| Setup (engine, agents, images) | Longest image build about 8 min | **Partial** | One run with Podman already installed (switched to root mode, all three images rebuilt). Total setup time and a fresh Podman install not timed. |
 | Run (Step 2) | Not measured for this guide | **Pending** | Owner's earlier version: about 54 min with prebuilt images, older prompt and connection; not a benchmark for this guide. |
 | Verify (Step 3) | Not measured | **Pending** | Excludes engineering reruns. |
 

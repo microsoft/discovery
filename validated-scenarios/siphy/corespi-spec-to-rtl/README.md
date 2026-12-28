@@ -47,7 +47,7 @@ timing closure, formal proof or silicon signoff.
 
 | Stage | Time |
 |---|---|
-| 1. Set up | Not measured. The first image build downloads base images and takes the longest; later runs reuse the images. |
+| 1. Set up | Total not timed. In one run with Podman already installed, the longest image build took about 8 minutes. Installing Podman adds time; later runs reuse the images. |
 | 2. Run the experiment | Not measured for this guide. An earlier version of the workflow took about 54 minutes with prebuilt images. |
 | 3. Verify the results | Not measured. |
 
@@ -101,7 +101,7 @@ chip-rtl-lint: Check the RTL with the default lint rules and canonical formattin
 chip-functional-verification: Create an independent, self-checking testbench from the specification, run simulation, and produce a VCD waveform.
 If the RTL changes, repeat all checks on the final version. Report PASS only when design checks, lint, formatting, and simulation all pass. Otherwise, report the actual failure.
 
-Save the RTL, testbench, waveform, and a short results summary, and provide links to them. Save all generated files—including RTL, testbench, logs, waveform, and results summaries—under results/<unique-run-id>/ in this project, rather than under sessions/.
+Save the RTL, testbench, waveform, and a short results summary, and provide links to them. Save all generated files—including RTL, testbench, logs, waveform, and results summaries—in a new folder named results/corespi-YYYYMMDD-HHMM/ (the current date and time) in this project, rather than under sessions/.
 
 When finished, end with "Next: Step 3 - copy and send:" and the guide's Step 3 prompt in its own text block. Then wait.
 ```
