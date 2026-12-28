@@ -195,6 +195,7 @@ Completion means a validated response, not first token. Record setup separately 
 ## 8. Troubleshooting, cleanup and extensions
 
 - **Chat stuck on "Cancelling…" or "Could not switch agents":** don't interrupt a running response. If it persists after the reply ends, close the chat tab and reopen the same chat from **Sessions** once.
+- **The design-decisions question is too long to scroll or answer:** don't cancel. Type the first choice (for example *Approve all recommendations*) in the chat box and send it. If the question was already cancelled, nothing is lost: send *Approve the recommended decisions as proposed, write knowledge/CORESPI_HB.md, and continue Step 2 in the same results folder without redoing the specification.*
 - **Agents not found in Step 2:** the chat wasn't reopened after Step 1. Close the tab and reopen the same chat from **Sessions**; don't reinstall.
 - **Engine unavailable:** run `podman machine start` (or start Docker), then retry the step. Don't install a second engine.
 - **`crun: open memory.max ... No such file or directory`, or `controller cpu/pids is not available`:** Podman's machine is rootless and can't apply the agents' resource limits. Switch it to root mode (`podman machine stop`, `podman machine set --rootful`, `podman machine start`), rebuild the three images, and rerun Step 1. Don't remove the limits from the agents.

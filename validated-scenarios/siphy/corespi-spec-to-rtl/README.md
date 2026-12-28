@@ -107,7 +107,7 @@ Save the RTL, testbench, waveform, and a short results summary, and provide link
 When finished, end with "Next: Step 3 - copy and send:" and the guide's Step 3 prompt in its own text block. Then wait.
 ```
 
-**What you'll see:** chat calls the four agents in order. Design repairs and repeated simulations are normal; each is kept in the results folder. It finishes with PASS or the actual failure, links to the files, and the Step 3 prompt.
+**What you'll see:** an **Allow once** box may appear again, because reopening the chat starts a new session. Use the **▾ arrow** and choose the **session** option, as in Step 1. Before writing RTL, chat saves its recommended design decisions to a file in the results folder and asks one short question; choose **Approve all recommendations** unless you want changes. Then chat calls the four agents in order. Design repairs and repeated simulations are normal; each is kept in the results folder. It finishes with PASS or the actual failure, links to the files, and the Step 3 prompt.
 
 ### Step 3: Check your results against the acceptance criteria
 
