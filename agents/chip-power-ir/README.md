@@ -121,5 +121,5 @@ Layer resistance, IR/EM limits, and Liberty are consumed from `pdk_binding`.
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Use power-analysis to check static IR drop on VDD for this routed block using the supplied parasitics and activity. Give the worst drop in volts and as a fraction of the applied supply, and compare it with the supplied node limit. Use the registered catalog tool power-analysis, action run; stop if it or the specified inputs are unavailable.
+Use the registered power-analysis tool, action run, with the supplied power_ir parameters. Check VDD connectivity and static IR drop using the SPEF and assumed global activity factor 0.1. Report total power in watts, worst drop in volts and the fraction of VDD. Compare the fraction with the fixture's assumed limit and explain what the activity assumption leaves untested. Stop if the tool or required inputs are unavailable.
 ```

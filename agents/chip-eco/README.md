@@ -316,5 +316,5 @@ do not weaken enforcement or label an unrun check as passing.
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Use your ECO worker in analysis-only mode to cluster the setup paths in this fanout report. Rank the common fix site and reconcile the reported setup slacks without starting a repair wave. Use the registered catalog tool eco, action run; stop if it or the specified inputs are unavailable.
+Use the registered catalog tool eco, action run, with the supplied analyze_violations params. Analyze the entire excerpt without a repair wave. Separate setup (max) and hold (min) slacks when explaining the report; reconcile both groups with the native aggregate and state whether it identifies a fix site. Stop if the tool or inputs are unavailable.
 ```

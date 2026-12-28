@@ -70,5 +70,5 @@ come from the binding. **These are early-exploration estimates, not signoff.**
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Use chip-uarch-ppa's single-configuration estimator for the supplied five-stage, two-wide core with a 16 KB cache. Give the frequency, area and power estimates and show which assumptions prevent using them as a measured PPA budget result. Use the registered catalog tool chip-uarch-ppa, action run; stop if it or the specified inputs are unavailable.
+Use the registered chip-uarch-ppa tool, action run, for the supplied single estimate. Report frequency, IPC, MIPS, area and power as analytic outputs only. Distinguish the assumed FO4 and energy values, the derived density and the default model coefficients. Explain why this point cannot establish absolute PPA acceptance. Stop if the tool or fixture is unavailable.
 ```

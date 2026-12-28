@@ -136,5 +136,5 @@ remains a failure.
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Map the supplied registered mux with chip-logic-synthesis at the bound slow corner using a 100 MHz target. Report mapped cell count, library area and any prohibited cells, keeping the mapping result separate from timing or area acceptance. Use the registered catalog tool chip-logic-synthesis, action run; stop if it or the specified inputs are unavailable.
+Map the supplied registered mux with chip-logic-synthesis at the bound typical corner (tt_025C_1v80) using a 100 MHz target. Report mapped cell count, library area and any prohibited cells, keeping the mapping result separate from timing or area acceptance. Use the registered catalog tool chip-logic-synthesis, action run; stop if it or the specified inputs are unavailable.
 ```

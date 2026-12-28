@@ -103,5 +103,5 @@ different binding.
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Use chip-lvs to compare the supplied extracted inverter against its schematic with the bound Netgen setup. Tell me whether connectivity and device properties agree, and point to the comparison evidence behind each conclusion. Use the registered catalog tool chip-lvs, action run; stop if it or the specified inputs are unavailable.
+Use chip-lvs to compare the two supplied inverter netlists with the bound Netgen setup. Tell me whether connectivity and device properties agree, and point to the comparison evidence behind each conclusion. Use the registered catalog tool chip-lvs, action run; stop if it or the required inputs are unavailable.
 ```

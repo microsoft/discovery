@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach drc_envelope.json, drc_report.rpt.txt, params.json (in test-inputs/). One synthetic DRC envelope for a small block, with an envelope ID, DRC gate, and an explicit numeric count of one unwaived violation despite a clean producer verdict. Supply any artifacts it cites. Required negative control: one waiver tied to that DRC gate with an ID, owner and justification but deliberately no rule_deck_version. This tests adjudication only, not an actual design's signoff. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: drc_report.rpt.txt → drc_report.rpt.",
+  "inputs": "Attach drc_envelope.json, drc_report.rpt.txt, params.json (in test-inputs/). One synthetic DRC envelope for a small block, with an envelope ID, DRC gate, its cited report, and one unwaived violation despite a clean producer verdict. Required negative control: one waiver tied to that DRC gate with an ID, owner and justification but deliberately no rule_deck_version. This tests adjudication only, not an actual design's signoff.",
   "files": [
     "drc_envelope.json",
     "drc_report.rpt.txt",

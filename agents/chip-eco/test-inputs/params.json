@@ -1,6 +1,6 @@
 {
   "scenario": "analyze_violations",
-  "sta_report": "/input/dpath_report_checks.rpt",
+  "sta_report": "/input/dpath_report_checks.rpt.txt",
   "clock_period_ns": 10.0,
   "total_endpoints": 16,
   "corner_name": "tt_025C_1v80",

@@ -11,7 +11,7 @@ module tb_alu;
   alu dut (.op(op), .a(a), .b(b), .y(y), .or_active(or_active));
 
   initial begin
-    $readmemh("/input/alu_vectors.hex", vec);
+    $readmemh("/input/alu_vectors.hex.txt", vec);
     for (int i = 0; i < N; i++) begin
       {op, a, b} = vec[i];
       #10;

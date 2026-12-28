@@ -77,8 +77,8 @@ Zero un-waived violations to sign off. Every waiver must name a `rule`, an
 
 ## Test case
 
-The runnable case in `test-case.json` sends this prompt:
+This case needs an owner-approved, checksum-verified external inverter layout and the Magic technology under its native name. The catalog files alone cannot run it. The prompt is:
 
 ```text
-Use your antenna worker and the supplied sky130A binding to check the inverter input collector. Which violations remain after extraction, with no waivers applied? Use the registered catalog tool chip-antenna-erc, action run; stop if it or the specified inputs are unavailable.
+Use your antenna worker and the supplied sky130A binding to check the inverter input collector. Which violations remain after extraction, with no waivers applied? Use the registered catalog tool chip-antenna-erc, action run, only after verifying the approved external layout pin; stop if it, the tool or the staged inputs are unavailable.
 ```

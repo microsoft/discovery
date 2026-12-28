@@ -150,5 +150,5 @@ and either key is absent.
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Use chip-pdk-binding to validate the supplied one-corner local reference set without switching nodes or replacing missing files. Which Liberty, LEF and deck references can be pinned, and what prevents this binding from being complete? Use the registered catalog tool chip-pdk-binding, action run; stop if it or the specified inputs are unavailable.
+Use the registered catalog tool chip-pdk-binding, action run, to validate the supplied one-corner references. Leave the deliberately missing LVS deck absent. Which Liberty, LEF and deck references can be pinned, and what prevents this binding from being complete? Stop if the tool or a listed attachment is unavailable; do not switch nodes or substitute a deck.
 ```

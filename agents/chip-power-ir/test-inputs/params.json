@@ -2,7 +2,7 @@
   "scenario": "power_ir",
   "top": "dpath",
   "def_file": "/input/dpath_routed.def",
-  "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+  "tech_lef": "/input/sky130_fd_sc_hd.tlef.txt",
   "cell_lef": [
     "/input/sky130_fd_sc_hd_merged.lef"
   ],
@@ -10,7 +10,7 @@
     "/input/sky130_fd_sc_hd__tt_025C_1v80.lib"
   ],
   "sdc": "/input/dpath.sdc",
-  "spef": "/input/dpath.spef",
+  "spef": "/input/dpath.spef.txt",
   "vdd_net": "VDD",
   "vdd_voltage": 1.8,
   "activity_factor": 0.1,
@@ -18,7 +18,7 @@
     "pdk": "sky130A",
     "stdcell_library": "sky130_fd_sc_hd",
     "corner": "tt_025C_1v80",
-    "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+    "tech_lef": "/input/sky130_fd_sc_hd.tlef.txt",
     "cell_lef": [
       "/input/sky130_fd_sc_hd_merged.lef"
     ],
@@ -28,6 +28,23 @@
     "vdd_voltage": 1.8,
     "ir_limits": {
       "max_drop_fraction": 0.05
+    },
+    "layer_rc": {
+      "mcon": {
+        "resistance": 0.009249146
+      },
+      "via": {
+        "resistance": 0.0045
+      },
+      "via2": {
+        "resistance": 0.003368786
+      },
+      "via3": {
+        "resistance": 0.000376635
+      },
+      "via4": {
+        "resistance": 5.8e-06
+      }
     }
   }
 }

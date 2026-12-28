@@ -158,9 +158,18 @@ PINS 5 ;
         + LAYER met5 ( -39790 -28000 ) ( 39790 -26400 )
         + LAYER met5 ( -39790 -55200 ) ( 39790 -53600 )
         + FIXED ( 49910 78880 ) N ;
-    - clk + NET clk + DIRECTION INPUT + USE SIGNAL ;
-    - d + NET d + DIRECTION INPUT + USE SIGNAL ;
-    - q + NET q + DIRECTION OUTPUT + USE SIGNAL ;
+    - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -400 -150 ) ( 400 150 )
+        + PLACED ( 400 24820 ) N ;
+    - d + NET d + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -400 -150 ) ( 400 150 )
+        + PLACED ( 400 49980 ) N ;
+    - q + NET q + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -400 -150 ) ( 400 150 )
+        + PLACED ( 99600 49980 ) N ;
 END PINS
 SPECIALNETS 2 ;
     - VDD ( PIN VDD ) ( * VPB ) ( * VPWR ) + USE POWER

@@ -2,7 +2,7 @@
   "scenario": "initialize_floorplan",
   "top": "shift16",
   "netlist": "/input/shift16.v",
-  "tech_lef": "/input/sky130_fd_sc_hd.tlef",
+  "tech_lef": "/input/sky130_fd_sc_hd.tlef.txt",
   "cell_lef": "/input/sky130_fd_sc_hd_merged.lef",
   "liberty": "/input/sky130_fd_sc_hd__tt_025C_1v80.lib",
   "utilization": 0.45,

@@ -15,10 +15,10 @@
     }
   },
   "signoff_evidence": {
-    "drc_report": "drc_report.rpt"
+    "drc_report": "drc_report.rpt.txt"
   },
   "provenance": {
-    "report": "drc_report.rpt"
+    "report": "drc_report.rpt.txt"
   },
   "fixture_notice": "SYNTHETIC DRC envelope for adjudication test only"
 }

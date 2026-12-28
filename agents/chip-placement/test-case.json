@@ -1,5 +1,5 @@
 {
-  "inputs": "Attach params.json, shift16_floorplan_pdn.def, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd_merged.lef (in test-inputs/). A small floorplan DEF with a named top, legal rows and sites, movable connected standard cells, fixed I/O, and existing supply rails. Leave enough row capacity for a target density of 0.60. Required: the matching technology and cell LEFs, site and power-grid binding, plus any library or physical-cell files the binding references. This is ordinary placement, not timing-driven placement. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: sky130_fd_sc_hd.tlef.txt → sky130_fd_sc_hd.tlef.",
+  "inputs": "Attach params.json, shift16_floorplan_pdn.def, sky130_fd_sc_hd.tlef.txt, sky130_fd_sc_hd_merged.lef (in test-inputs/). A small floorplan DEF with a named top, legal rows and sites, movable connected standard cells, fixed I/O, and existing supply rails. Leave enough row capacity for a target density of 0.60. Required: the matching technology and cell LEFs, site and power-grid binding, plus any library or physical-cell files the binding references. This is ordinary placement, not timing-driven placement.",
   "files": [
     "params.json",
     "shift16_floorplan_pdn.def",
