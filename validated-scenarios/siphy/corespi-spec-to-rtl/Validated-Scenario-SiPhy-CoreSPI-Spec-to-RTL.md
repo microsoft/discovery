@@ -19,7 +19,7 @@ Set up this Validated Scenario: https://github.com/faranm-stack/discovery/blob/d
 Read the guide and follow its section 5 setup. Check whether this computer already has Podman or Docker, the four chip
 agents, the chip-report-gen skill and the three tool images. Tell me what you found and will reuse, and what you need
 to set up, then ask me once, as a Yes/No question, before using, installing, starting or building anything. Download the handbook into sources/ and
-verify its size and SHA-256. Do not run the design flow. When everything is ready, tell me to close this chat tab and
+verify it as the guide's section 5 describes. Do not run the design flow. When everything is ready, tell me to close this chat tab and
 reopen it from Sessions, then show the Step 2 prompt in its own text block and wait.
 ```
 
@@ -27,7 +27,8 @@ reopen it from Sessions, then show the Step 2 prompt in its own text block and w
 
 ```text
 Use the verified handbook at sources/CoreSPI_HB.pdf as the only specification source; don't use a product catalog or Bookshelf.
-If the handbook leaves a consequential behavior open, ask me once with a recommended option for each before writing RTL.
+If the handbook leaves consequential behaviors open, save them with your recommended option for each to a decisions file in the results folder,
+then ask me one short question (three lines at most, linking to that file) before writing RTL.
 
 First, use hardware-spec-dev agent to create the CoreSPI specification document.
 Next, create a specification markdown document in knowledge directory for the CORESPI_HB device.
@@ -108,7 +109,7 @@ No Bookshelf is used.
    - **Agents:** the four companions in `.github/agents/` and their sources in `discovery_catalog/<name>/`.
    - **Report skill:** `.github/skills/chip-report-gen/`.
    - **Images:** the three tags (`podman image inspect <tag>` or `docker image inspect <tag>`).
-   - **Handbook:** `sources/CoreSPI_HB.pdf` with the recorded size and SHA-256.
+   - **Handbook:** `sources/CoreSPI_HB.pdf`. It's verified when the first 502,147 bytes have the recorded SHA-256 and anything after them is only the app's "Made with AI" label (a small PDF metadata update containing `AI_Disclosure`). The Discovery app adds that label to files chat saves; don't remove it or download the handbook again because of it.
 2. **Show what you found, then ask once.** In plain language, list two groups:
    - **Already on this computer, will be used:** for example *"Podman is installed. I'll use it."* or *"Docker is installed and running. I'll use it."* Name each existing item, including agents or images from an earlier run.
    - **Needs to be set up:** only what's missing or not usable, with what it does. For example *"Podman, the free program that runs the chip tools"*, *"switch Podman to root mode so the tools can be limited to 2 CPUs and 4 GB (this restarts Podman and affects every project on this computer)"*, *"the four chip agents"*, *"three tool images (a few GB of downloads, about 10 minutes)"*, *"the CoreSPI handbook (0.5 MB)"*.
@@ -120,7 +121,7 @@ No Bookshelf is used.
    - **Agents:** use the [agent installer](https://github.com/microsoft/discovery/blob/4b0af02943d73676c08a2293cf8019732440bfee/skills/add-example-agents/SKILL.md), **Local Copilot** target, at revision `4b0af02943d73676c08a2293cf8019732440bfee`, for exactly `hardware-spec-dev`, `chip-rtl-design`, `chip-rtl-lint` and `chip-functional-verification`. It writes `discovery_catalog/<name>/` and `.github/agents/<name>.agent.md`. Don't overwrite existing companions without asking.
    - **Report skill:** copy `skills/chip-report-gen/` at the same revision into `.github/skills/chip-report-gen/`.
    - **Images:** build each missing image from its pinned build context (`discovery_catalog/<agent>/tools/<tool>`) with the engine found above; never rebuild a present image, and never push. Record build time separately.
-   - **Handbook:** download it from the URL in [sources](files/sources.json) into `sources/CoreSPI_HB.pdf` and check the size and SHA-256. On a mismatch, report **Blocked**; don't substitute another edition.
+   - **Handbook:** download it from the URL in [sources](files/sources.json) into `sources/CoreSPI_HB.pdf` and verify it as in step 1. On a mismatch, report **Blocked**; don't substitute another edition.
 4. **Recheck without running the flow:** each image runs with the agents' exact limits (`--rm --pull=never --read-only --network=none --cpus=2 --memory=4g --pids-limit=256`) and reports its tool version; the handbook hash matches; the four companions and the skill are present. Report the result as a short checklist.
 5. **Hand off:** say **Setup is ready**. Tell the user to close this chat tab and reopen the same chat from **Sessions** so the new agents load, then show the Step 2 prompt in its own text block and wait. If anything is blocked, name it and the next action instead.
 
@@ -143,7 +144,7 @@ If the RTL changes, repeat all checks on the final version. Report PASS only whe
 Save the RTL, testbench, waveform, and a short results summary, and provide links to them. Save all generated files—including RTL, testbench, logs, waveform, and results summaries—in a new folder named results/corespi-YYYYMMDD-HHMM/ (the current date and time) in this project, rather than under sessions/.
 ```
 
-**Open behavior:** this is a fresh project, so `knowledge/CORESPI_HB.md` is written new. Where the handbook leaves a consequential behavior open (for example a reset or error case), ask the user once, grouped, with a recommended option for each; record each answer in the contract as a labeled original decision. Don't silently adopt defaults.
+**Open behavior:** this is a fresh project, so `knowledge/CORESPI_HB.md` is written new. Where the handbook leaves a consequential behavior open (for example a reset or error case), ask the user once, grouped, with a recommended option for each; record each answer in the contract as a labeled original decision. Don't silently adopt defaults. Keep the question short: save the full list with recommendations to a decisions file in the run folder, then ask one question of three lines at most that links to it, with **Approve all recommendations** as the first choice. Long questions are hard to read and answer in the app's question box.
 
 **Matching output** — illustrative, from the owner's earlier reference run. Counts and paths differ between runs.
 
@@ -167,7 +168,7 @@ Report                  results/<run-id>/report.html
 
 | # | Criterion | Evidence needed |
 |---:|---|---|
-| 1 | Handbook verified | `sources/CoreSPI_HB.pdf` matches the recorded size and SHA-256. |
+| 1 | Handbook verified | `sources/CoreSPI_HB.pdf` passes the section 5 check: the first 502,147 bytes have the recorded SHA-256 and anything after them is only the app's "Made with AI" label (a small PDF metadata update containing `AI_Disclosure`). |
 | 2 | Agents ran in order | `hardware-spec-dev`, `chip-rtl-design`, `chip-rtl-lint`, `chip-functional-verification` each executed, in that order. |
 | 3 | Reference specification | Nonempty Markdown that cites HB0089 revision 6.0, labels vendor-defined vs original behavior, lists measurable acceptance criteria and open gaps; local links resolve. |
 | 4 | Implementation contract | `knowledge/CORESPI_HB.md` exists; open behaviors are recorded as labeled user decisions. |
@@ -197,6 +198,7 @@ Completion means a validated response, not first token. Record setup separately 
 - **Agents not found in Step 2:** the chat wasn't reopened after Step 1. Close the tab and reopen the same chat from **Sessions**; don't reinstall.
 - **Engine unavailable:** run `podman machine start` (or start Docker), then retry the step. Don't install a second engine.
 - **`crun: open memory.max ... No such file or directory`, or `controller cpu/pids is not available`:** Podman's machine is rootless and can't apply the agents' resource limits. Switch it to root mode (`podman machine stop`, `podman machine set --rootful`, `podman machine start`), rebuild the three images, and rerun Step 1. Don't remove the limits from the agents.
+- **"The handbook has changed" (about 0.5 KB larger):** the Discovery app added a "Made with AI" label to the end of the PDF. The content is unchanged and it passes the section 5 check; don't download it again.
 - **Image build fails:** keep the build log; check network access to the registries in the Dockerfiles. Don't switch to unpinned images.
 - **Lint fails (for example `always-comb`, `line-length`):** expected repair loop. Route diagnostics to `chip-rtl-design`, then rerun all checks on the new RTL. `always_comb` means the RTL is a SystemVerilog subset; tools need SystemVerilog mode.
 - **Report exits 2 with "VCD exceeds 1000000 value records":** rerender to a new file with an explicit `--max-changes` limit; don't drop transitions.

@@ -76,7 +76,7 @@ Set up this Validated Scenario: https://github.com/faranm-stack/discovery/blob/d
 Read the guide and follow its section 5 setup. Check whether this computer already has Podman or Docker, the four chip
 agents, the chip-report-gen skill and the three tool images. Tell me what you found and will reuse, and what you need
 to set up, then ask me once, as a Yes/No question, before using, installing, starting or building anything. Download the handbook into sources/ and
-verify its size and SHA-256. Do not run the design flow. When everything is ready, tell me to close this chat tab and
+verify it as the guide's section 5 describes. Do not run the design flow. When everything is ready, tell me to close this chat tab and
 reopen it from Sessions, then show the Step 2 prompt in its own text block and wait.
 ```
 
@@ -90,7 +90,8 @@ reopen it from Sessions, then show the Step 2 prompt in its own text block and w
 
 ```text
 Use the verified handbook at sources/CoreSPI_HB.pdf as the only specification source; don't use a product catalog or Bookshelf.
-If the handbook leaves a consequential behavior open, ask me once with a recommended option for each before writing RTL.
+If the handbook leaves consequential behaviors open, save them with your recommended option for each to a decisions file in the results folder,
+then ask me one short question (three lines at most, linking to that file) before writing RTL.
 
 First, use hardware-spec-dev agent to create the CoreSPI specification document.
 Next, create a specification markdown document in knowledge directory for the CORESPI_HB device.
