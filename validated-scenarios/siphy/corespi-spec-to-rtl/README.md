@@ -90,6 +90,7 @@ reopen it from Sessions, then show the Step 2 prompt in its own text block and w
 
 ```text
 Use the verified handbook at sources/CoreSPI_HB.pdf as the only specification source; don't use a product catalog or Bookshelf.
+Cover all three of the handbook's SPI protocols (Motorola modes 0-3, TI and NSC) in both master and slave roles; don't drop a protocol to simplify.
 If the handbook leaves consequential behaviors open, save them with your recommended option for each to a decisions file in the results folder,
 then ask me one short question (three lines at most, linking to that file) before writing RTL.
 

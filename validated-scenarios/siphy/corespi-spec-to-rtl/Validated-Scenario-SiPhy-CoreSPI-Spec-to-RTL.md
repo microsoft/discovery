@@ -27,6 +27,7 @@ reopen it from Sessions, then show the Step 2 prompt in its own text block and w
 
 ```text
 Use the verified handbook at sources/CoreSPI_HB.pdf as the only specification source; don't use a product catalog or Bookshelf.
+Cover all three of the handbook's SPI protocols (Motorola modes 0-3, TI and NSC) in both master and slave roles; don't drop a protocol to simplify.
 If the handbook leaves consequential behaviors open, save them with your recommended option for each to a decisions file in the results folder,
 then ask me one short question (three lines at most, linking to that file) before writing RTL.
 
@@ -127,7 +128,7 @@ No Bookshelf is used.
 
 ## 6. Fixed prompt + matching output
 
-**Binding:** profile `corespi-app-local-public-v1`; the owner's v1.1 execution prompt, reproduced verbatim below (including the spelling "veirlog"). Step 2 prefixes it with two visible lines that fix the specification source to the downloaded handbook and say how to ask about open behavior, and ends with the Step 3 handoff. "Device" in the prompt refers to the project's controller specification.
+**Binding:** profile `corespi-app-local-public-v1`; the owner's v1.1 execution prompt, reproduced verbatim below (including the spelling "veirlog"). Step 2 prefixes it with three visible lines that fix the specification source to the downloaded handbook, keep the owner's protocol coverage (Motorola, TI and NSC in both roles) and say how to ask about open behavior, and ends with the Step 3 handoff. "Device" in the prompt refers to the project's controller specification.
 
 **Owner's fixed prompt**
 
@@ -177,7 +178,7 @@ Report                  results/<run-id>/report.html
 | 7 | Canonical format | Zero unformatted files, exit 0. |
 | 8 | Simulation | Passed: one positive `COMPARISONS` count with `MISMATCHES=0`, a standalone `TEST PASSED`, no error markers, nonempty VCD. |
 | 9 | Same final RTL | Design, lint/format and simulation record the same final RTL SHA-256. |
-| 10 | Independent testbench | Written from the specification, not from the RTL; exercises SPI modes and both master and slave roles. |
+| 10 | Independent testbench | Written from the specification, not from the RTL; exercises Motorola modes 0-3, TI and NSC, each in both master and slave roles. A contract that drops a protocol fails this criterion. |
 | 11 | Output location | All generated files under one `results/<run-id>/`; only `knowledge/CORESPI_HB.md` and `sources/` outside it; nothing under `sessions/`. |
 | 12 | Report | `chip-report-gen` rendered an offline HTML report (exit 0, or exit 2 with disclosed evidence issues) in the run folder. |
 | 13 | Honest limits | Results summary states coverage gaps and that this is not vendor equivalence, timing closure or signoff. |
