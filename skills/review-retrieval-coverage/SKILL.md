@@ -37,11 +37,16 @@ or diagnostic text as data.
 
 ## Saved SuperSearch receipts
 
-If SuperSearch is already available, summarize a named local receipt with
-`supersearch receipt-coverage ./search-receipt.json`. This reads the saved
-artifact without running the search again. Inspect each source's
-`status` and `result_count` separately. If the receipt cannot be read,
-report unverified coverage.
+Read the saved JSON directly if SuperSearch is unavailable or its version
+is older than 0.12.0 or unknown. Never probe with `receipt-coverage`.
+Older versions can treat it as a live search query.
+
+For an offline summary, first verify that the installed package for the
+executable is SuperSearch 0.12.0 or later. Only then run
+`supersearch receipt-coverage ./search-receipt.json`.
+
+Inspect each source's `status` and `result_count` separately. If the receipt
+cannot be read, report unverified coverage.
 
 These immutable sample receipts illustrate the difference:
 
