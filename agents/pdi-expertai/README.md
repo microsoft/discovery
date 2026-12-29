@@ -190,10 +190,11 @@ The initial implementation focuses on breast cancer clinical research and levera
 - `find_similar_documents` ranks by design fields only and has no overall score; `compare_documents` provides an overall 0–1 score per similarity model.
 - Clinical Evidence Similarity is unavailable for draft protocols and for trials that have not reported results.
 - Structured searches use controlled vocabulary (e.g. phases, patient segments, mechanisms of action); a value not used in the data matches nothing rather than erroring.
+- For Medline publications, inclusion and exclusion criteria are LLM-derived from the abstract, not taken from a real eligibility section.
 - The tools are read-only.
-- The endpoint uses a static bearer token; OAuth will be supported in near future. The token is stored in a shared Foundry project connection, so there is no per-user sign-in.
+- The endpoint uses a static bearer token; OAuth will be supported in the near future. The token is stored in a shared Foundry project connection, so there is no per-user sign-in.
 - The MCP connection is not created by the catalog deployment; it must be set up manually in Foundry (see [Connecting the PDI MCP server](#connecting-the-pdi-mcp-server)).
-- The service is available Monday to Friday only (CET/CEST) and is switched off at weekends; see [Service availability](#service-availability).
+- The service is available Monday to Friday only (Eastern Time, ET) and is switched off on weekends; see [Service availability](#service-availability).
 - During data refreshes the server is in [maintenance mode](#maintenance-mode): tool calls return a maintenance error until the refresh ends.
 
 ## Disclaimer
@@ -219,8 +220,9 @@ The rest of the conversation is processed by the chat model deployment in your o
 
 ### How the data is handled
 
-- **Not stored or logged.** Tool-call arguments, including protocol drafts, are used only to run the query against the indexed PDI data and return the results. They are not saved or written to logs.
-- **No retention and no other use.** Because nothing is kept after the response is returned, the data is not used for any other purpose, such as analytics or model training, and there is nothing to delete afterwards.
+- **Not retained.** Tool-call arguments, including protocol drafts, are used to run the query against the indexed PDI data and return the results. They are not retained in identifiable form after the response is returned.
+- **No user-specific training.** The data you send is not used to train models specific to you or your organization.
+- **Aggregated, anonymized use.** As permitted by section 19.3 of the [Terms of service](https://pdi.expertcustomers.ai/terms), Expert.ai S.p.A. may use data in aggregated and anonymized form to improve the service and its models. You can opt out at any time by contacting CRN@expert.ai.
 - **Location.** Requests are processed in the United States (Azure East US region).
 
 Do not include confidential information in protocol drafts unless this is permitted by your organization and by the terms above.
