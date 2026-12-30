@@ -15,7 +15,7 @@ Use the same chat for all three steps and stay with **Discovery**; it calls the 
 ### Step 1: Set up and confirm the environment
 
 ```text
-Set up this Validated Scenario: https://github.com/faranm-stack/discovery/blob/docs/siphy-corespi-scenario/validated-scenarios/siphy/corespi-spec-to-rtl/Validated-Scenario-SiPhy-CoreSPI-Spec-to-RTL.md
+Set up this Validated Scenario: https://github.com/microsoft/discovery/blob/main/validated-scenarios/siphy/corespi-spec-to-rtl/Validated-Scenario-SiPhy-CoreSPI-Spec-to-RTL.md
 Read the guide and follow its section 5 setup. Check whether this computer already has Podman or Docker, the four chip
 agents, the chip-report-gen skill and the three tool images. Tell me what you found and will reuse, and what you need
 to set up, then ask me once, as a Yes/No question, before using, installing, starting or building anything. Download the handbook into sources/ and
