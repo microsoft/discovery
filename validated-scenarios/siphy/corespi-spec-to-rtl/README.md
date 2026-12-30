@@ -65,7 +65,7 @@ timing closure, formal proof or silicon signoff.
 
 Copy each prompt into the same chat, in order, and wait for each step to finish before sending the next. Don't stop a response while it's running; that can leave the chat stuck on **Cancelling…**.
 
-If a tool permission request appears, use the **▾ arrow** next to **Allow Once** and choose the **session** option. That applies only to this chat; chat still asks before installing anything.
+> **Tip: fewer approval clicks.** Discovery asks before chat runs a command or opens a link. To keep things moving, click the **▾ arrow** next to **Allow Once** and choose the **session** option whenever one appears. Each kind of action asks once, so expect a few at the start of each step and again after you reopen the chat. This applies only to this chat, and chat still asks you before it installs or changes anything.
 
 ### Step 1: Set up and confirm the environment
 
@@ -108,7 +108,7 @@ Save the RTL, testbench, waveform, and a short results summary, and provide link
 When finished, end with "Next: Step 3 - copy and send:" and the guide's Step 3 prompt in its own text block. Then wait.
 ```
 
-**What you'll see:** an **Allow once** box may appear again, because reopening the chat starts a new session. Use the **▾ arrow** and choose the **session** option, as in Step 1. Before writing RTL, chat saves its recommended design decisions to a file in the results folder and asks one short question; choose **Approve all recommendations** unless you want changes. Then chat calls the four agents in order. Design repairs and repeated simulations are normal; each is kept in the results folder. It finishes with PASS or the actual failure, links to the files, and the Step 3 prompt.
+**What you'll see:** a few approval boxes again, because reopening the chat starts a new session. Choose the **session** option, as in the tip above. Before writing RTL, chat saves its recommended design decisions to a file in the results folder and asks one short question; choose **Approve all recommendations** unless you want changes. Then chat calls the four agents in order. Design repairs and repeated simulations are normal; each is kept in the results folder. It finishes with PASS or the actual failure, links to the files, and the Step 3 prompt.
 
 ### Step 3: Check your results against the acceptance criteria
 
