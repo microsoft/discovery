@@ -155,7 +155,8 @@ and promotion criteria.
 
 **Update Registry** rebuilds from current `main` daily at 09:23 UTC, or when
 manually dispatched on `main`. Generated updates reach `main` through a separate
-reviewed registry PR, not automatic merging. Maintainers can dispatch it after
+reviewed registry PR, not automatic merging. Registry refresh commits must not
+skip CI: their PRs need the same required checks as other PRs. Maintainers can dispatch it after
 an urgent catalog change instead of waiting for the daily batch.
 
 The publication check ignores only generation timestamps and the starter-kit

@@ -672,6 +672,7 @@ def test_registry_refresh_uses_separate_push_and_pr_tokens():
     assert push["env"] == {"GH_TOKEN": "${{ secrets.GITHUB_TOKEN }}"}
     assert "gh auth setup-git" in push["run"]
     assert 'git push --set-upstream origin "$BRANCH"' in push["run"]
+    assert "[skip ci]" not in push["run"].lower(), "Registry PRs need pull_request checks"
     assert "gh pr create" not in push["run"]
     assert create_pr["env"] == {"GH_TOKEN": "${{ steps.app_token.outputs.token }}"}
     assert "gh pr create" in create_pr["run"]

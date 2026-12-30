@@ -211,7 +211,7 @@ jobs:
           fi
           # Join PARTS with ", "
           SUMMARY=$(IFS=', '; echo "${PARTS[*]}")
-          COMMIT_MSG="chore: update .auto-registry/ ($SUMMARY) [skip ci]"
+          COMMIT_MSG="chore: update .auto-registry/ ($SUMMARY)"
           git commit -m "$COMMIT_MSG"
 
           gh auth setup-git
