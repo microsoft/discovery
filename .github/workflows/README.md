@@ -167,10 +167,17 @@ until that PR is resolved and a later batch runs; automation does not rewrite
 reviewed content or create another PR. API, generation, and schema errors fail
 explicitly rather than being treated as an empty batch.
 
-The registry App installation must grant Contents-write and
-Pull-requests-write; the token step explicitly requests both. A 403 still needs
-an owner to verify the App installation's approved grants, not a bypass of
-human review.
+Only the trusted, main-only registry publishing job grants `GITHUB_TOKEN`
+Contents-write to push the new branch; its Pull-requests permission stays
+read-only. A separate App token with Contents-read and Pull-requests-write
+opens the PR. These scopes match the existing registry App installation; no
+installation change is required. PR validation workflows remain read-only,
+and registry PRs still require human review.
+
+For a 403 during the push, verify the publishing job's `GITHUB_TOKEN`
+permissions and repository/organization Actions policy. For a 422 during App
+token creation or a 403 opening the PR, verify the App's requested scopes
+against its approved installation grants, not a bypass of human review.
 
 ## Routine dependency maintenance
 
@@ -190,10 +197,16 @@ repository-wide dependency protection is separate from the catalog-scoped
 content scanners. Dependencies written only in Dockerfile `RUN pip install`
 commands are not pip manifests and are not discovered by these globs.
 
+Docker minor tag bumps for Python, Ubuntu, CUDA, PyTorch and R base images
+change the runtime or OS, such as Python 3.12 to 3.15, so they are ignored and
+left to agent owners; patch updates continue. FlowBlind's tool Dockerfiles are
+excluded because they must match attested package copies.
+
 Security-update PRs retain their separate groups and GitHub's separate limit.
-Monthly schedules, cooldowns, version-only `allow.update-types`, and routine
-PR limits do not delay security updates. Automatic rebasing remains enabled
-because disabling it would also affect security PRs. Existing PRs are not
+Monthly schedules, cooldowns, version-only `allow.update-types`,
+`update-types`-only `ignore` rules, and routine PR limits do not delay security
+updates. Automatic rebasing remains enabled because disabling it would also
+affect security PRs. Existing PRs are not
 automatically closed. Five routine open slots are not a monthly creation quota.
 
 See the [Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)

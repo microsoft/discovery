@@ -48,6 +48,7 @@ RUN mamba create -y -n molenv -c conda-forge \
       scipy \
       seaborn \
       sympy \
+      umap-learn=0.5.12 \
  && mamba clean -a -y
 
 # ---- Patch base conda env (Trivy scans all site-packages dirs) ----
@@ -82,8 +83,15 @@ ENV CONDA_PREFIX=/opt/conda/envs/molenv
 ENV PATH=/opt/conda/envs/molenv/bin:/opt/conda/bin:$PATH
 ENV PYTHONPATH=/app
 ENV PYTHONUNBUFFERED=1
+# Numba (used by umap-learn and pynndescent) caches compiled code next to the package by default.
+# Without a writable cache dir, `import umap` fails for non-root or read-only runtimes.
+ENV NUMBA_CACHE_DIR=/tmp/numba_cache
 
 # Create common mount points / working dirs (single layer)
 RUN mkdir -p /workdir
+
+# Fail the build if the pinned UMAP implementation cannot be imported.
+RUN python -c "import importlib.metadata as m, umap; assert m.version('umap-learn') == '0.5.12'" \
+ && rm -rf "$NUMBA_CACHE_DIR"
 
 CMD ["/bin/bash"]

@@ -1,6 +1,16 @@
 {
-  "inputs": "No input files needed. One fixed SMILES with two carbons and two oxygens; implicit hydrogens must not be counted as heavy atoms.",
-  "prompt": "Use count_atoms on OCCO and return the helper's two counts as a JSON array in their original order. Label their meanings in the answer. Do not embed a conformer, compute a score or modify the molecule.",
-  "expected": "The count_atoms pair is [4, 2]: four heavy atoms first, then two heteroatoms. Both counts refer to the same parsed input. The tuple is not a total-atom/hydrogen pair. The helper's error fallback [0, 0] does not satisfy this positive control.",
-  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values. Automatic answer check (case-insensitive regular expression): \\[\\s*4\\s*,\\s*2\\s*\\]"
+  "cases": [
+    {
+      "inputs": "No input files needed. One fixed SMILES with two carbons and two oxygens; implicit hydrogens must not be counted as heavy atoms.",
+      "prompt": "Use count_atoms on OCCO and return the helper's two counts as a JSON array in their original order. Label their meanings in the answer. Do not embed a conformer, compute a score or modify the molecule.",
+      "expected": "The count_atoms pair is [4, 2]: four heavy atoms first, then two heteroatoms. Both counts refer to the same parsed input. The tuple is not a total-atom/hydrogen pair. The helper's error fallback [0, 0] does not satisfy this positive control.",
+      "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values. Automatic answer check (case-insensitive regular expression): \\[\\s*4\\s*,\\s*2\\s*\\]"
+    },
+    {
+      "inputs": "No files. The six molecules are given inline as SMILES: aspirin CC(=O)Oc1ccccc1C(=O)O, ibuprofen CC(C)Cc1ccc(cc1)C(C)C(=O)O, caffeine Cn1cnc2c1c(=O)n(C)c(=O)n2C, benzene c1ccccc1, toluene Cc1ccccc1, phenol Oc1ccccc1. Deploy the MolToolkit agent with its MolToolkit tool image built from tools/mol-toolkit/Dockerfile.",
+      "prompt": "For aspirin CC(=O)Oc1ccccc1C(=O)O, ibuprofen CC(C)Cc1ccc(cc1)C(C)C(=O)O, caffeine Cn1cnc2c1c(=O)n(C)c(=O)n2C, benzene c1ccccc1, toluene Cc1ccccc1 and phenol Oc1ccccc1, compute 2048-bit Morgan fingerprints (radius 2) and the pairwise Tanimoto distance matrix (1 - similarity). Then compute a 2D UMAP embedding with the umap-learn package using umap.UMAP(n_components=2, metric='precomputed', n_neighbors=3, random_state=42) on that distance matrix. Report the installed umap-learn version and the 2D coordinates for each molecule. Do not substitute MDS, t-SNE or PCA.",
+      "expected": "The executed code imports umap and calls umap.UMAP with metric='precomputed'; the reported umap-learn version is 0.5.12; the result has exactly 6 rows (one per named molecule) with 2 finite numeric coordinates each. The run fails if umap cannot be imported, if any other embedding method (MDS, t-SNE, PCA) is used, or if fewer than 6 molecules are returned.",
+      "evidence": "Inspect the MolToolkit tool execution: the submitted Python script must contain 'import umap' and 'umap.UMAP(', and its output must print umap-learn 0.5.12 and a 6x2 coordinate table. Compare those values with the final answer, and confirm no ImportError or Numba caching error appears in the tool output."
+    }
+  ]
 }
