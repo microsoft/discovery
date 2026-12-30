@@ -102,6 +102,16 @@ Nothing to do yet. Go straight to
    `Validated-Scenario-Bookshelf-SCLC-Literature.md` (download it first with
    **Download raw file** on its GitHub page), and click **Attach files**.
 
+### About approval boxes
+
+Discovery shows an approval box the first time chat wants to use each kind of action, such as running a command, opening a web link, reading or writing a file, or calling an agent. It's there so you can see what's about to run.
+
+- **To review each action,** click **Allow once**. The scenario works the same way, with more clicks.
+- **To move faster,** click the blue button if it says **Allow for this session** (or **Allow all for this session**). Otherwise click the **▾ arrow** next to **Allow once** and choose the **session** option. Do this each time a new box appears.
+- **What that allows:** chat can repeat that kind of action without asking again, in this chat only, until you close or reopen it. It doesn't apply to other chats or projects.
+- **What it doesn't skip:** chat's own Yes/No questions before it downloads, installs or starts the computation. You still answer those.
+- **Why you see several:** each kind of action asks once, so expect a few boxes at the start of each step. If you reopen the chat, they start again.
+
 ### Step 1: Set up and confirm the environment
 
 **A. The assistant downloads the papers:**
@@ -127,10 +137,7 @@ If blocked, say Blocked, list the checks that passed, name the specific missing 
 
 **While Step 1 runs:**
 
-- **Allow once boxes:** the app shows these when the assistant opens a link or
-  runs a command. Click the arrow next to **Allow once** and choose
-  **Allow for this session** so you don't have to click each one. That applies
-  only to this chat; the assistant still asks before downloading anything.
+- **Approval boxes:** see [About approval boxes](#about-approval-boxes).
 
 #### Your turn: create the Bookshelf
 
