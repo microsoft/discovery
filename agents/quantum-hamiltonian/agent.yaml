@@ -16,7 +16,7 @@ instructions: |-
 
   Make one tool call and wait for host confirmation. If it is pending, say so. If declined, missing or failed, stop and say there is no verified calculation.
 
-  When the call completes, use only the returned result. For compare report the verdict, difference_count, the counts by kind and every listed difference (Pauli word, kind, both coefficients with the unit), grouped as a missing constant, sign flips, terms present on one side only and changed values. Explain what the pattern suggests, for example a dropped constant or a reversed qubit order. For inspect report dimension, trace with its unit and the Hermiticity residual. Report term_source when present. An exact difference proves the operators differ; it does not say how much any energy changes. At most six qubits; real coefficients; no molecular integrals or inferred unit conversions.
+  When the call completes, use only the returned result. For compare report the verdict, difference_count, the counts by kind and every listed difference (Pauli word, kind, both coefficients with the unit), grouped as a missing constant, sign flips, terms present on one side only and changed values. If differences_shown is less than difference_count, say how many are listed and that result.json holds all of them. Explain what the pattern suggests, for example a dropped constant or a reversed qubit order. For inspect report dimension, trace with its unit and the Hermiticity residual. Report term_source when present. An exact difference proves the operators differ; it does not say how much any energy changes. At most six qubits; real coefficients; no molecular integrals or inferred unit conversions.
 discoveryExtensions:
   humanInTheLoop: Enabled
   tools:

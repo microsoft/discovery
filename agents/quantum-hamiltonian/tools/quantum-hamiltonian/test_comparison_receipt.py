@@ -58,6 +58,29 @@ class CompactComparisonReceipt(unittest.TestCase):
                          [('IIIII', 'missing_on_right'), ('IIXXI', 'sign_flipped')])
         self.assertEqual(comparison['differences_shown'], 2)
 
+    def test_artifact_keeps_every_difference_when_summary_is_trimmed(self):
+        # 63 single-term mismatches: the chat summary may trim, result.json must not.
+        words = [a + b + c for a in 'IXYZ' for b in 'IXYZ' for c in 'IXYZ'][1:]
+        left = ' + '.join('1.0 [' + ' '.join(p + str(i) for i, p in enumerate(w) if p != 'I') + ']' for w in words)
+        payload = {'operation': 'hamiltonian', 'n_qubits': 3, 'energy_unit': 'eV', 'terms': left,
+                   'compare': {'energy_unit': 'eV', 'terms': '0.1 [X0] + 0.2 [X0]',
+                               'left_order': 'A,B,C', 'right_order': 'A,B,C'}}
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            (directory / 'request.json').write_text(json.dumps(payload), encoding='utf-8')
+            call = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('action.py')),
+                                   '--request', str(directory / 'request.json'), '--output', str(directory / 'out')],
+                                  capture_output=True, text=True, timeout=15, check=True)
+            detailed = json.loads((directory / 'out' / 'result.json').read_text(encoding='utf-8'))
+        receipt = json.loads(call.stdout)
+        self.assertLessEqual(len(call.stdout.strip()), 3000)
+        self.assertEqual(receipt['comparison']['difference_count'], 63)
+        self.assertLess(receipt['comparison']['differences_shown'], 63)
+        self.assertEqual(len(detailed['result']['comparison']['differences']), 63)
+        # 0.1 + 0.2 on the right equals the 0.3-free left only if decimals are exact: XII must be a changed value.
+        xii, = [d for d in detailed['result']['comparison']['differences'] if d['pauli'] == 'XII']
+        self.assertEqual(xii['right_coefficient_exact'], '3/10')
+
 
 if __name__ == '__main__':
     unittest.main()

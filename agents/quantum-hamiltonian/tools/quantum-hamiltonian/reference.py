@@ -110,7 +110,13 @@ def hamiltonian(request):
         matrix += coefficient * product
     return matrix
 
-MAX_LISTED_DIFFERENCES = 32
+def exact_decimal(value):
+    """Exact value of the decimal the user wrote, not its binary float approximation.
+
+    repr() gives the shortest decimal that round-trips to the same float, so 0.1
+    becomes 1/10 and 0.1 + 0.2 sums exactly to 3/10, the same as 0.3.
+    """
+    return Fraction(value) if type(value) is int else Fraction(repr(float(value)))
 
 def parse_order(order):
     """Accept a list of labels, or 'a,b,c' from typed transports; 'unknown' means not supplied."""
@@ -150,15 +156,17 @@ def compare_paulis(r, other):
         values = {}
         for term in terms:
             word = ''.join(term['pauli'][i] for i in indices)
-            values[word] = values.get(word, 0) + Fraction(term['coefficient'])
+            values[word] = values.get(word, 0) + exact_decimal(term['coefficient'])
         return values
     a = coefficients(r['terms'], range(n))
     b = coefficients(other['terms'], [right.index(label) for label in left])
     diffs = [word for word in sorted(a.keys() | b.keys()) if a.get(word, 0) != b.get(word, 0)]
     if not diffs:
         return {'verdict':'equal','order':left}
+    # Every difference is listed (at most 512 with 256 terms per side); the container's
+    # chat summary may trim this list, but result.json always keeps all of it.
     listed = []
-    for word in diffs[:MAX_LISTED_DIFFERENCES]:
+    for word in diffs:
         x, y = a.get(word, 0), b.get(word, 0)
         listed.append({'pauli': word, 'kind': difference_kind(x, y), 'left_coefficient': float(x),
                        'right_coefficient': float(y), 'left_coefficient_exact': str(x),
@@ -167,7 +175,6 @@ def compare_paulis(r, other):
     return {'verdict':'different','order':left,
             'witness':{k: first[k] for k in ('pauli','left_coefficient_exact','right_coefficient_exact')},
             'difference_count': len(diffs), 'differences': listed,
-            'differences_truncated': len(diffs) > MAX_LISTED_DIFFERENCES,
             'difference_counts_by_kind': {k: sum(difference_kind(a.get(w,0), b.get(w,0)) == k for w in diffs)
                                           for k in ('missing_on_right','missing_on_left','sign_flipped','value_changed')}}
 

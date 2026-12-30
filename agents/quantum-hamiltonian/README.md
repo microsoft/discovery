@@ -39,7 +39,7 @@ The tool returns `different` with two differences: the constant (-0.5 vs 0 hartr
 
 ## Known Limitations
 
-At most six qubits; real coefficients; no molecular integrals or inferred unit conversions. At most 256 terms per model. Comparisons are exact on the supplied coefficients; they show that operators differ, not how much an energy changes. The agent does not generate Hamiltonians from molecules; produce them with a chemistry package such as OpenFermion with PySCF.
+At most six qubits; real coefficients; no molecular integrals or inferred unit conversions. At most 256 terms per model. `result.json` lists every differing term; for very long lists the summary returned to the chat shows the first ones and says how many. Coefficients are compared exactly as the decimals written, so `0.1 [X0] + 0.2 [X0]` equals `0.3 [X0]`. Comparisons show that operators differ, not how much an energy changes. The agent does not generate Hamiltonians from molecules; produce them with a chemistry package such as OpenFermion with PySCF.
 
 ## Contributing
 
