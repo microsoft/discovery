@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "failure_count": 0,
+  "warning_count": 0,
+  "has_agents": true,
+  "has_markdown_only": false,
+  "has_dockerfile": true,
+  "has_code": true,
+  "has_1p": true,
+  "has_3p": false,
+  "has_images": false,
+  "image_files": [],
+  "failures": [],
+  "warnings": []
+}
