@@ -1,0 +1,6 @@
+{
+  "inputs": "Deploy this agent and its tool in a Discovery test project with public ClinicalTrials.gov access. Use the documented prerequisites and an empty input directory.",
+  "prompt": "Search ClinicalTrials.gov for glioblastoma studies. Report the total matched, the number of records returned on the first page, and the NCT number, title and recruitment status for the first three records. State how much of the result set you read.",
+  "expected": "Report the total and first-page count separately. Give the first three studies with their NCT numbers, titles and recruitment statuses when at least three are returned. Explicitly say that remaining matches or full records were not read if only a preview was used.",
+  "evidence": "Inspect the call_data_api final_results.json and data_api_response.json. Compare total_matched and records_returned with totalCount and the length of studies. Compare the three cited NCT numbers, titles and statuses with record_summaries and the corresponding study records."
+}
