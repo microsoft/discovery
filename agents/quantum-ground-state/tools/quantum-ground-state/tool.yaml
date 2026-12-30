@@ -1,0 +1,59 @@
+name: quantumGroundState
+description: Exact lowest eigenvalues of a small qubit Hamiltonian, optionally in a fixed electron sector, with degeneracy, gap and a check of a candidate energy.
+version: 0.1.0
+category: Quantum Computing
+license: MIT
+infra:
+- name: worker
+  infra_type: container
+  image:
+    acr: '{name}.azurecr.io/quantum-ground-state:0.1.0'
+  compute:
+    min_resources:
+      cpu: 1
+      ram: 2Gi
+      storage: 4Gi
+      gpu: 0
+    max_resources:
+      cpu: 1
+      ram: 2Gi
+      storage: 4Gi
+      gpu: 0
+actions:
+- name: solve
+  description: Diagonalize the Hamiltonian exactly and report the ground energy, degeneracy, gap, residual, dominant basis states and, if given, the error of a candidate energy.
+  infra_node: worker
+  input_schema:
+    type: object
+    properties:
+      n_qubits:
+        type: string
+        enum: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+        description: Number of qubits, 1 to 10.
+      energy_unit:
+        type: string
+        enum: [hartree, eV, dimensionless, rad/s]
+        description: Unit of the coefficients as stated by the user. Never convert.
+      terms_text:
+        type: string
+        pattern: '^[-+0-9.eEj()\[\] XYZ]{1,60000}$'
+        maxLength: 60000
+        description: The Hamiltonian as ONE line of OpenFermion/HamLib text, for example '-0.5 [] + 0.25 [Z0 Z1] + 0.1 [X0 X1]'. Index 0 is the leftmost qubit. Copy the user's terms verbatim; replace line breaks with single spaces.
+      electrons:
+        type: string
+        pattern: '^(any|[0-9],[0-9])$'
+        description: "'any' for the lowest state of any particle number, or 'n_alpha,n_beta' (for example '1,1') to restrict to that electron sector under the Jordan-Wigner layout alpha0, beta0, alpha1, beta1, ..."
+      candidate_energy:
+        type: string
+        pattern: '^(none|-?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?)$'
+        description: "An energy to check against the exact result (for example a VQE or Hartree-Fock value) in the same unit, or 'none'."
+    required: [n_qubits, energy_unit, terms_text, electrons, candidate_energy]
+  inline_files:
+  - mount_path: /input/solve.json
+    content: '{ "operation": "ground_state", "n_qubits": "{{n_qubits}}", "energy_unit": "{{energy_unit}}", "terms_text": "{{terms_text}}", "electrons": "{{electrons}}", "candidate_energy": "{{candidate_energy}}" }'
+  command: --request /input/solve.json --output /output
+  output_mount_configurations:
+  - mount_path: /output
+    output_name: solveResult
+    output_description: result.json with ground energy, lowest energies, degeneracy, gap, residual, sector diagnostics and candidate error, or a structured failure.
+    auto_promote: false
