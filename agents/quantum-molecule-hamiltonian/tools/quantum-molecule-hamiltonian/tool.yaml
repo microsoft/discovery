@@ -1,0 +1,67 @@
+name: quantumMolHamiltonian
+description: Build a verified qubit Hamiltonian for a small molecule from geometry, basis and active space.
+version: 0.1.0
+category: Quantum Computing
+license: MIT
+infra:
+- name: worker
+  infra_type: container
+  image:
+    acr: '{name}.azurecr.io/quantum-molecule-hamiltonian:0.1.0'
+  compute:
+    min_resources:
+      cpu: 1
+      ram: 2Gi
+      storage: 4Gi
+      gpu: 0
+    max_resources:
+      cpu: 1
+      ram: 2Gi
+      storage: 4Gi
+      gpu: 0
+actions:
+- name: build
+  description: Run RHF/ROHF and CASCI with PySCF, map the active-space Hamiltonian to qubits with OpenFermion, and verify the qubit operator reproduces the CASCI energy exactly.
+  infra_node: worker
+  input_schema:
+    type: object
+    properties:
+      geometry:
+        type: string
+        pattern: '^[A-Z][a-z]?( +-?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?){3}( *; *[A-Z][a-z]?( +-?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?){3}){0,19}$'
+        maxLength: 2000
+        description: Cartesian coordinates in angstrom as 'Symbol x y z' entries separated by semicolons, for example 'H 0 0 0; H 0 0 0.7414'. Use the user's geometry; never invent one.
+      basis:
+        type: string
+        enum: [sto-3g, 6-31g, cc-pvdz]
+        description: Gaussian basis set.
+      charge:
+        type: string
+        enum: ['-2', '-1', '0', '1', '2']
+        description: Total molecular charge.
+      multiplicity:
+        type: string
+        enum: ['1', '2', '3', '4', '5']
+        description: Spin multiplicity 2S+1 (1 singlet, 2 doublet, 3 triplet). The tool builds the high-spin Ms = S sector.
+      active_electrons:
+        type: string
+        pattern: '^(all|[0-9]{1,2})$'
+        description: Active electrons, or 'all'. The remaining electrons occupy frozen core orbitals.
+      active_orbitals:
+        type: string
+        pattern: '^(all|[1-6])$'
+        description: Active spatial orbitals (1 to 6, two qubits each), or 'all' for small molecules. Selected by orbital energy directly above the frozen core.
+      mapping:
+        type: string
+        enum: [jordan_wigner, bravyi_kitaev]
+        description: Fermion-to-qubit mapping.
+    required: [geometry, basis, charge, multiplicity, active_electrons, active_orbitals, mapping]
+  inline_files:
+  - mount_path: /input/build.json
+    content: '{ "operation": "build", "geometry": "{{geometry}}", "basis": "{{basis}}", "charge": "{{charge}}", "multiplicity": "{{multiplicity}}", "active_electrons": "{{active_electrons}}", "active_orbitals": "{{active_orbitals}}", "mapping": "{{mapping}}" }'
+  command: --request /input/build.json --output /output
+  output_mount_configurations:
+  - mount_path: /output
+    output_name: buildResult
+    output_description: result.json (energies, self-check, conventions), hamiltonian.txt (one-line OpenFermion/HamLib text) and FCIDUMP (active-space integrals), or a structured failure.
+    auto_promote: false

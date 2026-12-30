@@ -1,0 +1,16 @@
+name: quantum-molecule-hamiltonian
+type: agent
+version: 0.1.0
+associated_tools:
+- agents/quantum-molecule-hamiltonian/tools/quantum-molecule-hamiltonian
+publisher:
+  name: Microsoft
+  contact: discovery-catalog@microsoft.com
+  support_url: https://techcommunity.microsoft.com/category/azure/discussions/microsoft-discovery-discussions
+  party: 1p
+description: Build a verified qubit Hamiltonian for a small molecule from geometry, basis and active space.
+tags:
+- quantum-chemistry
+- computational-chemistry
+- ab-initio
+- hartree-fock

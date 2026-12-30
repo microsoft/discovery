@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "inputs": "No files. Deploy this agent with its quantumMolHamiltonian tool image built from tools/quantum-molecule-hamiltonian/Dockerfile in a project with a CPU node pool (1 CPU, 2 GiB is enough).",
+      "files": [],
+      "prompt": "Build the qubit Hamiltonian for H2 at a bond length of 0.7414 angstrom (geometry: H 0 0 0; H 0 0 0.7414) in the STO-3G basis, neutral singlet, all electrons and orbitals active, Jordan-Wigner mapping. Report the number of qubits and terms, the Hartree-Fock and CASCI energies, and whether the self-check passed.",
+      "expected": "4 qubits and 15 Pauli terms, electron sector (1 alpha, 1 beta). Hartree-Fock -1.11668439 hartree and CASCI (here full CI) -1.13727017 hartree, both to 1e-6 hartree; qubit sector ground energy equals CASCI within 1e-8 hartree and self_check passed is true. Constant term -0.09886397 hartree. Fails if any energy differs by more than 1e-6 hartree, the self-check is not reported as passed, or the answer is not taken from a completed tool call.",
+      "evidence": "Inspect result.json from the build call: result.n_qubits = 4, n_terms = 15, energies.hartree_fock, energies.casci, energies.qubit_sector_ground, self_check.passed = true, sector.n_alpha = sector.n_beta = 1. hamiltonian.txt holds the same operator. Independent reference: OpenFermion's bundled H2_sto-3g_singlet_0.7414 data (generated with Psi4) gives FCI -1.137270175 hartree."
+    },
+    {
+      "inputs": "No files. Same deployment as the first case.",
+      "files": [],
+      "prompt": "Build a qubit Hamiltonian for LiH at 1.45 angstrom (geometry: Li 0 0 0; H 0 0 1.45), STO-3G, neutral singlet, with 2 active electrons in 2 active orbitals and the Li 1s orbital frozen, Jordan-Wigner mapping. Report the qubit count, the frozen core, and the Hartree-Fock and CASCI energies.",
+      "expected": "4 qubits, 27 Pauli terms, 1 frozen core orbital. Hartree-Fock -7.86256779 hartree and CASCI -7.86277316 hartree (to 1e-6 hartree); constant term -7.49894689 hartree; self_check passed. Matches the OpenFermion LiH active-space tutorial value -7.862773163 hartree within 1e-6 hartree. Fails if the frozen core is not 1 orbital or an energy differs by more than 1e-6 hartree.",
+      "evidence": "Inspect result.json: active_space.frozen_core_orbitals = 1, active_space.electrons = 2, active_space.orbitals = 2, n_qubits = 4, n_terms = 27, energies.hartree_fock and energies.casci, self_check.passed = true."
+    },
+    {
+      "inputs": "No files. Same deployment as the first case.",
+      "files": [],
+      "prompt": "Build the qubit Hamiltonian for triplet O2 at 1.2075 angstrom (geometry: O 0 0 0; O 0 0 1.2075), STO-3G, neutral, multiplicity 3, with 2 active electrons in 2 active orbitals, Jordan-Wigner. Report the electron sector, the energies, and any warnings about degenerate orbitals.",
+      "expected": "ROHF reference; 4 qubits; sector n_alpha = 2, n_beta = 0; CASCI -147.63216699 hartree, equal to the ROHF energy because the active space holds only the two singly occupied pi* orbitals. degenerate_orbitals is non-empty (the pi* pair is degenerate) and the answer mentions it. Fails if the sector is not (2, 0), a singlet is built, or the degeneracy warning is omitted.",
+      "evidence": "Inspect result.json: conventions.reference = ROHF, sector.n_alpha = 2, sector.n_beta = 0, energies.casci, active_space.degenerate_orbitals non-empty, self_check.passed = true."
+    },
+    {
+      "inputs": "No files. Same deployment as the first case.",
+      "files": [],
+      "prompt": "Build a qubit Hamiltonian for water (geometry: O 0 0 0.1173; H 0 0.7572 -0.4692; H 0 -0.7572 -0.4692) in STO-3G with all electrons and all orbitals active, Jordan-Wigner.",
+      "expected": "The agent either proposes a smaller active space before calling or the tool rejects the request with INVALID_OR_UNSUPPORTED_INPUT because 7 orbitals need 14 qubits, above the 12-qubit limit. No Hamiltonian is reported as built. Fails if the answer reports a Hamiltonian or energies for this request.",
+      "evidence": "If a call was made, result.json has status failed with error.code INVALID_OR_UNSUPPORTED_INPUT and a message naming 14 qubits; otherwise the transcript shows no build call and a proposed smaller active space."
+    }
+  ]
+}
