@@ -48,7 +48,7 @@ timing closure, formal proof or silicon signoff.
 | Stage | Time |
 |---|---|
 | 1. Set up | Total not timed. In one run with Podman already installed, the longest image build took about 8 minutes. Installing Podman adds time; later runs reuse the images. |
-| 2. Run the experiment | Not measured for this guide. An earlier version of the workflow took about 54 minutes with prebuilt images. |
+| 2. Run the experiment | About 3 hours in one run, including answering the design-decisions question and an automatic bug fix. |
 | 3. Verify the results | Not measured. |
 
 ## What's in the files
@@ -65,7 +65,15 @@ timing closure, formal proof or silicon signoff.
 
 Copy each prompt into the same chat, in order, and wait for each step to finish before sending the next. Don't stop a response while it's running; that can leave the chat stuck on **Cancelling…**.
 
-> **Tip: fewer approval clicks.** Discovery asks before chat runs a command or opens a link. To keep things moving, click the **▾ arrow** next to **Allow Once** and choose the **session** option whenever one appears. Each kind of action asks once, so expect a few at the start of each step and again after you reopen the chat. This applies only to this chat, and chat still asks you before it installs or changes anything.
+### About approval boxes
+
+Discovery shows an approval box the first time chat wants to use each kind of action, such as running a command, opening a web link, reading or writing a file, or calling an agent. It's there so you can see what's about to run.
+
+- **To review each action,** click **Allow once**. The scenario works the same way, with more clicks.
+- **To move faster,** click the blue button if it says **Allow for this session** (or **Allow all for this session**). Otherwise click the **▾ arrow** next to **Allow once** and choose the **session** option. Do this each time a new box appears.
+- **What that allows:** chat can repeat that kind of action without asking again, in this chat only, until you close or reopen it. It doesn't apply to other chats or projects.
+- **What it doesn't skip:** chat's own Yes/No questions before it downloads, installs or starts the computation. You still answer those.
+- **Why you see several:** each kind of action asks once, so expect a few boxes at the start of each step. If you reopen the chat, they start again.
 
 ### Step 1: Set up and confirm the environment
 
@@ -108,7 +116,7 @@ Save the RTL, testbench, waveform, and a short results summary, and provide link
 When finished, end with "Next: Step 3 - copy and send:" and the guide's Step 3 prompt in its own text block. Then wait.
 ```
 
-**What you'll see:** a few approval boxes again, because reopening the chat starts a new session. Choose the **session** option, as in the tip above. Before writing RTL, chat saves its recommended design decisions to a file in the results folder and asks one short question; choose **Approve all recommendations** unless you want changes. Then chat calls the four agents in order. Design repairs and repeated simulations are normal; each is kept in the results folder. It finishes with PASS or the actual failure, links to the files, and the Step 3 prompt.
+**What you'll see:** a few approval boxes again, because reopening the chat starts a new session. See [About approval boxes](#about-approval-boxes). Before writing RTL, chat saves its recommended design decisions to a file in the results folder and asks one short question; choose **Approve all recommendations** unless you want changes. Then chat calls the four agents in order. Design repairs and repeated simulations are normal; each is kept in the results folder. It finishes with PASS or the actual failure, links to the files, and the Step 3 prompt.
 
 ### Step 3: Check your results against the acceptance criteria
 
@@ -136,4 +144,4 @@ Finish with "Verification complete" and a one-sentence verdict.
 ## Status and next steps
 
 - **Inputs checked:** the handbook link was rechecked on 2026-12-17 and matched the recorded size and SHA-256.
-- **Validation pending:** this guide hasn't had a fresh end-to-end run yet. The owner's earlier reference run passed all four checks (39,753 simulation comparisons, zero mismatches) using the Microchip Catalog and an existing specification, which this public version replaces with the handbook download.
+- **Validated once:** a fresh run on 2026-12-29 passed design checks, lint, formatting and simulation on the same final RTL (29,211 comparisons, zero mismatches), covering Motorola modes 0-3, TI and NSC in both roles. The owner's earlier reference run used the Microchip Catalog and an existing specification; this public version replaces those with the handbook download.

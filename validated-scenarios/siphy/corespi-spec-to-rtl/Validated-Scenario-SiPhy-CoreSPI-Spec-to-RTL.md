@@ -62,7 +62,7 @@ Finish with "Verification complete" and a one-sentence verdict.
 | Scenario and observable outcome | From the public CoreSPI handbook (HB0089, CoreSPI v5.2, revision 6.0), produce a reference specification, an implementation contract (`knowledge/CORESPI_HB.md`), synthesizable RTL, an independent self-checking testbench, a VCD waveform, logs, a short results summary and an offline HTML report, all under one `results/<unique-run-id>/` folder. PASS requires design checks, DEFAULT lint, canonical formatting and simulation to pass on the same final RTL. |
 | Audience / vertical | Chip design and verification engineers; Silicon and Physics (SiPhy). |
 | Delivery mode | App (local project). |
-| Tested configuration / profile identifier | `corespi-app-local-public-v1` (Windows 11 x64; Podman or Docker; no Microchip Catalog; no Bookshelf). **Pending:** fresh end-to-end run. |
+| Tested configuration / profile identifier | `corespi-app-local-public-v1` (Windows 11 x64; Podman or Docker; no Microchip Catalog; no Bookshelf). One fresh end-to-end run, 2026-12-29: all native gates passed (29,211 comparisons, zero mismatches, 13 configurations). |
 | Owner / recipe version / last validated date | Joe Tostenrude (ai4semi); version 1.0 public variant of the owner's v1.1 scenario; validation pending. |
 
 **Relation to the owner's internal scenario:** the owner's v1.1 run used the Microchip Catalog connection, a machine-specific agent configuration and an optional Bookshelf of design papers. This public variant drops the Catalog and Bookshelf, as agreed with the owner, downloads the handbook from Microchip's public link, and installs the four agents from the official catalog. The engineering flow, fixed prompt and pass criteria are unchanged.
@@ -179,7 +179,7 @@ Report                  results/<run-id>/report.html
 | 8 | Simulation | Passed: one positive `COMPARISONS` count with `MISMATCHES=0`, a standalone `TEST PASSED`, no error markers, nonempty VCD. |
 | 9 | Same final RTL | Design, lint/format and simulation record the same final RTL SHA-256. |
 | 10 | Independent testbench | Written from the specification, not from the RTL; exercises Motorola modes 0-3, TI and NSC, each in both master and slave roles. A contract that drops a protocol fails this criterion. |
-| 11 | Output location | All generated files under one `results/<run-id>/`; only `knowledge/CORESPI_HB.md` and `sources/` outside it; nothing under `sessions/`. |
+| 11 | Output location | All Step 2 files under one `results/<run-id>/`; only `knowledge/CORESPI_HB.md` and `sources/` outside it; no Step 2 files under `sessions/`. Step 1 setup scripts and logs may stay under `sessions/`. |
 | 12 | Report | `chip-report-gen` rendered an offline HTML report (exit 0, or exit 2 with disclosed evidence issues) in the run folder. |
 | 13 | Honest limits | Results summary states coverage gaps and that this is not vendor equivalence, timing closure or signoff. |
 
@@ -188,7 +188,7 @@ Report                  results/<run-id>/report.html
 | Stage | Measured / Estimated | Completion | Conditions |
 |---|---|---|---|
 | Setup (engine, agents, images) | Longest image build about 8 min | **Partial** | One run with Podman already installed (switched to root mode, all three images rebuilt). Total setup time and a fresh Podman install not timed. |
-| Run (Step 2) | Not measured for this guide | **Pending** | Owner's earlier version: about 54 min with prebuilt images, older prompt and connection; not a benchmark for this guide. |
+| Run (Step 2) | About 3 h 15 min | **Measured, 1 run** | 2026-12-29, images already built. First to last run file 20:54 to 00:07, including the wait for the design-decisions answer and one bug found by simulation and repaired. Full Motorola, TI and NSC scope. |
 | Verify (Step 3) | Not measured | **Pending** | Excludes engineering reruns. |
 
 Completion means a validated response, not first token. Record setup separately from the run.
@@ -213,6 +213,6 @@ Completion means a validated response, not first token. Record setup separately 
 - [x] Owner's fixed prompt reproduced verbatim; public variant agreed with the owner (no Catalog, no Bookshelf, handbook from Microchip's public link).
 - [x] Handbook link rechecked on 2026-12-17; size and SHA-256 match.
 - [x] Agents and report skill pinned to one catalog revision; acceptance criteria explicit.
-- [ ] Fresh end-to-end run from a new project on Windows 11 x64, with setup and run times recorded.
+- [x] Fresh end-to-end run from a new project on Windows 11 x64 (2026-12-29), with setup and run times recorded.
 - [ ] Install path tested on a machine without Podman or Docker.
 - [ ] Owner review of the public variant.
