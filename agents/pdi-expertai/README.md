@@ -220,9 +220,8 @@ The rest of the conversation is processed by the chat model deployment in your o
 
 ### How the data is handled
 
-- **Not retained.** Tool-call arguments, including protocol drafts, are used to run the query against the indexed PDI data and return the results. They are not retained in identifiable form after the response is returned.
-- **No user-specific training.** The data you send is not used to train models specific to you or your organization.
-- **Aggregated, anonymized use.** As permitted by section 19.3 of the [Terms of service](https://pdi.expertcustomers.ai/terms), Expert.ai S.p.A. may use data in aggregated and anonymized form to improve the service and its models. You can opt out at any time by contacting CRN@expert.ai.
+- **Not stored or logged.** Tool-call arguments, including protocol drafts, are used only to run the query against the indexed PDI data and return the results. They are not saved or written to logs.
+- **No retention and limited use.** Because nothing is kept after the response is returned, the data is not used for any other purpose, including user specific training, except that aggregated and anonymized data derived from tool call arguments may be used to improve the PDI service and Expert.ai's AI models, in line with the applicable terms of service and subject to the customer's right to opt out.
 - **Location.** Requests are processed in the United States (Azure East US region).
 
 Do not include confidential information in protocol drafts unless this is permitted by your organization and by the terms above.
