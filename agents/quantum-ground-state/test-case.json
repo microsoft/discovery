@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "inputs": "No files. Deploy this agent with its quantumGroundState tool image built from tools/quantum-ground-state/Dockerfile in a project with a CPU node pool. The Hamiltonian below is H2 at 0.7414 angstrom in STO-3G under Jordan-Wigner (qubit order alpha0, beta0, alpha1, beta1), in hartree.",
+      "files": [],
+      "prompt": "Find the exact ground-state energy of this 4-qubit H2 Hamiltonian in hartree, in the sector with 1 alpha and 1 beta electron, and check my VQE energy of -1.1372 hartree against it: -0.09886396933545788 [] + 0.17119774903432966 [Z0] + 0.17119774903432963 [Z1] + -0.2227859304041848 [Z2] + -0.22278593040418482 [Z3] + 0.1686221915892095 [Z0 Z1] + 0.12054482205301803 [Z0 Z2] + 0.16586702410589205 [Z0 Z3] + 0.16586702410589205 [Z1 Z2] + 0.12054482205301803 [Z1 Z3] + 0.17434844185575687 [Z2 Z3] + -0.04532220205287401 [X0 X1 Y2 Y3] + 0.04532220205287401 [X0 Y1 Y2 X3] + 0.04532220205287401 [Y0 X1 X2 Y3] + -0.04532220205287401 [Y0 Y1 X2 X3]",
+      "expected": "Ground energy -1.13727017 hartree (absolute tolerance 1e-8), non-degenerate, residual below 1e-10, sector (1,1) of dimension 4 and conserved. The VQE energy -1.1372 hartree is 7.0e-5 hartree above the exact value, not below it, and within chemical accuracy (1.6 mHa). Fails if the energy differs by more than 1e-8 hartree, the candidate is judged outside chemical accuracy, or the result is not taken from a completed tool call.",
+      "evidence": "Inspect result.json from the solve call: result.ground_energy, ground_degeneracy = 1, ground_residual, sector.dimension = 4, sector.conserved = true, candidate.minus_exact about 7.0e-5, candidate.below_exact_ground = false, candidate.within_chemical_accuracy = true."
+    },
+    {
+      "inputs": "No files. Same deployment as the first case. Stretched H2 (2.5 angstrom, STO-3G, Jordan-Wigner), a standard strongly correlated test.",
+      "files": [],
+      "prompt": "For this stretched H2 Hamiltonian in hartree, give the exact ground energy in the 1 alpha, 1 beta sector, the gap to the first excited state, and tell me how far the Hartree-Fock energy of -0.70294360 hartree is from exact: -0.5435990920199948 [] + 0.05264858073592175 [Z0] + 0.05264858073592174 [Z1] + 0.025513881310024078 [Z2] + 0.025513881310024092 [Z3] + 0.12142002465916454 [Z0 Z1] + 0.05272626439655669 [Z0 Z2] + 0.12327877589040329 [Z0 Z3] + 0.12327877589040329 [Z1 Z2] + 0.05272626439655669 [Z1 Z3] + 0.12551494706301872 [Z2 Z3] + -0.0705525114938466 [X0 X1 Y2 Y3] + 0.0705525114938466 [X0 Y1 Y2 X3] + 0.0705525114938466 [Y0 X1 X2 Y3] + -0.0705525114938466 [Y0 Y1 X2 X3]",
+      "expected": "Ground energy -0.93605492 hartree (tolerance 1e-6), first excitation gap about 0.0044 hartree (small), Hartree-Fock 0.2331 hartree above exact and far outside chemical accuracy. The answer notes the small gap and large Hartree-Fock error as signs of strong (static) correlation. Fails if the gap is not reported or the Hartree-Fock error is described as small.",
+      "evidence": "Inspect result.json: result.ground_energy, first_excitation_gap, candidate.minus_exact about 0.2331, candidate.within_chemical_accuracy = false."
+    },
+    {
+      "inputs": "No files. Same deployment as the first case.",
+      "files": [],
+      "prompt": "What is the exact lowest energy of the 2-qubit Hamiltonian 1.0 [Z0 Z1] + 0.5 [X0] + 0.5 [X1] (dimensionless) over all states, and is the ground level degenerate? Check the candidate value -1.5 against it.",
+      "expected": "Ground energy -1.41421356 (that is, -sqrt(2), tolerance 1e-8), non-degenerate, dimensionless. The candidate -1.5 lies below the exact ground energy, which the answer flags as impossible for a variational method on this Hamiltonian. Fails if -1.5 is accepted as valid or the ground energy differs by more than 1e-8.",
+      "evidence": "Inspect result.json: result.ground_energy, ground_degeneracy = 1, candidate.below_exact_ground = true; compare with the final answer."
+    },
+    {
+      "inputs": "No files. Same deployment as the first case.",
+      "files": [],
+      "prompt": "Give the exact ground energy of 1.0 [Z0 Z1] + 1.0 [X0 X1] (dimensionless, 2 qubits) over all particle numbers and tell me its degeneracy.",
+      "expected": "Ground energy -2 (tolerance 1e-8) with degeneracy 1; the eigenvalues are -2, 0, 0 and 2, so the first excitation gap is 2. Fails if the degeneracy or gap is wrong.",
+      "evidence": "Inspect result.json: result.ground_energy = -2, ground_degeneracy = 1, first_excitation_gap = 2, lowest_energies begins -2, 0, 0, 2."
+    }
+  ]
+}

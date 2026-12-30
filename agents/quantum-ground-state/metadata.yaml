@@ -1,0 +1,14 @@
+name: quantum-ground-state
+type: agent
+version: 0.1.0
+associated_tools:
+- agents/quantum-ground-state/tools/quantum-ground-state
+publisher:
+  name: Microsoft
+  contact: discovery-catalog@microsoft.com
+  support_url: https://techcommunity.microsoft.com/category/azure/discussions/microsoft-discovery-discussions
+  party: 1p
+description: Exact ground-state reference for small qubit Hamiltonians, in a chosen electron sector, with degeneracy, gap and candidate-energy checks.
+tags:
+- quantum-chemistry
+- computational-chemistry
