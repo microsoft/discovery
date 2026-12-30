@@ -95,6 +95,7 @@ The MolToolkit agent provides:
 | "Evaluate drug-likeness for these SMILES using Lipinski, Veber, and QED" | Multi-criteria drug-likeness assessment |
 | "Enumerate all stereoisomers of this molecule" | Stereo enumeration |
 | "Run substructure search for a benzene ring across these compounds" | Batch substructure matching |
+| "For aspirin CC(=O)Oc1ccccc1C(=O)O, ibuprofen CC(C)Cc1ccc(cc1)C(C)C(=O)O, caffeine Cn1cnc2c1c(=O)n(C)c(=O)n2C, benzene c1ccccc1, toluene Cc1ccccc1 and phenol Oc1ccccc1, compute 2048-bit Morgan fingerprints (radius 2) and the pairwise Tanimoto distance matrix (1 - similarity). Then compute a 2D UMAP embedding with the umap-learn package using umap.UMAP(n_components=2, metric='precomputed', n_neighbors=3, random_state=42) on that distance matrix. Report the installed umap-learn version and the 2D coordinates for each molecule. Do not substitute MDS, t-SNE or PCA." | 2D UMAP embedding from a precomputed Tanimoto distance matrix |
 
 ## Architecture
 

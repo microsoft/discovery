@@ -1,6 +1,6 @@
 {
-  "version": "1.11.99",
-  "vsixPath": "vsix/DiscoveryToolbox-v1.11.99.vsix",
-  "sha256": "4a11f9f1d26d55567d39ca7a6919f4029df38b6d0a5540e582f8d3f255fb082a",
-  "publishedAt": "2026-12-02T00:15:50.416Z"
+  "version": "1.12.62",
+  "vsixPath": "vsix/DiscoveryToolbox-v1.12.62.vsix",
+  "sha256": "2da4e798a728201f19e756d4646fd81977704fc6821787d02b0b6881e498cc14",
+  "publishedAt": "2026-12-18T16:53:24.745Z"
 }
