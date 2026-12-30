@@ -520,5 +520,5 @@ MIT AND BSD-3-Clause summary is not an exhaustive image-license inventory.
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Lint this thermal case bundle exactly as written: {"name":"plate-note"}. Report whether it can be used as supplied. Do not fill in omitted data, prepare a run, confirm assumptions or solve anything.
+Call your thermal tool's lint action once on this case bundle exactly as written: {"name":"plate-note"}. Report whether it can be used as supplied. Do not fill in omitted data, prepare a run, confirm assumptions or solve anything.
 ```

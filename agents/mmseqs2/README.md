@@ -71,5 +71,5 @@ See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's 
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Check whether cluster accepts a directory whose only input is alignments.sam. Use the supplied directory unchanged. Report the input diagnostic; do not extract reads, build a database, cluster or search other records.
+Make exactly one call to your own tool with this input and report the tool's own diagnostic; do not answer from documentation or inspect the file instead. Check whether cluster accepts a directory whose only input is alignments.sam. Use the supplied directory unchanged. Report the input diagnostic; do not extract reads, build a database, cluster or search other records.
 ```

@@ -70,5 +70,5 @@ See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's 
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Check the structure_search input directory containing only water.xyz. Pass the directory, not the individual file, and leave target_dir unset. Report the worker's exact input diagnostic. Do not convert the XYZ, supply a query or target, or perform a structure search or alignment.
+Make exactly one call to your own tool with this input and report the tool's own diagnostic; do not answer from documentation or inspect the file instead. Check the structure_search input directory containing only water.xyz. Pass the directory, not the individual file, and leave target_dir unset. Report the worker's exact input diagnostic. Do not convert the XYZ, supply a query or target, or perform a structure search or alignment.
 ```

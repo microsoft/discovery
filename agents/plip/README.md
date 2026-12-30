@@ -71,5 +71,5 @@ See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's 
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Check the directory containing only hydrogen-pair.xyz with PLIP's profile_interactions input check. Pass the directory, not the file path. Report the diagnostic for the supplied format; do not convert the file, download a complex or invent contacts.
+Make exactly one call to your own tool with this input and report the tool's own diagnostic; do not answer from documentation or inspect the file instead. Check the directory containing only hydrogen-pair.xyz with PLIP's profile_interactions input check. Pass the directory, not the file path. Report the diagnostic for the supplied format; do not convert the file, download a complex or invent contacts.
 ```

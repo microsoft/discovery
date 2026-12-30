@@ -70,5 +70,5 @@ See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's 
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Check detect_pockets on a directory containing only nacl.cif, passing the directory rather than the file. Report whether the worker accepts that input as-is. Do not rename or convert it, supply a protein, or detect or rank pockets.
+Make exactly one call to your own tool with this input and report the tool's own diagnostic; do not answer from documentation or inspect the file instead. Check detect_pockets on a directory containing only nacl.cif, passing the directory rather than the file. Report whether the worker accepts that input as-is. Do not rename or convert it, supply a protein, or detect or rank pockets.
 ```

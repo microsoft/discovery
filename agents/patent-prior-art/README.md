@@ -149,5 +149,5 @@ This project welcomes contributions and suggestions. Please see the repository's
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Claim decomposition only: 'A bookmark comprising a card and a ribbon attached to the card, wherein the ribbon is blue.' Identify the preamble, transition, body limitations and the parent of the wherein constraint. Ask for confirmation and stop. Do not search, cite patents, draft amendments or give a legal opinion.
+Claim decomposition only: 'A bookmark comprising a card and a ribbon attached to the card, wherein the ribbon is blue.' Identify the preamble, transition, body limitations and the parent of the wherein constraint. Proceed without asking for confirmation; treat this decomposition as final. Do not search, cite patents, draft amendments or give a legal opinion.
 ```

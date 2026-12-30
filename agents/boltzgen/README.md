@@ -151,5 +151,5 @@ This project welcomes contributions and suggestions. Please see the repository's
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-I have two candidate target files, header.cif and header.pdb. Check each one with your target-file validator, in that order, and return both validation results as an array without file paths. I only want to know whether they'd be accepted as targets before I start a design.
+Apply validate_target_file to header.cif and then header.pdb. Return the two results as an array in that order, omitting file paths. Only check the file-format markers; do not generate or modify a structure.
 ```

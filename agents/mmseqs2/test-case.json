@@ -3,7 +3,7 @@
   "files": [
     "alignments.sam.txt"
   ],
-  "prompt": "Check whether cluster accepts a directory whose only input is alignments.sam. Use the supplied directory unchanged. Report the input diagnostic; do not extract reads, build a database, cluster or search other records.",
+  "prompt": "Make exactly one call to your own tool with this input and report the tool's own diagnostic; do not answer from documentation or inspect the file instead. Check whether cluster accepts a directory whose only input is alignments.sam. Use the supplied directory unchanged. Report the input diagnostic; do not extract reads, build a database, cluster or search other records.",
   "expected": "With alignments.sam visible, the cluster action emits 'no fasta files found'. This is the cluster input filter, not the search action's query diagnostic. No easy-cluster process or clusters_cluster.tsv follows. A missing mount, a failed downstream executable or an empty cluster table does not establish this rejection.",
   "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
 }

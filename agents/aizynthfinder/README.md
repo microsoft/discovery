@@ -134,5 +134,5 @@ This project welcomes contributions and suggestions. Please see the repository's
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Use only validate_smiles on these three strings in order: "CCO", "C1CC", " ". Return the three helper booleans as one JSON array. Do not repair an input, load a search policy, expand a molecule or plan a synthesis.
+Use only validate_smiles on these three strings in order: "CCO", "C1CC", "   ". Return the three helper booleans as one JSON array. Do not repair an input, load a search policy, expand a molecule or plan a synthesis.
 ```

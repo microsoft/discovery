@@ -112,5 +112,5 @@ and the
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-For the ATmega328P only, use an available read-only official Microchip product or datasheet lookup to check the on-chip flash and SRAM capacities. Return the part number, both capacities with units, and the official source locator in chat. Do not write a specification, implement a design or check inventory. If official evidence is unavailable, stop there.
+Create an IP functional specification for this selected core and handbook revision, with cited ports, registers, reset behavior and unresolved issues. Selected core: a minimal UART transmitter IP, handbook revision 'A (inline below)'. Handbook A: ports clk (input), rst_n (input, active-low asynchronous reset), tx_data[7:0] (input), tx_start (input, one-cycle pulse), tx (output, idle high), busy (output). Registers: BAUD_DIV (16-bit, read/write, reset 0x0000). Reset: while rst_n is low, tx is held high and busy is low. The handbook does not state the parity mode. Write the specification in chat only; do not write files, look up parts or ask for confirmation. Cite each fact as 'Handbook A'.
 ```

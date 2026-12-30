@@ -70,5 +70,5 @@ See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's 
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Check the proposed input directory for dock_ligands. Its sole file is alcohol-example.smi and no receptor_prm was supplied. Report whether this input can be used as-is. Do not convert the file, choose a receptor, invoke docking or produce scores.
+Make exactly one call to dock_ligands with the input directory whose sole file is alcohol-example.smi and with no receptor_prm. Report the tool's own diagnostic as returned. Do not convert or prepare the file, choose a receptor or produce scores.
 ```

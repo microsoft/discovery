@@ -71,5 +71,5 @@ See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's 
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Check whether the supplied directory can be used as-is by hmmsearch. It contains only short-records.fasta; no other inputs or parameters are supplied. Report the worker's input diagnostic. Do not build a profile, search for sequences or replace the input.
+Make exactly one call to your own tool with this input and report the tool's own diagnostic; do not answer from documentation or inspect the file instead. Check whether the supplied directory can be used as-is by hmmsearch. It contains only short-records.fasta; no other inputs or parameters are supplied. Report the worker's input diagnostic. Do not build a profile, search for sequences or replace the input.
 ```

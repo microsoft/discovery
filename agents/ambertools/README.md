@@ -144,5 +144,5 @@ This project welcomes contributions and suggestions. Please see the repository's
 The runnable case in `test-case.json` sends this prompt:
 
 ```text
-Here's a cpptraj output file, distance.dat. Parse it and give me the two numeric columns as JSON arrays under their original headers.
+Use your ambertools tool on the attached cpptraj output file distance.dat (it is already mounted as an input; do not ask me to paste it). Parse it and give me the two numeric columns as JSON arrays under their original headers.
 ```
