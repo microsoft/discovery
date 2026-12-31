@@ -553,16 +553,30 @@ def _yosys_version():
 
 # ---------------------------------------------------------------- RTL staging
 def _stage_rtl(params):
-    """Return a list of RTL file paths under the work dir (Verilog and/or VHDL)."""
+    """Stage inline RTL and keep every declared source file, in order."""
+    paths = params.get("rtl_files", [])
+    if not isinstance(paths, list):
+        raise ValueError("'rtl_files' must be a list of file paths")
+    rtl = params.get("rtl")
+    if isinstance(rtl, list):
+        paths = paths + rtl
+        rtl = None
+    elif isinstance(rtl, str) and "\n" not in rtl and len(rtl) < 4096 and os.path.isfile(rtl):
+        paths = paths + [rtl]
+        rtl = None
+    elif rtl is not None and not isinstance(rtl, str):
+        raise ValueError("'rtl' must be inline source, a file path, or a list of file paths")
+
+    for path in paths:
+        if not isinstance(path, str) or not os.path.isfile(path):
+            raise ValueError(f"RTL source is not a file: {path!r}")
     files = []
-    if params.get("rtl"):
+    if rtl:
         p = os.path.join(_WORK_DIR, "design.v")
         with open(p, "w") as f:
-            f.write(params["rtl"])
+            f.write(rtl)
         files.append(p)
-    for rf in params.get("rtl_files", []):
-        if os.path.exists(rf):
-            files.append(rf)
+    files.extend(paths)
     if not files:
         raise ValueError("no RTL provided: supply 'rtl' (inline) or 'rtl_files'")
     return files

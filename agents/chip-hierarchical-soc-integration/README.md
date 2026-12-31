@@ -125,3 +125,11 @@ Node parameters (library, corners, metal stack) are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `stdcell_library`, `corners`, `metal_stack`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your interconnect worker on the supplied block abstracts to derive the topology for the memory and configuration interfaces. Explain the different classifications from endpoint roles, not just matching names. Use the registered catalog tool chip-soc-integration, action run; stop if it or the specified inputs are unavailable.
+```

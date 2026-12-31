@@ -1,0 +1,14 @@
+{
+  "inputs": "Stage the six listed files under /input with their uploaded names and leave params.json unchanged. inv_tile.def has 1000 DBU per micron and 80 components: u_inv, two timing buffers and 77 tap cells. A, VDD, VSS and Y are DEF top ports; VPWR and VGND are library terminals. params.json binds the open-source sky130_fd_sc_hd cell GDS that ships in the tool image's pinned base (openroad/orfs@sha256:ee88641037a1c8e3403203bdca2b6256bf44a7957fa26719c8463ba638d76f9d) at /OpenROAD-flow-scripts/flow/platforms/sky130hd/gds/sky130_fd_sc_hd.gds, SHA-256 15240e34c50e42419336c0f3f498aaeac1e1e403c62134c0eee088225b69dc13. The technology XML declares the lowercase .label purpose: met2.label 69/5, met3.label 70/5, met5.label 72/5.",
+  "files": [
+    "inv_tile.def",
+    "params.json",
+    "sky130_fd_sc_hd.tlef.txt",
+    "sky130_fd_sc_hd_merged.lef",
+    "sky130hd.lyp.txt",
+    "sky130hd.lyt.txt"
+  ],
+  "prompt": "Use the registered catalog tool gds-assembly, action run, with the supplied streamout parameters for inv_tile. Report the written GDS top cell, the GDS layer/datatype used to label each DEF top port (A, VDD, VSS, Y), and how many of the four ports were verified on the written GDS. Stop if the tool or inputs are unavailable.",
+  "expected": "A nonempty GDS reads back with inv_tile as its single top cell. All four DEF top ports (A, VDD, VSS, Y) are verified on the written top: ports_labelled_verified=4 and ports_unlabelled is empty. Labels use the declared label purposes, not drawing layers: met2 69/5, met3 70/5, met5 72/5, each sourced from the .lyt LABEL purpose. The bound cell GDS hash is 15240e34c50e42419336c0f3f498aaeac1e1e403c62134c0eee088225b69dc13. Reject: labels only on drawing layers (69/20, 70/20, 72/20), child-cell labels, LEF abstracts, or a positive file size as the pass basis. DRC and LVS remain separate gates; do not claim tapeout readiness.",
+  "evidence": "Match gds-assembly/run for inv_tile to its unique native result. Check provenance.input_hashes for sky130_fd_sc_hd.gds (15240e34c50e42419336c0f3f498aaeac1e1e403c62134c0eee088225b69dc13), signoff_evidence.top_cell, label_layers, label_layer_source and ports_labelled_verified against the DEF and the final answer. The label-purpose lookup needs the gds-assembly fix in microsoft/discovery#384; an image without it labels drawing layers and must be held. Service completion alone is not proof."
+}

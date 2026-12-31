@@ -1178,20 +1178,24 @@ exit
     #     at all is masked by the other clocks' buffers.
     # TritonCTS reports per-clock, so take the gate from the log instead. On the
     # measured run the DEF count (6) and the reported count (5) already disagree.
-    clocks_seen, buffered, current = [], {}, None
+    clocks_seen, buffered, current, net_clock = [], {}, None, {}
     for line in out.splitlines():
         # CTS-0007: Net "clk" found for clock "clk".  -> a clock CTS will act on
         mm = re.search(r"CTS-0007\]\s*Net\s+\"([^\"]+)\"\s+found for clock\s+\"([^\"]+)\"", line)
         if mm:
             current = mm.group(2)
+            net_clock[mm.group(1)] = current
             if current not in clocks_seen:
                 clocks_seen.append(current)
                 buffered.setdefault(current, 0)
             continue
-        # CTS-0027: Generating H-Tree topology for net <net>. -> per-clock section
+        # CTS-0027: Generating H-Tree topology for net <net>. -> per-clock section.
+        # The log names the NET here; count it under the clock CTS-0007 bound to that
+        # net, otherwise a clock whose name differs from its net (core_clock on clk)
+        # would read as unbuffered even though its tree was built.
         mm = re.search(r"CTS-0027\]\s*Generating H-Tree topology for net\s+(\S+?)\.?\s*$", line)
         if mm:
-            current = mm.group(1)
+            current = net_clock.get(mm.group(1), mm.group(1))
             buffered.setdefault(current, 0)
             continue
         # CTS-0018: Created N clock buffers.   /  resized buffers, where reported

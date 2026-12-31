@@ -804,9 +804,36 @@ def _power_ir(params):
     _enable_em = str(params.get("enable_em", "")).lower() in ("1", "true", "yes")
     if _enable_em:
         _apg_opts += f" -enable_em -em_outfile {_em_rpt}"
+    # Optional per-layer / per-via RC (OpenROAD set_layer_rc units). PSM needs a
+    # resistance for every via on the grid; a tech LEF without cut-layer
+    # RESISTANCE (e.g. the ORFS sky130hd .tlef) fails with PSM-0020/0021 unless
+    # these are set, as the ORFS platform's setRC.tcl does.
+    _rc_lines = []
+    _rc = params.get("layer_rc") or (binding or {}).get("layer_rc") or {}
+    if not isinstance(_rc, dict):
+        return _cde(objective="power/IR", status="failed", pdk_binding=binding or "none",
+                    error="'layer_rc' must be an object of {layer: {resistance, capacitance}}",
+                    validation={"verdict": "fail"})
+    for _ln, _v in _rc.items():
+        _kind = "-via" if str(_ln).startswith("via") or str(_ln) == "mcon" else "-layer"
+        _vals = _v if isinstance(_v, dict) else {"resistance": _v}
+        _opts = ""
+        for _k in ("resistance", "capacitance"):
+            if _k in _vals:
+                _x = _vals[_k]
+                if (not re.fullmatch(r"[A-Za-z0-9_]+", str(_ln)) or isinstance(_x, bool)
+                        or not isinstance(_x, (int, float)) or not _x > 0):
+                    return _cde(objective="power/IR", status="failed", pdk_binding=binding or "none",
+                                error=f"invalid layer_rc entry for {_ln!r}: {_k} must be a positive number",
+                                validation={"verdict": "fail"})
+                _opts += f" -{_k} {float(_x)!r}"
+        if _opts:
+            _rc_lines.append(f"set_layer_rc {_kind} {_ln}{_opts}")
+    _rc_block = "\n".join(_rc_lines)
     script = f"""{lib_reads}
 {lef_reads}
 read_def {def_file}
+{_rc_block}
 {sdc_line}
 {spef_line}
 {_act_line}

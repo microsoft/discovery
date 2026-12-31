@@ -729,6 +729,14 @@ def _lyt_lefdef_layer_map(lyt):
     for name, lnum, dnum in re.findall(r"'\s*([\w.$]+)\s*:\s*(\d+)\s*/\s*(\d+)\s*'",
                                        _html.unescape(m.group(1))):
         out.setdefault(name, (int(lnum), int(dnum)))
+    # The .lyt declares its own label purpose suffix (<labels-suffix>); sky130hd
+    # uses lowercase `.label`, FreePDK45 `.LABEL`. Expose the declared purpose under
+    # `<layer>.LABEL` too so the resolver below honours either spelling.
+    sfx = re.search(r"<labels-suffix>\s*([^<\s]+)\s*</labels-suffix>", text)
+    for suffix in {s for s in (sfx.group(1) if sfx else None, ".label") if s}:
+        for name, ld in list(out.items()):
+            if name.endswith(suffix) and len(name) > len(suffix):
+                out.setdefault(name[:-len(suffix)] + ".LABEL", ld)
     return out
 
 
