@@ -107,3 +107,11 @@ Liberty and corners are consumed from `pdk_binding`, never hard-coded.
 ### <future node> (stub)
 
 - `pdk`, `stdcell_library`, `liberty`, `corners`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the registered catalog tool sta, action run, to analyze setup and hold on this netlist at the supplied typical corner; stop if it or the specified inputs are unavailable. What is the WNS and TNS for the design? State the setup WNS, setup TNS and worst hold slack directly in your reply (do not only point to an output file), with the worst path and the constraint behind each.
+```

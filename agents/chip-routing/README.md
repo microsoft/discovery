@@ -106,3 +106,11 @@ Routing layers, via rules, and tech LEF are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `tech_lef`, `cell_lef`, `routing_layers`, `via_rules`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the routing worker to perform global and detailed routing on the supplied post-CTS block. Return the routed DEF and report the final detailed-route violation and open-net counts, separate from global congestion. Use the registered catalog tool routing, action run; stop if it or the specified inputs are unavailable.
+```

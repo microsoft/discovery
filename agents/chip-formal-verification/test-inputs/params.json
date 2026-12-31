@@ -1,0 +1,9 @@
+{
+  "scenario": "prove",
+  "top": "gate",
+  "rtl_files": [
+    "/input/gate.sv"
+  ],
+  "depth": 30,
+  "mode": "bmc"
+}

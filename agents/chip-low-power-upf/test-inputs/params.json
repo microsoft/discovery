@@ -1,0 +1,60 @@
+{
+  "scenario": "power_state_table",
+  "top": "pd_top",
+  "upf_profile": "openroad",
+  "supplies": {
+    "VDD_AON": 1.8,
+    "VDD_SW": 1.8,
+    "VSS": 0.0
+  },
+  "domains": [
+    {
+      "name": "PD_AON",
+      "supply": "VDD_AON",
+      "ground": "VSS",
+      "elements": [
+        "u_producer"
+      ],
+      "switchable": false
+    },
+    {
+      "name": "PD_SW",
+      "supply": "VDD_SW",
+      "ground": "VSS",
+      "elements": [
+        "u_consumer"
+      ],
+      "switchable": true,
+      "retention": false
+    }
+  ],
+  "crossings": [
+    {
+      "signal": "aon_to_sw",
+      "from_domain": "PD_AON",
+      "to_domain": "PD_SW",
+      "strategy": "none"
+    }
+  ],
+  "states": [
+    {
+      "name": "ACTIVE",
+      "domain_states": {
+        "PD_AON": "on",
+        "PD_SW": "on"
+      }
+    },
+    {
+      "name": "SLEEP",
+      "domain_states": {
+        "PD_AON": "on",
+        "PD_SW": "off"
+      }
+    }
+  ],
+  "pdk_binding": {
+    "pdk": "sky130A",
+    "stdcell_library": "sky130_fd_sc_hd",
+    "nominal_voltage_v": 1.8
+  }
+}

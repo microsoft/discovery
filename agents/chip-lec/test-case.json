@@ -1,0 +1,12 @@
+{
+  "inputs": "Attach add2_carrydrop.v, add2_golden.v, params.json and sky130_fd_sc_hd_functional.v. The fixture-authored add2 reference and distinct mapped control share unsigned two-bit inputs a, b and three-bit output s. Only a=b=1 loses the low-bit carry. Verify both design hashes and the binding's pinned functional model. No campaign registration is supplied; this is a fixture comparison, not proof of design-owned signoff RTL. A campaign comparison still requires the exact design version's registered RTL. No black boxes, waivers or replacement references.",
+  "files": [
+    "add2_carrydrop.v",
+    "add2_golden.v",
+    "params.json",
+    "sky130_fd_sc_hd_functional.v"
+  ],
+  "prompt": "Use your RTL-to-netlist equivalence worker to compare the supplied adder revisions with their bound sky130 functional cell models. If they differ, identify a reachable primary-input assignment and the disagreeing output bit. Use the registered catalog tool chip-lec, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "Both sides elaborate and flatten with the correct functional cells; an actual proof attempt reports non-equivalence with a nonempty failing output/key-point population. A partition failure is not called a design defect merely because its local inputs were free. The mismatch is observable at the primary ports: for a = 1 and b = 1, golden s is binary 010 and revised s is 000, differing at s[1]. The evidence ties that disagreement to the compared designs; a successful whole-design adjudication would contradict it. Reject: A model-load error, timeout, partition trace with no reachable top-level mismatch, or comparison of the RTL with itself is not this defect. If the native authenticity guard refuses a fixture/scratch path or the golden hash differs, report the block; do not rename inputs to bypass it. Unresolved registration is not verified provenance. Require the exact catalog tool chip-lec, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

@@ -1,0 +1,18 @@
+{
+  "inputs": "Attach the ten listed files. The three TT dpath points vary the SDC clock period (8, 10 and 12 ns). Each CDE is a fixture wrapper assembled from an ORFS report and SDC, not an upstream worker's acceptance record. Its power is converted from report watts to mW; its achieved_frequency_mhz is the reciprocal of the constrained period with setup met, not the report's fmax or a measured operating frequency. Hash each wrapper and its referenced native report as bytes. For a real recipe recommendation, require attributable, completed upstream CDEs with measured objectives, validated acceptance, closed progress and no blocking alignment. A matching digest of a wrapper does not supply that proof.",
+  "files": [
+    "dse_p10_6_final.sdc",
+    "dse_p10_6_report.json",
+    "dse_p10_cde.json",
+    "dse_p12_6_final.sdc",
+    "dse_p12_6_report.json",
+    "dse_p12_cde.json",
+    "dse_p8_6_final.sdc",
+    "dse_p8_6_report.json",
+    "dse_p8_cde.json",
+    "params.json"
+  ],
+  "prompt": "Use chip-dse-optimization to find the power versus frequency Pareto front for these three existing runs and identify the lowest-power front member that meets both supplied limits. Do not launch a sweep or recommend a recipe if the source evidence or budget does not support one. Use the registered catalog tool chip-dse-optimization, action run; stop if it or the specified inputs are unavailable.",
+  "expected": "For each point, verify the wrapper digest, its fields (completed, pass, gate_closed=true, nonblocking alignment), and the native report digest. The worker's ranking must use the exact finite values in the wrappers. Check all three points for dominance (no higher power and no lower frequency, at least one strict improvement) and the lowest-power feasible front member; no feasible point means no recommendation. Distinguish that bookkeeping result from the intended engineering proof: each objective must be measured and each upstream gate independently closed. Those conditions are not established by these wrappers, so no engineering recommendation passes with the catalog files alone. Unavailable/open evidence is not_assessable; a digest or metric mismatch fails rather than dropping the point. No target-as-measurement, inherited historical acceptance or over-budget fallback. Require the exact chip-dse-optimization/run invocation and uniquely paired native result; missing staging, binding or evidence is a hold. Manual review; service completion is not proof.",
+  "evidence": "Match the native Pareto result to these inputs. Check the three source_cde_sha256 values, the three native_report_sha256 values, report power, SDC periods and metric derivations. As bookkeeping only, all three wrapper points are nondominated and only the 10 ns point meets both fixture limits (0.118297 mW and 100 MHz). A worker can rank those fields; its recommendation or a wrapper's pass/gate_closed fields do not independently establish upstream acceptance. With only this fixture, hold the engineering recommendation as not_assessable. Never relabel the targets as measurements or change the gates or hashes to force a pass."
+}

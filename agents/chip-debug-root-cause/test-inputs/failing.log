@@ -1,0 +1,7 @@
+# regression: regbank_readback  seed=0  stimulus=[1, 2, 7, 9]
+reset asserted; bank initialised from reset values
+OK addr=0x01 data=0x000000a1
+OK addr=0x02 data=0x000000a2
+MISMATCH addr=0x07 expected=0x000000a7 actual=0x000000a6
+OK addr=0x09 data=0x000000a9
+RESULT FAIL reads=4

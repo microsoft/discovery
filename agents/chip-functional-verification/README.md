@@ -153,3 +153,11 @@ immutable original engine image without software installation. Append
 2 CPU / 4Gi. `CDE_JSON=` reproduces the exact persisted envelope for failed
 Services jobs without output assets. An orchestration success never overrides a
 failed native simulation or missing independent self-check evidence.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your Icarus simulation worker on the supplied AND gate and its independent testbench. Return the comparison result and the waveform that shows what happened on all four vectors. Use the registered catalog tool functional-verification, action run; stop if it or the specified inputs are unavailable.
+```

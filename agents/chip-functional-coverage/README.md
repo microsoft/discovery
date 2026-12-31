@@ -108,3 +108,11 @@ compliance so review can proceed without re-running.
 Functional coverage (this agent) is intent/feature-based; **code coverage**
 (line/toggle/branch/FSM) is owned by the Code Coverage Agent. Both feed the
 verification-plan closure judged by the PPA Signoff and Design Review Agent.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your RTL-measurement worker and the supplied cocotb test to score the opcode-by-addressing-mode cross. Report the individual covergroups and the cross separately, and name any pair the test never sampled. Use the registered catalog tool functional-coverage, action run; stop if it or the specified inputs are unavailable.
+```

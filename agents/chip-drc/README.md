@@ -150,3 +150,11 @@ into a pass, and a failed engine invocation fails the whole check.
 The KLayout deck (`drc_rules`) and Magic tech (`magicrc`/`magic_tech`) are supplied
 by the PDK Binding. On sky130 these are the sky130 Magic and KLayout DRC decks;
 switching nodes requires only a different binding.
+
+## Test case
+
+The original one-marker sliver is not a catalog attachment. Require an owner-approved pin for the matching layout/deck pair and stage the two text files with their native tool names. A replacement sliver does not inherit the historical count. The prompt is:
+
+```text
+Use your DRC worker on the supplied sky130 metal-1 sliver with both engines selected by its binding. Report each engine's result separately and explain what drives the unwaived verdict. Use the registered catalog tool chip-drc, action run, only after verifying the approved layout and deck pins; stop if they, the tool or the staged inputs are unavailable.
+```

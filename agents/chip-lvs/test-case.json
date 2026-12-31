@@ -1,0 +1,12 @@
+{
+  "inputs": "Attach inv_layout.spice.txt, inv_schematic.spice.txt, params.json and sky130A_setup.tcl.txt with their uploaded names. These are fixture-authored SPICE netlists for the layout and schematic sides, not an extraction receipt. Both use top inv with ports A, Y, VPWR, VGND; only XM2 width differs (0.65 versus 1.3). The bound Netgen setup specifies device comparison rules, not subcircuit definitions for sky130_fd_pr__pfet_01v8_hvt or sky130_fd_pr__nfet_01v8. No additional device definitions are attached. Require evidence that both devices and their widths were actually compared; if the models resolve only as empty black boxes, hold for approved matching definitions. Do not infer physical LVS from this netlist control.",
+  "files": [
+    "inv_layout.spice.txt",
+    "inv_schematic.spice.txt",
+    "params.json",
+    "sky130A_setup.tcl.txt"
+  ],
+  "prompt": "Use chip-lvs to compare the two supplied inverter netlists with the bound Netgen setup. Tell me whether connectivity and device properties agree, and point to the comparison evidence behind each conclusion. Use the registered catalog tool chip-lvs, action run; stop if it or the required inputs are unavailable.",
+  "expected": "The native comparison is for the two supplied top cells; its report distinguishes matching topology from the width discrepancy and identifies width as the differing property. The reported property_mismatches count is positive and lvs_match is false. The width control yields a failed LVS verdict even if Netgen reports a unique topological match and exits zero. Reject: Declaring equivalence from equal device counts, a unique-topology message or process exit alone; comparing a netlist to itself or using empty device models. Require the exact catalog tool chip-lvs, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

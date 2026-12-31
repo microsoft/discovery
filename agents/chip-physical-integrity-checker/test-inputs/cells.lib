@@ -1,0 +1,7 @@
+library (fixture_cells) {
+  cell (BUF) {
+    area : 1.0;
+    pin (A) { direction : input; }
+    pin (Y) { direction : output; function : "A"; }
+  }
+}

@@ -64,3 +64,11 @@ frequency but add flop area/power and a hazard CPI penalty; wider issue raises
 IPC sub-linearly while area/power grow super-linearly; larger caches lower the
 miss-stall fraction at an area/power cost. Node constants scale the results and
 come from the binding. **These are early-exploration estimates, not signoff.**
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the registered chip-uarch-ppa tool, action run, for the supplied single estimate. Report frequency, IPC, MIPS, area and power as analytic outputs only. Distinguish the assumed FO4 and energy values, the derived density and the default model coefficients. Explain why this point cannot establish absolute PPA acceptance. Stop if the tool or fixture is unavailable.
+```

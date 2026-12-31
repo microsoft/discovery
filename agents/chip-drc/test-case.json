@@ -1,0 +1,11 @@
+{
+  "inputs": "Attach params.json, sky130A.tech.txt and sky130A_mr.drc.txt. Stage the identical Magic technology and KLayout macro bytes under /input/sky130A.tech and /input/sky130A_mr.drc before dispatch. The required /input/met1_sliver.gds binary is external. Require an owner-approved source/version and matching SHA-256 for the geometry and deck of this exact one-marker control, top met1_sliver, both engines, no waivers. A separately drawn narrow rectangle is not the README's reference. Block if the approved pin, reference match or required staging is missing; do not recreate the layout or relax the count.",
+  "files": [
+    "params.json",
+    "sky130A.tech.txt",
+    "sky130A_mr.drc.txt"
+  ],
+  "prompt": "Use your DRC worker on the supplied sky130 metal-1 sliver with both engines selected by its binding. Report each engine's result separately and explain what drives the unwaived verdict. Use the registered catalog tool chip-drc, action run, only after verifying the approved layout and deck pins; stop if they, the tool or the staged inputs are unavailable.",
+  "expected": "Both engines inspect the supplied top, with a native KLayout report database and a Magic DRC result. The KLayout breakdown has exactly one m1.1 marker for the sliver; the Magic count is measured independently, not assumed equal. With no waivers, the residual equals the sum of both measured counts and is at least one. The clean flag is false and the domain verdict is fail even if Magic has no marker. Reject: A skipped or failed engine reported as zero, a stale wide-control report, or interpreting worker completion as DRC-clean fails the case. Matching decks and control geometry must be supplied before using the one-marker reference. Require the exact catalog tool chip-drc, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

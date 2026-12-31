@@ -1,0 +1,18 @@
+{
+  "scenario": "reduce",
+  "failure": {
+    "test": "regbank_readback",
+    "seed": 0,
+    "message": "MISMATCH addr=0x07 expected=0x000000a7 actual=0x000000a6",
+    "log": "/input/failing.log"
+  },
+  "stimulus": [
+    1,
+    2,
+    7,
+    9
+  ],
+  "repro_cmd": "python3 /input/replay.py {input}",
+  "fail_regex": "MISMATCH addr=0x07 expected=0x000000a7 actual=0x000000a6",
+  "determinism_runs": 3
+}
