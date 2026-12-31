@@ -1,70 +1,43 @@
-# Materials Project Agent for Microsoft Discovery
+# Materials Project - direct REST
 
-> Query the Materials Project database for computed properties of inorganic materials via the mp-api client.
+[materials-project.agent.md](./materials-project.agent.md) replaces the
+container's `MPRester` call with the authenticated materials summary API.
 
-**Domain:** Data Source  
-**Upstream project:** [https://materialsproject.org](https://materialsproject.org)  
-**License:** Open data (API key required)  
-**Compute:** CPU-only (no GPU required)
+## Setup
 
-## Overview
+The [agent profile](./materials-project.agent.md) contains all runtime requirements,
+connection/authentication settings and execution instructions. This README is
+usage documentation; [metadata.yaml](./metadata.yaml) is catalog-only.
+Neither this README nor metadata is required to run the installed profile.
 
-This agent packages the upstream project referenced above as a set of Discovery
-tool actions. You describe your task in natural language and the agent selects and
-runs the appropriate action, returning a structured summary of the results. See the
-**Capabilities** and **Tools** sections below for the specific operations it supports.
+Follow the [installation guide](../README.md#install-in-copilot).
+Allow `api.materialsproject.org` over HTTPS. Configure `MP_API_KEY` in the
+target host's secret environment; requests use the `X-API-KEY` header.
+Never put the key into the profile, prompt, metadata, saved URL or a
+command's visible arguments. The profile describes stdin-based header
+delivery for POSIX curl; use an equivalent secure mechanism on other hosts.
 
-## Capabilities
+## Try it
 
-- Query materials by formula or chemical system
-- Retrieve formation energy, band gap, and stability
+> Retrieve five Fe2O3 materials with formation energy per atom, band gap and
+> energy above hull. Preserve polymorph IDs, units and database provenance.
 
-## Architecture
+Verify a parsed `data` array and `meta`, and check `errors` even after an
+HTTP 200. Test missing/invalid credentials without printing them.
+The public OpenAPI schema was checked for the route, header, filters and
+pagination; an authenticated data query requires the user's configured key.
 
-The chat model interprets your request and invokes one of the containerized tool
-actions listed under **Tools**. Each action reads files from the input directory,
-runs the requested operation inside an isolated container, and writes
-`final_results.json` plus any detailed artifacts to the output directory. Runs are
-stateless — no data is retained between invocations.
+## Behavior and limitations
 
-## Tools
+Formula and chemical-system filters are distinct. Pagination uses `_skip`
+and `_limit`, not SDK arguments or invented page tokens. This agent
+retrieves precomputed calculations; it does not run DFT or infer missing
+measurements. Raw data and `final_results.json` use the shared
+[output contract](../README.md#execution-and-output-contract).
 
-| Action | Description |
-|---|---|
-| `query_materials` | Query Materials Project by chemical formula and return key computed properties. |
+## Sources
 
-## Container Dependencies
-
-- **pip:** mp-api
-
-## Notes
-
-Requires a free Materials Project API key, supplied via the MP_API_KEY environment variable or the api_key parameter.
-
-## Usage
-
-This agent is invoked through Microsoft Discovery. Provide an input
-directory with your data files and an output directory for results.
-Each action writes `final_results.json` plus detailed artifacts.
-
-## Prerequisites
-
-- Access to a Microsoft Discovery workspace with permission to deploy and run agents.
-- A compute nodepool that satisfies the **Compute** requirement listed at the top of this document.
-- A chat model deployment whose name is substituted for `{{CHAT-MODEL}}` at publish time.
-
-## Configuration
-
-| Parameter | Description | Example |
-|---|---|---|
-| `{{CHAT-MODEL}}` | Chat model deployment used to plan and drive the tool actions. | `gpt-5-deployment` |
-| `input_directory` | Directory containing the input files for a run. | `/data/in` |
-| `output_directory` | Directory where `final_results.json` and artifacts are written. | `/data/out` |
-
-## Known Limitations
-
-No known limitations at this time. Please report any issues through the repository's issue tracker.
-
-## Contributing
-
-See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+- [REST schema](https://api.materialsproject.org/docs)
+- [Provider setup](https://docs.materialsproject.org/downloading-data/using-the-api/getting-started.md)
+- [Original agent](https://github.com/microsoft/discovery/tree/fc8d06fccab4093d0bb460806faf6142e2866b2e/agents/materials-project)
+- [Catalog metadata](./metadata.yaml)

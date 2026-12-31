@@ -1,66 +1,44 @@
-# AlphaFold DB Agent for Microsoft Discovery
+# AlphaFold DB - direct REST
 
-> Retrieve precomputed protein structure predictions and confidence scores from the AlphaFold Protein Structure Database (no inference).
+[alphafold-db.agent.md](./alphafold-db.agent.md) replaces `fetch_structure`
+and its container with the AlphaFold Database metadata and file services.
 
-**Domain:** Data Source  
-**Upstream project:** [https://alphafold.ebi.ac.uk](https://alphafold.ebi.ac.uk)  
-**License:** CC-BY-4.0 (data)  
-**Compute:** CPU-only (no GPU required)
+## Setup and use
 
-## Overview
+The [agent profile](./alphafold-db.agent.md) contains all runtime requirements,
+connection/authentication settings and execution instructions. This README is
+usage documentation; [metadata.yaml](./metadata.yaml) is catalog-only.
+Neither this README nor metadata is required to run the installed profile.
 
-This agent packages the upstream project referenced above as a set of Discovery
-tool actions. You describe your task in natural language and the agent selects and
-runs the appropriate action, returning a structured summary of the results. See the
-**Capabilities** and **Tools** sections below for the specific operations it supports.
+Follow the [installation guide](../README.md#install-in-copilot).
+Allow `alphafold.ebi.ac.uk` over HTTPS. No credentials or GPU are required.
 
-## Capabilities
+> Retrieve existing AlphaFold DB predictions for P00520. Explain multiple
+> returned models, then download the requested mmCIF and confidence files.
 
-- Fetch predicted structures (PDB/mmCIF) by UniProt accession
-- Retrieve per-residue pLDDT confidence
+The public metadata request in the profile should return an array with
+model IDs and available download URLs. During authoring, P00520 returned
+multiple entries; it is unsafe to assume exactly one model. Check the
+requested model identity and verify that each saved download is real.
 
-## Architecture
+## Behavior and limitations
 
-The chat model interprets your request and invokes one of the containerized tool
-actions listed under **Tools**. Each action reads files from the input directory,
-runs the requested operation inside an isolated container, and writes
-`final_results.json` plus any detailed artifacts to the output directory. Runs are
-stateless — no data is retained between invocations.
+Only existing predictions are retrieved. The profile uses returned download
+URLs and current field names, preserves coverage/provider/version metadata
+and distinguishes pLDDT from PAE. It does not repair/protonate structures,
+predict affinity or run new AlphaFold inference.
 
-## Tools
+Metadata and requested files are persisted with `final_results.json` under
+the [output contract](../README.md#execution-and-output-contract). Missing
+requested downloads produce explicit incomplete results.
 
-| Action | Description |
-|---|---|
-| `fetch_structure` | Fetch AlphaFold predicted structures by UniProt accession (one per line or via parameter). |
+The metadata request passed during authoring, but a returned mmCIF download
+URL responded with HTTP 403 from this environment. Successful metadata access
+does not certify file access. The profile must retain the metadata, report
+the denied artifact and stop rather than bypass the restriction.
 
-## Container Dependencies
+## Sources
 
-- **pip:** requests
-
-## Usage
-
-This agent is invoked through Microsoft Discovery. Provide an input
-directory with your data files and an output directory for results.
-Each action writes `final_results.json` plus detailed artifacts.
-
-## Prerequisites
-
-- Access to a Microsoft Discovery workspace with permission to deploy and run agents.
-- A compute nodepool that satisfies the **Compute** requirement listed at the top of this document.
-- A chat model deployment whose name is substituted for `{{CHAT-MODEL}}` at publish time.
-
-## Configuration
-
-| Parameter | Description | Example |
-|---|---|---|
-| `{{CHAT-MODEL}}` | Chat model deployment used to plan and drive the tool actions. | `gpt-5-deployment` |
-| `input_directory` | Directory containing the input files for a run. | `/data/in` |
-| `output_directory` | Directory where `final_results.json` and artifacts are written. | `/data/out` |
-
-## Known Limitations
-
-No known limitations at this time. Please report any issues through the repository's issue tracker.
-
-## Contributing
-
-See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+- [AlphaFold DB API](https://alphafold.ebi.ac.uk/api-docs)
+- [Original agent](https://github.com/microsoft/discovery/tree/fc8d06fccab4093d0bb460806faf6142e2866b2e/agents/alphafold-db)
+- [Catalog metadata](./metadata.yaml)

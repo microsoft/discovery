@@ -1,66 +1,39 @@
-# Ensembl REST Agent for Microsoft Discovery
+# Ensembl - direct REST
 
-> Query Ensembl for genes, transcripts, variants, and cross-references across many species via the Ensembl REST API.
+[ensembl.agent.md](./ensembl.agent.md) replaces the container's symbol-lookup
+action with direct Ensembl lookup and related retrieval endpoints.
 
-**Domain:** Data Source  
-**Upstream project:** [https://rest.ensembl.org](https://rest.ensembl.org)  
-**License:** Apache-2.0 (software), open data  
-**Compute:** CPU-only (no GPU required)
+## Setup and use
 
-## Overview
+The [agent profile](./ensembl.agent.md) contains all runtime requirements,
+connection/authentication settings and execution instructions. This README is
+usage documentation; [metadata.yaml](./metadata.yaml) is catalog-only.
+Neither this README nor metadata is required to run the installed profile.
 
-This agent packages the upstream project referenced above as a set of Discovery
-tool actions. You describe your task in natural language and the agent selects and
-runs the appropriate action, returning a structured summary of the results. See the
-**Capabilities** and **Tools** sections below for the specific operations it supports.
+Follow the [installation guide](../README.md#install-in-copilot).
+Allow `rest.ensembl.org` over HTTPS. No API key or bioinformatics packages are
+required.
 
-## Capabilities
+> Look up human BRCA2, including transcripts, canonical transcript, stable
+> gene ID and assembly. Save the raw response and provenance.
 
-- Look up genes and transcripts by symbol or ID
-- Retrieve cross-references and sequences
+The profile's example should return a gene object with `id`, `species` and
+`assembly_name`, plus expanded features. Check that the selected transcript
+and translation are not mistaken for the gene itself.
 
-## Architecture
+## Behavior and limitations
 
-The chat model interprets your request and invokes one of the containerized tool
-actions listed under **Tools**. Each action reads files from the input directory,
-runs the requested operation inside an isolated container, and writes
-`final_results.json` plus any detailed artifacts to the output directory. Runs are
-stateless — no data is retained between invocations.
+The human-species default is disclosed. Requested archives/builds must be
+verified instead of silently substituted. Cross-references, known variation
+records and sequence retrieval use explicit endpoints; this is not de novo
+variant analysis or clinical interpretation.
 
-## Tools
+Lookup routes do not necessarily paginate. Batch limits, provider errors,
+missing records and release context are retained using the shared
+[output contract](../README.md#execution-and-output-contract).
 
-| Action | Description |
-|---|---|
-| `query_ensembl` | Look up a gene by symbol/ID for a given species via the Ensembl REST API. |
+## Sources
 
-## Container Dependencies
-
-- **pip:** requests
-
-## Usage
-
-This agent is invoked through Microsoft Discovery. Provide an input
-directory with your data files and an output directory for results.
-Each action writes `final_results.json` plus detailed artifacts.
-
-## Prerequisites
-
-- Access to a Microsoft Discovery workspace with permission to deploy and run agents.
-- A compute nodepool that satisfies the **Compute** requirement listed at the top of this document.
-- A chat model deployment whose name is substituted for `{{CHAT-MODEL}}` at publish time.
-
-## Configuration
-
-| Parameter | Description | Example |
-|---|---|---|
-| `{{CHAT-MODEL}}` | Chat model deployment used to plan and drive the tool actions. | `gpt-5-deployment` |
-| `input_directory` | Directory containing the input files for a run. | `/data/in` |
-| `output_directory` | Directory where `final_results.json` and artifacts are written. | `/data/out` |
-
-## Known Limitations
-
-No known limitations at this time. Please report any issues through the repository's issue tracker.
-
-## Contributing
-
-See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+- [Ensembl REST documentation](https://rest.ensembl.org)
+- [Original agent](https://github.com/microsoft/discovery/tree/fc8d06fccab4093d0bb460806faf6142e2866b2e/agents/ensembl)
+- [Catalog metadata](./metadata.yaml)

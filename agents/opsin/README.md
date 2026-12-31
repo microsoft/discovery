@@ -1,67 +1,39 @@
-# OPSIN Agent for Microsoft Discovery
+# OPSIN - direct REST
 
-> Open Parser for Systematic IUPAC Nomenclature: convert chemical names into structures (SMILES/InChI/CML).
+[opsin.agent.md](./opsin.agent.md) replaces the py2opsin/Java container with
+the hosted EMBL-EBI systematic-name parser.
 
-**Domain:** Cheminformatics  
-**Upstream project:** [https://github.com/dan2097/opsin](https://github.com/dan2097/opsin)  
-**License:** MIT  
-**Compute:** CPU-only (no GPU required)
+## Setup and use
 
-## Overview
+The [agent profile](./opsin.agent.md) contains all runtime requirements,
+connection/authentication settings and execution instructions. This README is
+usage documentation; [metadata.yaml](./metadata.yaml) is catalog-only.
+Neither this README nor metadata is required to run the installed profile.
 
-This agent packages the upstream project referenced above as a set of Discovery
-tool actions. You describe your task in natural language and the agent selects and
-runs the appropriate action, returning a structured summary of the results. See the
-**Capabilities** and **Tools** sections below for the specific operations it supports.
+Follow the [installation guide](../README.md#install-in-copilot).
+Allow `www.ebi.ac.uk` over HTTPS for `/opsin/`. No credentials or Java
+installation is needed. Get approval before sending confidential names.
 
-## Capabilities
+> Convert ethanol and acetone to SMILES, standard InChI and CML. Save each
+> original name, provider warnings and raw response.
 
-- Convert IUPAC names to SMILES and InChI
-- Batch name-to-structure conversion
+The profile's ethanol request should return `status`, `smiles`, `stdinchi`
+and `cml`. Validate application status, not merely HTTP 200. Test an
+unparseable name and a stereochemical name without altering the input.
 
-## Architecture
+## Behavior and limitations
 
-The chat model interprets your request and invokes one of the containerized tool
-actions listed under **Tools**. Each action reads files from the input directory,
-runs the requested operation inside an isolated container, and writes
-`final_results.json` plus any detailed artifacts to the output directory. Runs are
-stateless — no data is retained between invocations.
+Use `/opsin/ws/{encoded-name}`, not the obsolete Cambridge-style `.json`
+route. The agent retains name-parse warnings, standard/nonstandard InChI
+distinctions and per-input failures. It does not invent a structure, perform
+database identity lookup as a hidden fallback, or create 3D coordinates.
 
-## Tools
+Raw and requested structure/image files plus `final_results.json` follow
+the [output contract](../README.md#execution-and-output-contract).
+The hosted parser's version can differ from the original local JAR.
 
-| Action | Description |
-|---|---|
-| `name_to_structure` | Convert chemical names (one per line in a text file) to SMILES. |
+## Sources
 
-## Container Dependencies
-
-- **conda-forge:** openjdk
-- **pip:** py2opsin
-
-## Usage
-
-This agent is invoked through Microsoft Discovery. Provide an input
-directory with your data files and an output directory for results.
-Each action writes `final_results.json` plus detailed artifacts.
-
-## Prerequisites
-
-- Access to a Microsoft Discovery workspace with permission to deploy and run agents.
-- A compute nodepool that satisfies the **Compute** requirement listed at the top of this document.
-- A chat model deployment whose name is substituted for `{{CHAT-MODEL}}` at publish time.
-
-## Configuration
-
-| Parameter | Description | Example |
-|---|---|---|
-| `{{CHAT-MODEL}}` | Chat model deployment used to plan and drive the tool actions. | `gpt-5-deployment` |
-| `input_directory` | Directory containing the input files for a run. | `/data/in` |
-| `output_directory` | Directory where `final_results.json` and artifacts are written. | `/data/out` |
-
-## Known Limitations
-
-No known limitations at this time. Please report any issues through the repository's issue tracker.
-
-## Contributing
-
-See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+- [OPSIN service](https://www.ebi.ac.uk/opsin/#webservice)
+- [Original agent](https://github.com/microsoft/discovery/tree/fc8d06fccab4093d0bb460806faf6142e2866b2e/agents/opsin)
+- [Catalog metadata](./metadata.yaml)

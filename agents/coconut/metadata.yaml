@@ -1,17 +1,15 @@
 name: coconut
 type: agent
 version: 1.0.0
-associated_tools:
-  - agents/coconut/tools/coconut
 publisher:
   name: Microsoft
   contact: discovery-catalog@microsoft.com
   support_url: https://techcommunity.microsoft.com/category/azure/discussions/microsoft-discovery-discussions
   party: 1p
 description: >
-  Agent for searching and retrieving natural product structures from the COCONUT (Collection of Open Natural Products)
-  database. Provides access to natural product chemical data, molecular properties, and taxonomic classifications.
+  Search COCONUT natural products and retrieve structured provenance through direct REST requests.
 tags:
   - cheminformatics
   - natural-products
-  - database
+  - rest
+  - container-free
