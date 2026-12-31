@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "inputs": "No files. Both Hamiltonians are given inline. Deploy this agent with its quantumHamiltonian tool image built from tools/quantum-hamiltonian/Dockerfile in a project with a CPU node pool.",
+      "prompt": "Compare two 3-qubit Hamiltonians in hartree. The original is on wires A, B, C (index 0 = A, 1 = B, 2 = C): -0.5 [] + 0.3 [Z0] + -0.12 [Z0 Z1] + 0.08 [X0 X2] + 0.05 [Y1 Y2]. The converted version uses the same wires A, B, C in the same index order: 0.3 [Z0] + 0.12 [Z0 Z1] + 0.08 [X0 X2] + 0.05 [Y1 Y2]. Use the compare action once and tell me whether the conversion preserved the operator. List every difference it finds.",
+      "expected": "Verdict different with difference_count 2: the constant III is -0.5 hartree in the original and 0 in the conversion (missing_on_right), and ZZI is -0.12 versus +0.12 hartree (sign_flipped). Dimension 8, trace -4 hartree. Fails if the answer calls the operators equal, omits either difference, adds differences the tool did not report, or gives a result without a completed tool call.",
+      "evidence": "Inspect the quantumHamiltonian compare call: n_qubits 3, energy_unit hartree, left_wires and right_wires A,B,C, both texts as given. In result.json check comparison.verdict, difference_count, differences and provenance.term_source (5 terms parsed, constant -0.5); compare them with the final answer."
+    },
+    {
+      "inputs": "No files. Same deployment as the first case.",
+      "prompt": "Two 2-qubit Hamiltonians are in eV. Model 1 is 1.0 [X0] on wires A, B (index 0 = A). Model 2 is 1.0 [X1] on wires B, A (index 0 = B, index 1 = A). Use the compare action once: are they the same operator?",
+      "expected": "Verdict equal: both put X on wire A. Dimension 4, trace 0 eV. Fails if the answer reports a difference or compares the Pauli strings without the wire orders.",
+      "evidence": "Inspect the compare call (left_wires A,B; right_wires B,A) and result.json comparison.verdict = equal; compare with the final answer."
+    },
+    {
+      "inputs": "No files. Same deployment as the first case.",
+      "prompt": "Inspect this 2-qubit Hamiltonian in eV with the inspect action: -0.5 [] + 0.25 [Z0 Z1]. Report its dimension, trace and Hermiticity residual.",
+      "expected": "Dimension 4, trace -2 eV (absolute tolerance 1e-12), Hermiticity residual 0. Fails if the trace is reported without its unit or the values are not taken from the tool result.",
+      "evidence": "Inspect the quantumHamiltonian inspect call and result.json fields dimension, trace and hermitian_residual; compare with the final answer."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+name: quantumHamiltonian
+description: Build and inspect small Hermitian Pauli Hamiltonians with explicit conventions.
+version: 0.1.0
+category: Quantum Computing
+license: MIT
+infra:
+- name: worker
+  infra_type: container
+  image:
+    acr: '{name}.azurecr.io/quantum-hamiltonian:0.1.0'
+  compute:
+    min_resources:
+      cpu: 1
+      ram: 2Gi
+      storage: 4Gi
+      gpu: 0
+    max_resources:
+      cpu: 1
+      ram: 2Gi
+      storage: 4Gi
+      gpu: 0
+actions:
+- name: inspect
+  description: Build one Pauli Hamiltonian and report dimension, trace and Hermiticity.
+  input_schema:
+    type: object
+    properties:
+      n_qubits:
+        type: string
+        enum:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        description: Number of qubits, 1 to 6.
+      energy_unit:
+        type: string
+        enum:
+        - eV
+        - hartree
+        - rad/s
+        - dimensionless
+        description: One unit stated by the user for every model. Never convert or infer units.
+      terms_text:
+        type: string
+        pattern: ^[-+0-9.eEj()\[\] XYZ]{1,16000}$
+        minLength: 1
+        maxLength: 16000
+        description: The Hamiltonian as ONE line of OpenFermion/HamLib text, for example '-0.5 [] + 0.25
+          [Z0 Z1] + (0.1+0j) [X0 Y2]'. Copy the user's terms verbatim; replace line breaks with single
+          spaces. Do not reorder, drop or re-sign terms.
+    required:
+    - n_qubits
+    - energy_unit
+    - terms_text
+  inline_files:
+  - mount_path: /input/inspect.json
+    content: '{ "operation": "hamiltonian", "n_qubits": {{n_qubits}}, "energy_unit": "{{energy_unit}}",
+      "terms": "{{terms_text}}" }'
+  infra_node: worker
+  command: --request /input/inspect.json --output /output
+  output_mount_configurations:
+  - mount_path: /output
+    output_name: inspectResult
+    output_description: JSON result with operation, provenance and scientific limits, or structured failure.
+    auto_promote: false
+- name: compare
+  description: Decide whether two Pauli Hamiltonians are the same operator after wire alignment; list
+    every differing term.
+  input_schema:
+    type: object
+    properties:
+      n_qubits:
+        type: string
+        enum:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        description: Number of qubits, 1 to 6.
+      energy_unit:
+        type: string
+        enum:
+        - eV
+        - hartree
+        - rad/s
+        - dimensionless
+        description: One unit stated by the user for every model. Never convert or infer units.
+      left_terms_text:
+        type: string
+        pattern: ^[-+0-9.eEj()\[\] XYZ]{1,16000}$
+        minLength: 1
+        maxLength: 16000
+        description: The first Hamiltonian as ONE line of OpenFermion/HamLib text, for example '-0.5 []
+          + 0.25 [Z0 Z1] + (0.1+0j) [X0 Y2]'. Copy the user's terms verbatim; replace line breaks with
+          single spaces. Do not reorder, drop or re-sign terms.
+      right_terms_text:
+        type: string
+        pattern: ^[-+0-9.eEj()\[\] XYZ]{1,16000}$
+        minLength: 1
+        maxLength: 16000
+        description: The second Hamiltonian as ONE line of OpenFermion/HamLib text, for example '-0.5
+          [] + 0.25 [Z0 Z1] + (0.1+0j) [X0 Y2]'. Copy the user's terms verbatim; replace line breaks with
+          single spaces. Do not reorder, drop or re-sign terms.
+      left_wires:
+        type: string
+        pattern: ^[A-Za-z][A-Za-z0-9_-]{0,15}( ?, ?[A-Za-z][A-Za-z0-9_-]{0,15}){0,5}$|^unknown$
+        maxLength: 120
+        description: 'Physical wire labels of the first model in index order, comma-separated (for example
+          ''A,B,C'': index 0 is A). Use ''unknown'' only if the user says the order is unknown; never
+          infer it.'
+      right_wires:
+        type: string
+        pattern: ^[A-Za-z][A-Za-z0-9_-]{0,15}( ?, ?[A-Za-z][A-Za-z0-9_-]{0,15}){0,5}$|^unknown$
+        maxLength: 120
+        description: 'Physical wire labels of the second model in index order, comma-separated (for example
+          ''A,B,C'': index 0 is A). Use ''unknown'' only if the user says the order is unknown; never
+          infer it.'
+    required:
+    - n_qubits
+    - energy_unit
+    - left_terms_text
+    - right_terms_text
+    - left_wires
+    - right_wires
+  inline_files:
+  - mount_path: /input/compare.json
+    content: '{ "operation": "hamiltonian", "n_qubits": {{n_qubits}}, "energy_unit": "{{energy_unit}}",
+      "terms": "{{left_terms_text}}", "compare": { "energy_unit": "{{energy_unit}}", "terms": "{{right_terms_text}}",
+      "left_order": "{{left_wires}}", "right_order": "{{right_wires}}" } }'
+  infra_node: worker
+  command: --request /input/compare.json --output /output
+  output_mount_configurations:
+  - mount_path: /output
+    output_name: compareResult
+    output_description: JSON result with operation, provenance and scientific limits, or structured failure.
+    auto_promote: false
