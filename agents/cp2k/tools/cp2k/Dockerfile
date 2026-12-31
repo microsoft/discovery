@@ -51,7 +51,7 @@ RUN micromamba create -n cp2kenv -c conda-forge --quiet -y \
         openmpi \
         "libxc>=6,<7" fftw openblas scalapack "libxsmm=1.17" \
         "dftd4>=3.0,<4" \
-        "libint>=2.6" \
+        "libint=2.9.0" \
         numpy scipy matplotlib-base pandas ase pymatgen \
         patchelf \
         cp2k-input-tools mdanalysis \
@@ -64,6 +64,18 @@ RUN micromamba create -n cp2kenv -c conda-forge --quiet -y \
 
 # Environment for the build — CE is the conda env prefix
 ENV CE=/opt/conda/envs/cp2kenv
+
+# pkg-config shims: current conda-forge scalapack.pc "Requires: mpi lapack", but conda openmpi ships
+# ompi.pc (not mpi.pc) and openblas ships openblas.pc (not lapack.pc/blas.pc), so CP2K's FindSCALAPACK
+# fails. Alias each missing name to the package that provides it.
+RUN PC=${CE}/lib/pkgconfig && \
+    for pair in mpi:ompi lapack:openblas blas:openblas; do \
+        want=${pair%%:*}; have=${pair##*:}; \
+        if [ ! -f "$PC/$want.pc" ]; then \
+            test -f "$PC/$have.pc" || { echo "FATAL: $have.pc not found in $PC"; ls "$PC"; exit 1; }; \
+            ln -s "$have.pc" "$PC/$want.pc" && echo "=== $want.pc -> $have.pc shim installed ==="; \
+        fi; \
+    done
 ENV PATH="${CE}/bin:${PATH}"
 ENV LD_LIBRARY_PATH="${CE}/lib"
 # LibXSMM 1.17 provides CP2K 2024.2's required extensions and ships .pc files in lib/.
