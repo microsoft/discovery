@@ -69,13 +69,21 @@ Go straight to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **
 5. **Attach the guide.** Use the attachment button in the same chat to select the saved guide. Keep the four inputs in the project's `files` folder.
 6. Go to [Step 1](#step-1-set-up-and-confirm-the-environment) and paste **B**. Chat checks your copies; it does not download replacements.
 
+### About approval boxes
+
+Discovery shows an approval box the first time chat wants to use each kind of action, such as running a command, opening a web link, reading or writing a file, or calling an agent. It's there so you can see what's about to run.
+
+- **To review each action,** click **Allow once**. The scenario works the same way, with more clicks.
+- **To move faster,** click the blue button if it says **Allow for this session** (or **Allow all for this session**). Otherwise click the **▾ arrow** next to **Allow once** and choose the **session** option. Do this each time a new box appears.
+- **What that allows:** chat can repeat that kind of action without asking again, in this chat only, until you close or reopen it. It doesn't apply to other chats or projects.
+- **What it doesn't skip:** chat's own Yes/No questions before it downloads, installs or starts the computation. You still answer those.
+- **Why you see several:** each kind of action asks once, so expect a few boxes at the start of each step. If you reopen the chat, they start again.
+
 ### Step 1: Set up and confirm the environment
 
 Use **Discovery** for Step 1. In the local chat, no agent tag beside the model means you’re using Discovery. If a specialist tag is there, click its **×** to return to Discovery.
 
-**Send prompt A or B below. If a tool permission request appears:**
-
-If the blue button already says **Allow all for this session**, click it once. Otherwise use the **▾ arrow** next to **Allow Once**, choose the **session** option, and confirm if the card stays open. Use this only for tools you trust. It applies to that session and scope, not every future chat or the experiment itself.
+**Send prompt A or B below.** For approval boxes, see [About approval boxes](#about-approval-boxes).
 
 **A. Discovery — copy and send if the assistant should download the files:**
 
