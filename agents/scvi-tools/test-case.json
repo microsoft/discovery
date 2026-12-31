@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. The source worker's seeded synthetic count matrix, 32 cells by 64 features, and its small model configuration. Worker-provisioned prerequisite, not an attachment. Confirm the specified fixture and runtime are present on the target; if absent, hold. Do not download or substitute inputs or models.",
+  "prompt": "Fit the native scVI model on its existing artificial count matrix for the two-epoch GPU smoke. Return the latent representation and the saved model with the device evidence.",
+  "expected": "The trained-state flag and native GPU residency are both evidenced for this run. The latent representation contains 32 rows and three finite values per row; the saved model is nonempty. Reject: Embedding shape alone or returning an existing model without fitting the synthetic data does not count. Require this worker invocation, its uniquely paired native result and the underlying measurements or artifacts requested above. The named checks must be booleans in the fresh worker document. Prior author-reported checks are expectations, not observations here.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

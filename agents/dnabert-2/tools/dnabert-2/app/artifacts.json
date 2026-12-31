@@ -1,0 +1,18 @@
+{
+  "repository": "zhihan1996/DNABERT-2-117M",
+  "revision": "7bce263b15377fc15361f52cfab88f8b586abda0",
+  "destination": "/opt/models/dnabert-2",
+  "files": {
+    "LICENSE": {"git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"},
+    "README.md": {"git_blob": "410d645508f093b25c6cbc1e08bd0e4465b38d45"},
+    "bert_layers.py": {"git_blob": "611b73d92807d1a22ad5790cda9e234db35827e8"},
+    "bert_padding.py": {"git_blob": "4da59be166036b2df98589a0e0b5d01a7044747d"},
+    "configuration_bert.py": {"git_blob": "b27bed3d8ae09cd13fe64f8805bc2aef24e1ffec"},
+    "flash_attn_triton.py": {"git_blob": "b2b946c06f8430153de15227b232d070e0fd62c9"},
+    "config.json": {"git_blob": "8a18497de4d4a3f1cd183e90766f4a06fa25c8d4"},
+    "generation_config.json": {"git_blob": "426f45119f533966a103be6217eea279e963b5d4"},
+    "tokenizer.json": {"git_blob": "3b3ab6d7aaf96050dbb992924867043e98bc4332"},
+    "tokenizer_config.json": {"git_blob": "6623217350bd5b1eff2dd4830e6872699d3dc5cd"},
+    "pytorch_model.bin": {"sha256": "7ff39ec77a484dd01070a41bfd6e95cdd7247bec80fe357ab43a4be33687aeba", "size": 468354983}
+  }
+}

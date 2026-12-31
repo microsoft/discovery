@@ -1,0 +1,28 @@
+schema_version: 1
+name: proteinmpnn
+status: ready-for-build
+license_review:
+  status: approved
+  source: https://github.com/dauparas/ProteinMPNN/blob/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57/LICENSE
+  notes: MIT license verified; selected weights are tracked in the same licensed repository. Retain source and license in image.
+upstream:
+  url: https://github.com/dauparas/ProteinMPNN
+  revision: 8907e6671bfbfc92303b5f79c4b5e6ce47cdef57
+image_tag: 0.1.0
+python_executable: python3
+model_artifacts:
+  - identity: vanilla_model_weights/v_48_020.pt
+    license: MIT
+    source: https://github.com/dauparas/ProteinMPNN/blob/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57/vanilla_model_weights/v_48_020.pt
+    provisioning: Included by immutable source checkout; build smoke loads state_dict strictly on CPU.
+validation:
+  build_command: python3 /app/build_smoke.py
+  gpu_command: python3 /app/gpu_smoke.py
+  scientific_smoke: Design two 12-residue sequences on a synthetic backbone using pretrained v_48_020; require valid FASTA, finite model scores, and finite saved log probabilities.
+compatibility:
+  framework: torch 2.2.1, CUDA 12.1, NumPy 1.23.5
+  evidence:
+    - https://github.com/dauparas/ProteinMPNN/blob/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57/README.md
+    - https://github.com/dauparas/LigandMPNN/blob/26ec57ac976ade5379920dbd43c7f97a91cf82de/requirements.txt
+    - https://docs.nvidia.com/cuda/hopper-compatibility-guide/index.html
+  notes: ProteinMPNN uses ordinary PyTorch operations without custom CUDA extensions; use the explicitly upstream-pinned sister implementation stack, not torch latest. H100 execution still requires cloud GPU validation.

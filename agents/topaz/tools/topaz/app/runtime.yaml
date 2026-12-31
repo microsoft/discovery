@@ -1,0 +1,65 @@
+schema_version: 1
+name: topaz
+status: ready-for-build
+license_review:
+  status: approved
+  source: https://github.com/tbepler/topaz/blob/58fe52370f4accb8215525df2ea8f2c7ee6d340a/LICENSE
+  notes: GPLv3 covers the source tree, including the tracked pretrained detector; no separate model restriction or model-directory license is present in this pinned tree. Corresponding complete source, checkpoint and LICENSE are retained in /opt/src/topaz.
+upstream:
+  url: https://github.com/tbepler/topaz
+  revision: 58fe52370f4accb8215525df2ea8f2c7ee6d340a
+image_tag: 0.1.0
+python_executable: python3
+model_artifacts:
+  - &packaged_model
+    name: resnet8_u64
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/detector/resnet8_u64.sav
+    revision: 58fe52370f4accb8215525df2ea8f2c7ee6d340a
+    sha256: d8de1df60ce9f18c62b24a936ef8c45e06a06e3e67fc14709d329245985c16f5
+    license: GPL-3.0
+    license_source: https://github.com/tbepler/topaz/blob/58fe52370f4accb8215525df2ea8f2c7ee6d340a/LICENSE
+    provisioning: Installed directly from licensed immutable source; artifacts.json records all eleven shipped checkpoint SHA256s and sizes, verified by build smoke. Only resnet8_u64 scientific inference is GPU-smoked.
+  - <<: *packaged_model
+    name: resnet8_u32
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/detector/resnet8_u32.sav
+    sha256: c1e4e6fdf4cd5368f95198baf27b49f777c3cf6f92330322e7d4e5ef3fcc6423
+  - <<: *packaged_model
+    name: resnet16_u32
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/detector/resnet16_u32.sav
+    sha256: 476d210960bf273d406295dba76bf1f45ed8021e4c5bda46d2376d250ca3bd56
+  - <<: *packaged_model
+    name: resnet16_u64
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/detector/resnet16_u64.sav
+    sha256: 00d224629a5dc0c2dc122cca11e47c25f5f850d08f9e7f71f54bcf8037d52c46
+  - <<: *packaged_model
+    name: affine_L1_v0.2.2
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/denoise/affine_L1_v0.2.2.sav
+    sha256: b1520173a87954ccd1df641a071d712d795763baf735d0f4fcc8f0ba0dd7aa35
+  - <<: *packaged_model
+    name: fcnn_L1_v0.2.2
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/denoise/fcnn_L1_v0.2.2.sav
+    sha256: f95402e81e00b44f5f0569511929e24495b7939eee94120d2ffb0cc3844f87d3
+  - <<: *packaged_model
+    name: unet-3d-10a-v0.2.4
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/denoise/unet-3d-10a-v0.2.4.sav
+    sha256: 9011778cc231d667146435eba241fa984783624eaf18b929a0eabf23df527c3a
+  - <<: *packaged_model
+    name: unet-3d-20a-v0.2.4
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/denoise/unet-3d-20a-v0.2.4.sav
+    sha256: aa1df1163417f78ad88aa59f7b86856b2f43be7ae910b188de3fa4f9f9ec1ab2
+  - <<: *packaged_model
+    name: unet_L2_v0.2.1
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/denoise/unet_L2_v0.2.1.sav
+    sha256: a29f4ef2518ad11590e52b825fa847670d5e6f969dcd9867d6724468b383ea33
+  - <<: *packaged_model
+    name: unet_L2_v0.2.2
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/denoise/unet_L2_v0.2.2.sav
+    sha256: 02709ad0bfe382f221b7ed9d4f9c14981689c2e0222e004036f925a002819c3e
+  - <<: *packaged_model
+    name: unet_small_L1_v0.2.2
+    source: https://raw.githubusercontent.com/tbepler/topaz/58fe52370f4accb8215525df2ea8f2c7ee6d340a/topaz/pretrained/denoise/unet_small_L1_v0.2.2.sav
+    sha256: bae9b9f81de2d115cc3d6b41854de2e23178962487a8d2c9e6744cc2348ce352
+validation:
+  build_command: python3 /app/build_smoke.py
+  gpu_command: python3 /app/gpu_smoke.py
+  scientific_smoke: Run native pretrained Topaz ResNet8 micrograph scoring on a synthetic 96x96 micrograph on CUDA; validate native dense logits, nonzero variance and extracted local-maxima coordinates. This tests compatibility, not particle-picking accuracy.

@@ -1,35 +1,15 @@
-# Source-only ProteinMPNN scaffold. No image has been built.
-FROM nvidia/cuda:12.2.2-cudnn8-devel-ubuntu22.04
-
-# Remove this gate only after provisioning and reviewing runtime-plan.yaml.
-RUN printf '%s\n' 'Scaffold only: scientific dependencies and model artifacts are not provisioned. Complete runtime-plan.yaml before building a release.' >&2; exit 1
-
-ENV DEBIAN_FRONTEND=noninteractive \
-    PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    MPLBACKEND=Agg \
-    HF_HOME=/cache \
-    PYTHONPATH=/app \
-    OMP_NUM_THREADS=1
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 python3-pip ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install a pinned, compatible ProteinMPNN runtime here.
-# Upstream: https://github.com/dauparas/ProteinMPNN
-# Planned stack: PyTorch with CUDA, NumPy, ProteinMPNN source and helper scripts
-# Do not fetch restricted checkpoints or embed credentials in this build.
-
-COPY proteinmpnn_utils.py /app/
-COPY test_proteinmpnn_utils.py /app/
-COPY runtime-plan.yaml /app/
-
-RUN groupadd --gid 1000 appuser && \
-    useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash appuser && \
-    mkdir -p /input /output /workdir /cache && \
-    chown -R 1000:1000 /app /output /workdir /cache
-
+# Recovered from exampleagentsacr.azurecr.io/proteinmpnn:0.1.0 (built 2026-11-01). Base image inferred from the build history.
+FROM pytorch/pytorch:2.2.1-cuda12.1-cudnn8-runtime
+ENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git && rm -rf /var/lib/apt/lists/*
+RUN python3 -m pip install --no-cache-dir numpy==1.23.5
+RUN git clone https://github.com/dauparas/ProteinMPNN.git /opt/ProteinMPNN && git -C /opt/ProteinMPNN checkout --detach 8907e6671bfbfc92303b5f79c4b5e6ce47cdef57 && mkdir -p /usr/share/licenses/proteinmpnn && cp /opt/ProteinMPNN/LICENSE /usr/share/licenses/proteinmpnn/
+ENV PYTHONPATH=/app:/opt/ProteinMPNN HOME=/home/appuser XDG_CACHE_HOME=/cache TORCH_HOME=/cache/torch
+WORKDIR /app
+COPY app/ /app
+RUN useradd --create-home --uid 10001 --shell /bin/bash appuser && mkdir -p /input /output /workdir /cache && chown -R appuser:appuser /app /output /workdir /cache
 USER appuser
+RUN python3 /app/build_smoke.py
 WORKDIR /workdir
+RUN cd / && python3 -c "from pathlib import Path; import proteinmpnn_utils as helper; assert Path(helper.__file__).parent == Path('/app'); assert callable(helper.save_final_results); print('Root-context Discovery helper import passed')"
 CMD ["/bin/bash"]

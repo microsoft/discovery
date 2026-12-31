@@ -1,0 +1,65 @@
+schema_version: 1
+name: scgpt
+status: ready-for-build
+license_review:
+  status: approved
+  source: https://github.com/bowang-lab/scGPT/blob/0cd3c73779e93e999789d52b4412e6c23baaa02b/LICENSE
+  notes: MIT code license verified at release 0.2.4. Source and license retained. No externally pretrained weights, gene vocabulary, or transcriptome data are bundled; smoke explicitly trains a small native model from scratch.
+upstream:
+  url: https://github.com/bowang-lab/scGPT
+  revision: 0cd3c73779e93e999789d52b4412e6c23baaa02b
+image_tag: 0.1.0
+python_executable: python3
+model_artifacts: []
+dependency_compatibility:
+  python_version: "3.10"
+  pandas_version: "2.0.3"
+  numpy_version: "1.26.4"
+  notes: ACR db20 failed because pandas 1.5.3 violated scib 1.1.5 pandas>=2. Pandas 2.0.3 satisfies every pinned direct pandas constraint, avoids AnnData's excluded 2.0.1 and Scanpy's excluded 2.1.2, and has an official CPython 3.10 manylinux x86_64 wheel. NumPy 1.26.4 satisfies pandas, SciPy, scikit-learn and Numba constraints. This is verified dependency metadata, not a successful container rebuild claim.
+  pandas_requirements:
+    scgpt:
+      version: "0.2.4"
+      specifier: ">=1.3.5"
+      source: https://pypi.org/pypi/scgpt/0.2.4/json
+    scib:
+      version: "1.1.5"
+      specifier: ">=2"
+      source: https://pypi.org/pypi/scib/1.1.5/json
+    scanpy:
+      version: "1.9.8"
+      specifier: ">=1.1.1,!=2.1.2"
+      source: https://pypi.org/pypi/scanpy/1.9.8/json
+    scvi-tools:
+      version: "0.20.3"
+      specifier: ">=1.0"
+      source: https://pypi.org/pypi/scvi-tools/0.20.3/json
+    anndata:
+      version: "0.9.2"
+      specifier: ">=1.1.1,!=2.0.1"
+      source: https://pypi.org/pypi/anndata/0.9.2/json
+    mudata:
+      version: "0.2.3"
+      specifier: ""
+      source: https://pypi.org/pypi/mudata/0.2.3/json
+    datasets:
+      version: "2.21.0"
+      specifier: ""
+      source: https://pypi.org/pypi/datasets/2.21.0/json
+    cell-gears:
+      version: "0.0.2"
+      specifier: ""
+      source: https://pypi.org/pypi/cell-gears/0.0.2/json
+      evidence: Actual db20 pip transcript confirms the unbounded pandas dependency; this release's PyPI JSON omits Requires-Dist.
+  numpy_requirements:
+    pandas: ">=1.21.0"
+    scipy: ">=1.21.6,<1.28.0"
+    scikit-learn: ">=1.17.3,<2.0"
+    numba: ">=1.22,<1.27"
+supported_scope:
+  - Native PyTorch transformer expression modeling and adaptation on CUDA; torchtext 0.18.0 is paired with its matching PyTorch 2.3.0 ABI.
+  - User-supplied, separately authorized matching vocabularies and checkpoints; none downloaded automatically.
+  - JAX dependencies use CPU only; FlashAttention is optional upstream and not selected.
+validation:
+  build_command: python3 /app/build_smoke.py
+  gpu_command: python3 /app/gpu_smoke.py
+  scientific_smoke: Train native scGPT TransformerModel on four synthetic cells and sixteen gene tokens for three masked-expression optimization steps on CUDA; verify finite expression predictions, 4x32 cell embeddings, nonzero gradients and changed decoder weights. Compatibility only, not biologically predictive.

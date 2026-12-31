@@ -1,0 +1,31 @@
+schema_version: 1
+name: cellpose
+status: ready-for-build
+license_review:
+  status: approved
+  source: https://github.com/MouseLand/cellpose/blob/a54cb48849b7e225a81e8e43dcb042d42427f543/LICENSE
+  notes: BSD-3-Clause code and immutable official CPSAM model-card BSD-3-Clause declaration verified separately. Upstream README says training data are CC-BY-NC; those data are not redistributed. Data provenance does not itself relicense model weights; the explicit BSD artifact declaration is used, without claiming unrestricted rights in its training datasets. SAM implementation is Apache-2.0, not inherently noncommercial. DINO artifacts are not included.
+upstream:
+  url: https://github.com/MouseLand/cellpose
+  revision: a54cb48849b7e225a81e8e43dcb042d42427f543
+image_tag: 0.1.0
+python_executable: python3
+model_artifacts:
+  - name: cpsam
+    source: https://huggingface.co/mouseland/cellpose-sam
+    revision: 7c61431b5fbb078f3296754bd15d9f51b320f837
+    sha256: e1440429eb384f95afe32bcba6510f90d518eaedc917ede549bed6804004abe2
+    license: BSD-3-Clause
+    license_source: https://huggingface.co/mouseland/cellpose-sam/blob/7c61431b5fbb078f3296754bd15d9f51b320f837/README.md
+    provisioning: Only immutable cpsam and its model card are fetched during build; artifact size and SHA256 verified. No dataset, SAM base weights or DINO model is downloaded. Exact local checkpoint path prevents Cellpose fallback download.
+supported_scope:
+  - Cellpose 4.2.1.1 CPSAM segmentation and compatible fine-tuning on user-supplied microscopy data.
+  - Always select /opt/models/cellpose/cpsam explicitly; the release default cpsam_v2 is not bundled or approved by this context.
+  - Synthetic image smoke validates native mask/flow output structure, not segmentation accuracy.
+unsupported_scope:
+  - CPDINO models and their additional unverified artifact dependencies.
+  - Automatic default-model downloads from mutable upstream URLs.
+validation:
+  build_command: python3 /app/build_smoke.py
+  gpu_command: python3 /app/gpu_smoke.py
+  scientific_smoke: Load the verified actual CPSAM checkpoint and segment a synthetic 128x128 microscopy image with CellposeModel.eval on CUDA; check native integer instance masks and finite, spatially varying flow and cell-probability fields, preserving output dimensions.

@@ -1,0 +1,35 @@
+schema_version: 1
+name: dnabert-2
+status: ready-for-build
+license_review:
+  status: approved
+  source: https://huggingface.co/zhihan1996/DNABERT-2-117M/blob/7bce263b15377fc15361f52cfab88f8b586abda0/LICENSE
+  notes: Official MAGICS-LAB source and author-hosted immutable model repository both contain Apache-2.0 LICENSE. Checkpoint-provided Python source has Apache headers and was inspected; the repository has no separately restrictive artifact license. Both code and artifact licenses remain in image.
+upstream:
+  url: https://github.com/MAGICS-LAB/DNABERT_2
+  revision: f25bed9ee20db966dff39e5c1571249d04e36404
+image_tag: 0.1.0
+python_executable: python3
+model_artifacts:
+  - name: DNABERT-2-117M
+    source: https://huggingface.co/zhihan1996/DNABERT-2-117M
+    revision: 7bce263b15377fc15361f52cfab88f8b586abda0
+    sha256: 7ff39ec77a484dd01070a41bfd6e95cdd7247bec80fe357ab43a4be33687aeba
+    license: Apache-2.0
+    license_source: https://huggingface.co/zhihan1996/DNABERT-2-117M/blob/7bce263b15377fc15361f52cfab88f8b586abda0/LICENSE
+    provisioning: Explicit file allowlist downloaded at build; checkpoint SHA256 and all source/tokenizer Git blob identities checked by provision_artifacts.py. Runtime loads only pinned local code and weights with networking disabled.
+source_adapter:
+  source: https://huggingface.co/zhihan1996/DNABERT-2-117M/blob/7bce263b15377fc15361f52cfab88f8b586abda0/bert_layers.py
+  original_git_blob: 611b73d92807d1a22ad5790cda9e234db35827e8
+  derived_source_sha256: 29b421a9847feda375836e7e9907a34accef2ea70267cbb91a87855bca49dd6a
+  license_source: https://huggingface.co/zhihan1996/DNABERT-2-117M/blob/7bce263b15377fc15361f52cfab88f8b586abda0/LICENSE
+  notes: ACR db2b failed because the eager flash_attn_triton import initialized a GPU driver on the CPU builder before backend configuration was applied. The separately marked local adapter replaces only that import block with the upstream None sentinel, explicitly selecting the existing native PyTorch attention branch before model import. Original source remains immutable and every original checksum is still verified; all derived files are verified against their original identities or the exact documented transformation. No Torch/Triton global monkeypatch, GPU spoofing, attention-math change, dropout override or checkpoint replacement.
+supported_scope:
+  - Official BPE tokenizer and pretrained DNA sequence representations with native PyTorch CUDA attention.
+  - A verified local source adapter explicitly selects upstream native PyTorch attention before any Triton import; original configured dropout remains unchanged. The old Triton kernel is not imported or executed.
+  - No newly initialized pooler is added; the pretrained encoder alone supplies sequence embeddings.
+validation:
+  build_command: python3 /app/build_smoke.py
+  gpu_command: python3 /app/gpu_smoke.py
+  cpu_smoke: Strictly load the original pretrained encoder through the verified native-only source adapter and execute CPU DNA embedding inference; compare native packed attention and its input gradients to dense valid-token scaled-softmax attention with nonzero ALiBi bias and unequal padded sequence lengths.
+  scientific_smoke: Tokenize two synthetic 256-base DNA sequences with the official BPE tokenizer, run the actual 117M pretrained encoder on CUDA, and verify finite token and masked-mean sequence embeddings with 768 features. Compatibility only, not downstream predictive accuracy.

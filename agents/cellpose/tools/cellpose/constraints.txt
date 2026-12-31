@@ -1,0 +1,10 @@
+torch==2.6.0
+torchvision==0.21.0
+torchaudio==2.6.0
+numpy==2.2.6
+scipy==1.15.3
+opencv-python-headless==4.11.0.86
+segment-anything==1.0
+imagecodecs==2025.3.30
+tifffile==2025.5.10
+setuptools==75.8.0
