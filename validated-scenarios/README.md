@@ -10,6 +10,7 @@ the scenario README for the appropriate starting point.
 | [BioPharma](biopharma/README.md) | [CDK Target Selection and Lead Discovery](biopharma/cdk-frozen-reference/README.md) | Reruns the analysis of a CDK lead-discovery campaign from its saved results and checks it against the validated reference. | GPT-6 Astra | About 1.5 hours the first time (45 min setup, 45 min run) | Ready to run from its guide link; all required files available. Fresh end-to-end run not yet recorded. |
 | [Bookshelf](bookshelf/README.md) | [SCLC treatment literature research](bookshelf/sclc-literature/README.md) | Builds a Bookshelf from 15 open-access papers and answers a cited research question. | GPT-6 Astra | About 15 to 25 minutes | Available. Tested end to end on Windows 11 x64. |
 | [Chemistry and Materials Science](cms/README.md) | [Moisturizer formulation](cms/moisturizer-formulation/README.md) | Use five sample formulations and 13 skincare papers to plan the next five experiments. | GPT-6.1-sol | Full run not measured | Guide available; end-to-end validation pending. |
+| [Silicon and Physics (SiPhy)](siphy/README.md) | [CoreSPI specification to verified RTL](siphy/corespi-spec-to-rtl/README.md) | Turns Microchip's public CoreSPI handbook into a specification, RTL and an independently simulated design with four chip agents. | GPT-6.1-sol | Not measured | Guide available; end-to-end validation pending. |
 
 Run times come from each scenario's measured run and vary with your machine and network.
 Found a problem? [Report it](https://github.com/microsoft/discovery/issues/new?template=validated-scenario-feedback.yml) with the scenario, the step and what you saw.
@@ -47,7 +48,7 @@ Each scenario README gives the exact clicks, the model and the guide link.
 Available now: **BioPharma** and **Bookshelf**. The **Chemistry and Materials Science** moisturizer guide is ready to try while its validation finishes; it switches agents during its run, and its README names the agent for every prompt.
 
 **Do I need Docker?** Usually not. Each README's **What you need** table has a
-**Container runtime** row. BioPharma and Bookshelf need none; CMS moisturizer needs one. Validated Scenarios that
+**Container runtime** row. BioPharma and Bookshelf need none; CMS moisturizer and SiPhy CoreSPI need one. Validated Scenarios that
 run container tools need one container engine: we recommend free
 [Podman](https://podman.io/docs/installation), and Docker works if you already
 have it. Docker Desktop is never required; it needs a paid per-user

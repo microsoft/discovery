@@ -1,0 +1,28 @@
+{
+  "id": "siphy-corespi-spec-to-rtl-sources",
+  "version": 1,
+  "checkedOn": "2026-12-17",
+  "handbook": {
+    "title": "CoreSPI v5.2 Handbook (HB0089, revision 6.0, April 2018)",
+    "publisher": "Microchip Technology",
+    "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/UserGuides/ip_cores/directcores/CoreSPI_HB.pdf",
+    "localPath": "sources/CoreSPI_HB.pdf",
+    "bytes": 502147,
+    "sha256": "3089a5405f8847589a37d18e6817269faa9a9828539a3f2b2de0d77b376f4cc5",
+    "rights": "Download from Microchip at run time for your own use; do not redistribute. The handbook does not license Microchip's CoreSPI IP. The generated RTL is an original implementation."
+  },
+  "catalog": {
+    "repository": "https://github.com/microsoft/discovery",
+    "revision": "4b0af02943d73676c08a2293cf8019732440bfee",
+    "agents": [
+      {"name": "hardware-spec-dev", "path": "agents/hardware-spec-dev", "tools": []},
+      {"name": "chip-rtl-design", "path": "agents/chip-rtl-design", "tools": [{"path": "agents/chip-rtl-design/tools/rtl-design", "image": "rtl-design:latest"}]},
+      {"name": "chip-rtl-lint", "path": "agents/chip-rtl-lint", "tools": [{"path": "agents/chip-rtl-lint/tools/rtl-lint", "image": "rtl-lint:latest"}]},
+      {"name": "chip-functional-verification", "path": "agents/chip-functional-verification", "tools": [{"path": "agents/chip-functional-verification/tools/functional-verification", "image": "functional-verification:latest"}]}
+    ],
+    "skills": [
+      {"name": "chip-report-gen", "path": "skills/chip-report-gen", "installTo": ".github/skills/chip-report-gen"}
+    ],
+    "installer": "skills/add-example-agents/SKILL.md (Local Copilot target)"
+  }
+}
