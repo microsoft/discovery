@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-06-01T21:28:53Z",
+  "generated_at": "2026-12-17T09:29:40Z",
   "entries": [
     {
       "name": "aizynthfinder",
@@ -18,6 +18,27 @@
         "retrosynthesis",
         "drug-discovery",
         "trained-model"
+      ]
+    },
+    {
+      "name": "allegro",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/allegro",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/allegro/tools/allegro"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Local equivariant interatomic potential training and inference using Allegro.",
+      "tags": [
+        "atomistic",
+        "molecular-dynamics",
+        "gnn",
+        "trained-model",
+        "gpu",
+        "python"
       ]
     },
     {
@@ -41,6 +62,25 @@
       ]
     },
     {
+      "name": "alphafold-db",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/alphafold-db",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/alphafold-db/tools/alphafold-db"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Retrieve precomputed protein structure predictions and confidence scores from the AlphaFold Protein Structure Database (no inference).\n",
+      "tags": [
+        "structural-biology",
+        "protein-structure",
+        "alphafold",
+        "api"
+      ]
+    },
+    {
       "name": "ambertools",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -55,6 +95,63 @@
       "tags": [
         "molecular-dynamics",
         "biomolecular-simulation"
+      ]
+    },
+    {
+      "name": "aqcat",
+      "type": "agent",
+      "publisher_name": "SandboxAQ",
+      "path": "agents/aqcat",
+      "version": "1.0.0",
+      "associated_tools": [],
+      "foundry_tools": [
+        "aqcat"
+      ],
+      "supported_regions": [],
+      "description": "Computational catalysis agent backed by SandboxAQ AQCat. Calculates adsorption and binding energies and surface reactivity for adsorbate-surface systems, and ranks adsorbate binding across candidate surfaces. Reached over the SandboxAQ AI Simulation Platform MCP endpoint.\n",
+      "tags": [
+        "materials-science",
+        "materials-discovery",
+        "computational-chemistry",
+        "chemistry"
+      ]
+    },
+    {
+      "name": "aqpotency",
+      "type": "agent",
+      "publisher_name": "SandboxAQ",
+      "path": "agents/aqpotency",
+      "version": "1.0.0",
+      "associated_tools": [],
+      "foundry_tools": [
+        "aqpotency"
+      ],
+      "supported_regions": [],
+      "description": "Small-molecule potency agent backed by SandboxAQ AQPotency. Predicts binding potency with uncertainty for a molecule against a protein target, scans molecules against predefined safety, kinome, and proteome panels, and checks selectivity against named off-targets. Reached over the SandboxAQ AI Simulation Platform MCP endpoint.\n",
+      "tags": [
+        "drug-discovery",
+        "binding-affinity",
+        "safety-screening",
+        "bioactivity"
+      ]
+    },
+    {
+      "name": "ase",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/ase",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/ase/tools/ase"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Workflow layer for atomistic simulations. Builds, manipulates, and optimizes atomic structures and orchestrates calculators, with a built-in EMT potential for fast CPU relaxations.\n",
+      "tags": [
+        "materials-science",
+        "atomistic",
+        "optimization",
+        "ase"
       ]
     },
     {
@@ -76,6 +173,26 @@
       ]
     },
     {
+      "name": "autodock-gpu",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/autodock-gpu",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/autodock-gpu/tools/autodock-gpu"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for GPU-accelerated AutoDock4 docking and virtual screening using AutoDock-GPU.",
+      "tags": [
+        "docking",
+        "virtual-screening",
+        "drug-discovery",
+        "gpu",
+        "python"
+      ]
+    },
+    {
       "name": "bindingdb",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -91,6 +208,66 @@
         "binding-affinity",
         "drug-discovery",
         "database"
+      ]
+    },
+    {
+      "name": "biopython",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/biopython",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/biopython/tools/biopython"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Foundational bioinformatics toolkit for sequence I/O and analysis: parse FASTA/GenBank/PDB, compute sequence statistics, translate, and manipulate biological sequences.\n",
+      "tags": [
+        "bioinformatics",
+        "sequences",
+        "fasta",
+        "genbank",
+        "biopython"
+      ]
+    },
+    {
+      "name": "blast-plus",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/blast-plus",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/blast-plus/tools/blast-plus"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Local sequence similarity search using the NCBI BLAST+ suite. Build custom databases and run blastn/blastp/blastx against them entirely offline.\n",
+      "tags": [
+        "bioinformatics",
+        "sequence-search",
+        "blast",
+        "alignment"
+      ]
+    },
+    {
+      "name": "bo-doe",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/bo-doe",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/bo-doe/tools/bodoe"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Expert agent for Bayesian optimization and design of experiments. Plans experimental campaigns, generates classical, space-filling and mixture designs, fits Gaussian-process surrogates, and suggests the next batch of experiments for single- or multi-objective goals under hard constraints. Runs in a general Python environment with BoTorch available, so it can delegate to BoTorch directly when an unconstrained problem is better served that way.\n",
+      "tags": [
+        "optimization",
+        "machine-learning",
+        "statistics",
+        "data-analysis",
+        "materials-discovery",
+        "python"
       ]
     },
     {
@@ -150,6 +327,45 @@
       ]
     },
     {
+      "name": "cantera",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/cantera",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/cantera/tools/cantera"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Chemical kinetics, thermodynamics, and transport for combustion and reacting flows. Compute equilibria and simulate reactors on CPU.\n",
+      "tags": [
+        "chemical-kinetics",
+        "thermodynamics",
+        "combustion",
+        "cantera"
+      ]
+    },
+    {
+      "name": "cellpose",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/cellpose",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/cellpose/tools/cellpose"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for GPU cell and nucleus instance segmentation using Cellpose.",
+      "tags": [
+        "life-sciences",
+        "data-analysis",
+        "machine-learning",
+        "gpu",
+        "python"
+      ]
+    },
+    {
       "name": "chemberta",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -206,6 +422,758 @@
       ]
     },
     {
+      "name": "chgnet",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chgnet",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/chgnet/tools/chgnet"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Charge-informed crystal graph potential calculations for inorganic solids using CHGNet.",
+      "tags": [
+        "atomistic",
+        "molecular-dynamics",
+        "gnn",
+        "trained-model",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "chip-analog-spice",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-analog-spice",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-analog-spice/tools/analog-spice"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware analog schematic and SPICE agent driven by ngspice (+ Xschem netlisting), consuming the PDK Binding (device models, corner) and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "analog",
+        "spice",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-antenna-erc",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-antenna-erc",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/chip-antenna-erc/tools/antenna-erc"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware Antenna and ERC agent driven by KLayout, consuming the PDK Binding (antenna ratios / ERC rules) and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-assertion-generation",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-assertion-generation",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-assertion-generation/tools/assertion-generation"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic assertion generator that authors non-vacuous SystemVerilog assertions (SVA) and cover properties capturing design and protocol intent from the shared verification plan (vplan). Drives SVA authoring + SymbiYosys/Yosys formal checkability screening and reports assertions with formal-checkability status directly in chat.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-cdc-rdc-signoff",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-cdc-rdc-signoff",
+      "version": "1.4.0",
+      "associated_tools": [
+        "agents/chip-cdc-rdc-signoff/tools/cdc-rdc"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic CDC/RDC signoff using Yosys and optional bounded formal checks. Enumerates crossings, checks synchronizers, and treats each multi-bit bus as one coherency obligation. Missing gray/handshake/qualifier/FIFO schemes fail closed. Formal evidence covers source-domain obligations only, to the recorded depth; metastability settling and reconvergence remain structural.",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-code-coverage",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-code-coverage",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-code-coverage/tools/code-coverage"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic code coverage agent. Measures and closes structural coverage (line, toggle, branch, condition/expression, FSM-state) of RTL under the regression. It infers coverage intent from natural language, drives Verilator --coverage and Icarus, analyzes unreachable items, manages exclusions/waivers, and reports coverage closure directly in chat.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-constraints-sdc",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-constraints-sdc",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-constraints-sdc/tools/constraints"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware constraints agent driven by the OpenROAD/OpenSTA tool set. Authors SDC from derived netlist structure plus caller-supplied timing intent, lints the result in the same run, and measures constraint coverage against the enumerated endpoint population. Never defaults a clock period, I/O budget or exception. Consumes the PDK Binding and emits a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-cts",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-cts",
+      "version": "1.2.0",
+      "associated_tools": [
+        "agents/chip-cts/tools/cts"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware cts agent driven by the OpenROAD tool set, consuming the PDK Binding and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-debug-root-cause",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-debug-root-cause",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-debug-root-cause/tools/debug"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic verification-failure debugger. Buckets failures by error signature, parses the VCD waveform for X-states, stuck signals and activity around the failure, reduces a failing stimulus by real delta debugging against an executed oracle, and establishes determinism by re-running the reproducer rather than by inspecting a seed field. Reports anything it could not execute or read as not_assessable.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-design-intent",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-design-intent",
+      "version": "1.2.0",
+      "associated_tools": [
+        "agents/chip-design-intent/tools/design-intent"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic design-intent / requirements agent: normalizes requirements into a machine-checkable specification and allocates PPA budgets with closure checking. Deterministic, no external engine. Emits a Common Design Envelope.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-dfm-litho-yield",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-dfm-litho-yield",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-dfm-litho-yield/tools/dfm"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware KLayout geometry screening for windowed density, lithography-risk patterns, critical area, and Poisson random-defect yield. PDK limits are required; missing defect densities gate the result rather than inflate yield. OPC, resist and process-window simulation are outside scope. Emits a Common Design Envelope, not an OPC-readiness verdict.",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-dft",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-dft",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-dft/tools/dft"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware Design-for-Test agent driven by pinned Yosys. Performs honest sequential-element classification, binding-approved scan insertion with functional equivalence, scan-aware stuck-at ATPG, and structural plus simulated scan-chain integrity. Emits a hashed Common Design Envelope. Validated on sky130.\n",
+      "tags": [
+        "eda",
+        "dft",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-drc",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-drc",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/chip-drc/tools/drc"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware Design Rule Check agent driven by KLayout batch DRC, consuming the PDK Binding (DRC rule deck) and emitting a Common Design Envelope. DRC is a mandatory tapeout gate. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-eco",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-eco",
+      "version": "1.6.0",
+      "associated_tools": [
+        "agents/chip-eco/tools/eco"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware signoff ECO agent. Sits between signoff STA rung-1 and a rung-2 reopen: clusters violating paths, adjudicates whether a targeted ECO can close the gate, and drives bounded, checkpointed, reversible repair waves via OpenROAD repair_timing / repair_design under scoped set_dont_touch. Escalates on plateau. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-floorplanning",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-floorplanning",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-floorplanning/tools/floorplanning"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware floorplanning agent driven by the OpenROAD tool set, consuming the PDK Binding and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-formal-verification",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-formal-verification",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-formal-verification/tools/formal-verification"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic formal-verification agent driven by the Yosys sat engine (the back-end SymbiYosys wraps), running bounded model checking / k-induction of SV assertions and emitting a Common Design Envelope.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-functional-coverage",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-functional-coverage",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-functional-coverage/tools/functional-coverage"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic functional coverage agent. Defines, measures, and closes functional coverage (covergroups, bins, crosses, cover properties) against the verification plan. It infers coverage intent from natural language, drives cocotb / Verilator / Icarus coverage sampling, analyzes holes, and reports coverage closure directly in chat.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-functional-verification",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-functional-verification",
+      "version": "1.2.1",
+      "associated_tools": [
+        "agents/chip-functional-verification/tools/functional-verification"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic functional-verification agent driven by Icarus Verilog, compiling and simulating RTL + testbench and emitting a Common Design Envelope with a pass/fail verdict.\n",
+      "tags": [
+        "eda",
+        "simulation",
+        "iverilog",
+        "rtl",
+        "verilog"
+      ]
+    },
+    {
+      "name": "chip-gds-assembly",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-gds-assembly",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-gds-assembly/tools/gds-assembly"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware GDS Assembly and Tapeout Packaging agent driven by KLayout, consuming the PDK Binding (cell GDS, layer map) and emitting a Common Design Envelope with the final GDSII. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-hierarchical-soc-integration",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-hierarchical-soc-integration",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-hierarchical-soc-integration/tools/soc-integration"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware SoC integration agent that assembles a hierarchical chip from blocks/IP, partitions top-level PPA budgets to blocks, and defines the on-chip interconnect (bus/NoC). Consumes the PDK Binding, drives OpenROAD/Yosys hierarchical assembly, and reports the hierarchy, partitioned budgets, and interconnect. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-lec",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-lec",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-lec/tools/lec"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware logical equivalence checking (LEC) agent that proves functional equivalence across transformations (RTL to netlist, netlist to netlist after DFT/CTS/ECO) as a first-class signoff gate. Consumes the PDK Binding (cell functional models), drives Yosys equivalence / eqy, and reports an equivalence verdict. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-library-development",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-library-development",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-library-development/tools/library-characterization"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware library development agent. Characterizes standard cells, macros, and hard IP for the target node and generates structured text views: Liberty (CCS and NLDM) timing/power models, LEF abstracts, and DEF placement views. It consumes the PDK Binding and ngspice collateral. LEF/DEF consistency against independently supplied layouts or abstracts is not signoff-certified by this package.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-logic-synthesis",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-logic-synthesis",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-logic-synthesis/tools/logic-synthesis"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware logic synthesis agent that maps RTL to a gate-level netlist against the active PDK standard-cell library. It infers synthesis intent from natural language, consumes the PDK Binding (Liberty, don't-use, units, corners), drives Yosys + ABC, and extracts gate-level QoR (area, cell count, estimated timing) reported directly in chat. Validated on SkyWater sky130 (sky130_fd_sc_hd).\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-low-power-upf",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-low-power-upf",
+      "version": "1.3.0",
+      "associated_tools": [
+        "agents/chip-low-power-upf/tools/power-intent-upf"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware low-power / power-intent agent that authors and verifies the power architecture (UPF): power domains, states, and the isolation/level-shift/retention strategy. Consumes the PDK Binding (power-mgmt cells), drives a UPF static checker + OpenROAD power-domain support, and reports the power intent and low-power check results. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-lvs",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-lvs",
+      "version": "1.2.0",
+      "associated_tools": [
+        "agents/chip-lvs/tools/lvs"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware Layout-vs-Schematic agent driven by Netgen LVS (+ Magic extraction), consuming the PDK Binding (device-matching setup) and emitting a Common Design Envelope. LVS is a mandatory tapeout gate. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-metal-fill",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-metal-fill",
+      "version": "1.2.0",
+      "associated_tools": [
+        "agents/chip-metal-fill/tools/metal-fill"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware Metal Fill and Density agent driven by OpenROAD density_fill, consuming the PDK Binding (fill config, density windows) and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-opendb-utilities",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-opendb-utilities",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-opendb-utilities/tools/opendb-utilities"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware OpenROAD/OpenDB utility agent for database conversion, physical database edits, connectivity inspection, and implementation-view generation.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-parasitic-extraction",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-parasitic-extraction",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/chip-parasitic-extraction/tools/extraction"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware extraction agent driven by the OpenROAD tool set, consuming the PDK Binding and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-pdk-binding",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-pdk-binding",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/chip-pdk-binding/tools/pdk-binding"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Cross-cutting node-portability owner. Resolves, validates, and switches the active PDK Binding for the whole chip flow so the node is a swappable configuration. Fetches/pins the PDK (Open_PDKs / volare), registers libraries, corners, and rule decks, and emits a complete, hashed PDK Binding object every node-aware agent consumes. Validated on SkyWater sky130 (sky130A).\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-pdn",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-pdn",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/chip-pdn/tools/pdn"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware pdn agent driven by the OpenROAD tool set, consuming the PDK Binding and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-physical-integrity-checker",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-physical-integrity-checker",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/chip-physical-integrity-checker/tools/physical-integrity-checker"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware physical-integrity aggregation and deterministic OpenROAD checking agent. It never passes a required check without evidence and emits a Common Design Envelope with per-check verdicts and critical-violation totals.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-placement",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-placement",
+      "version": "1.2.0",
+      "associated_tools": [
+        "agents/chip-placement/tools/placement"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware placement agent driven by the OpenROAD tool set, consuming the PDK Binding and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-power-ir",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-power-ir",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-power-ir/tools/power-analysis"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware power-analysis agent driven by the OpenROAD tool set, consuming the PDK Binding and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-ppa-dse",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-ppa-dse",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-ppa-dse/tools/dse-optimization"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware PPA / design-space exploration agent that searches recipe/parameter space to optimize power/performance/area against the target budget using deterministic multi-objective search and Pareto bookkeeping over real flow runs. Consumes the PDK Binding and reports the Pareto front and recommended recipe. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "optimization",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-ppa-signoff-design-review",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-ppa-signoff-design-review",
+      "version": "1.2.0",
+      "associated_tools": [
+        "agents/chip-ppa-signoff-design-review/tools/design-review"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic signoff and design-review agent that independently judges whether the accumulated Common Design Envelopes constitute a defensible signoff. It checks required-gate coverage, adjudicates waivers (owner + justification + rule-deck version), reports PPA against budget, and never launders an un-waived violation or an unjustified waiver into a pass. It consumes envelopes and never re-runs a flow stage.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-qor-analytics",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-qor-analytics",
+      "version": "1.2.0",
+      "associated_tools": [
+        "agents/chip-qor-analytics/tools/qor-analytics"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic analytics over Common Design Envelopes. Checks design, corner and PDK comparability; fits trajectories across explicitly ordered runs (at least three points), records fit quality and sample counts, and detects regressions using declared or known metric polarity. Unknown polarity gates interpretation. Consumes evidence without rerunning flow stages.",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-routing",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-routing",
+      "version": "1.5.0",
+      "associated_tools": [
+        "agents/chip-routing/tools/routing"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware routing agent driven by the OpenROAD tool set, consuming the PDK Binding and emitting a Common Design Envelope. Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-rtl-design",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-rtl-design",
+      "version": "1.2.1",
+      "associated_tools": [
+        "agents/chip-rtl-design/tools/rtl-design"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic RTL design agent. The agent authors synthesizable RTL and the tool verifies it in the same run, so authored RTL is never reported as good until it has elaborated and passed hygiene. Screens inferred latches, undriven and multiply-driven nets, and reset hygiene read structurally from the elaborated Yosys netlist (mixed async/sync style, mixed polarity, reset sampled as data, reset tied off). Node-agnostic (no PDK binding required).\n",
+      "tags": [
+        "eda",
+        "hardware-design",
+        "digital-design",
+        "rtl",
+        "synthesis",
+        "linting"
+      ]
+    },
+    {
+      "name": "chip-rtl-lint",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-rtl-lint",
+      "version": "1.2.1",
+      "associated_tools": [
+        "agents/chip-rtl-lint/tools/rtl-lint"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic RTL lint / style agent driven by Verible (verible-verilog-lint + verible-verilog-format), emitting a Common Design Envelope.\n",
+      "tags": [
+        "eda",
+        "rtl",
+        "linting",
+        "verilog",
+        "systemverilog"
+      ]
+    },
+    {
+      "name": "chip-sta",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-sta",
+      "version": "1.4.0",
+      "associated_tools": [
+        "agents/chip-sta/tools/sta"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware multi-corner static timing analysis agent. Runs OpenSTA on a gate-level netlist with SDC and SPEF, reports WNS/TNS per corner, diagnoses violating paths, and drives timing closure. Consumes the PDK Binding (Liberty, corners). Validated on SkyWater sky130.\n",
+      "tags": [
+        "eda",
+        "static-timing-analysis",
+        "sky130"
+      ]
+    },
+    {
+      "name": "chip-stimulus-generation",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-stimulus-generation",
+      "version": "1.2.0",
+      "associated_tools": [
+        "agents/chip-stimulus-generation/tools/stimulus-generation"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic stimulus generator that produces directed and constrained-random stimulus targeted at coverage goals and corner cases from the shared verification plan (vplan). Generation is seeded pseudo-random sampling with bounded rejection sampling for relational blocks -- there is no SMT/CSP solver. Non-conforming samples are dropped rather than emitted, and the shortfall gates the run.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-streamout-xor",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-streamout-xor",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/chip-streamout-xor/tools/streamout-xor"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware physical-layout XOR agent using real KLayout XOR and independent Magic/KLayout DEF streamout paths. Emits a fail-closed Common Design Envelope.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-testbench-uvm-generation",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-testbench-uvm-generation",
+      "version": "1.2.0",
+      "associated_tools": [
+        "agents/chip-testbench-uvm-generation/tools/testbench-generation"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-agnostic verification-environment generator that builds reusable UVM-style / cocotb testbenches (drivers, monitors, scoreboards, agents, BFMs, reference-model stubs) from the specification and shared verification plan (vplan). Drives cocotb/pyuvm + Verilator/Icarus and reports the generated environment and smoke-test result directly in chat.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
+      "name": "chip-uarch-ppa",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/chip-uarch-ppa",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/chip-uarch-ppa/tools/uarch-ppa"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Node-aware microarchitecture / PPA exploration agent: analytic design-space exploration and PPA estimation with node scaling from the PDK binding. Deterministic, no external engine. Emits a Common Design Envelope.\n",
+      "tags": [
+        "eda"
+      ]
+    },
+    {
       "name": "clinical-trials",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -220,6 +1188,25 @@
       "tags": [
         "clinical-trials",
         "database"
+      ]
+    },
+    {
+      "name": "cobrapy",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/cobrapy",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/cobrapy/tools/cobrapy"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Constraint-based reconstruction and analysis of genome-scale metabolic models: flux-balance analysis, FVA, and gene knockouts.\n",
+      "tags": [
+        "systems-biology",
+        "metabolic-modeling",
+        "flux-balance",
+        "cobrapy"
       ]
     },
     {
@@ -238,6 +1225,25 @@
         "cheminformatics",
         "natural-products",
         "database"
+      ]
+    },
+    {
+      "name": "copasi-basico",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/copasi-basico",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/copasi-basico/tools/copasi-basico"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Simulation and analysis of biochemical reaction networks via COPASI through the basico Python interface: time- courses, steady states, and parameter scans.\n",
+      "tags": [
+        "systems-biology",
+        "biochemical-networks",
+        "copasi",
+        "basico"
       ]
     },
     {
@@ -295,6 +1301,125 @@
       ]
     },
     {
+      "name": "cryodrgn",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/cryodrgn",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/cryodrgn/tools/cryodrgn"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Neural heterogeneous cryo-EM reconstruction and latent-space analysis using cryoDRGN.",
+      "tags": [
+        "life-sciences",
+        "data-analysis",
+        "machine-learning",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "deepmd-kit",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/deepmd-kit",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/deepmd-kit/tools/deepmd-kit"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Deep-potential training and energy/force prediction with simulation integration using DeePMD-kit.",
+      "tags": [
+        "atomistic",
+        "molecular-dynamics",
+        "gnn",
+        "trained-model",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "dftbplus",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/dftbplus",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/dftbplus/tools/dftbplus"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Density-functional tight-binding: fast approximate quantum simulations of large molecular and periodic systems on CPU.\n",
+      "tags": [
+        "quantum-chemistry",
+        "tight-binding",
+        "semi-empirical",
+        "dftbplus"
+      ]
+    },
+    {
+      "name": "dnabert-2",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/dnabert-2",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/dnabert-2/tools/dnabert-2"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for DNA sequence representation and downstream task modeling using DNABERT-2.",
+      "tags": [
+        "genomics",
+        "bioinformatics",
+        "machine-learning",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "dssp",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/dssp",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/dssp/tools/dssp"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Assign protein secondary structure (helices, sheets, turns) from 3D coordinates using the classic Kabsch- Sander DSSP algorithm.\n",
+      "tags": [
+        "structural-biology",
+        "secondary-structure",
+        "dssp"
+      ]
+    },
+    {
+      "name": "ensembl",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/ensembl",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/ensembl/tools/ensembl"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Query Ensembl for genes, transcripts, variants, and cross-references across many species via the Ensembl REST API.\n",
+      "tags": [
+        "bioinformatics",
+        "genomics",
+        "genes",
+        "variants",
+        "ensembl",
+        "api"
+      ]
+    },
+    {
       "name": "esm-embed",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -318,6 +1443,123 @@
         "gpu",
         "trained-model",
         "embedding-model"
+      ]
+    },
+    {
+      "name": "flow-cytometry-referee",
+      "type": "agent",
+      "publisher_name": "Aziz Muminov",
+      "path": "agents/flow-cytometry-referee",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/flow-cytometry-referee/tools/flow-qc"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Reviews flow-cytometry FCS data and proposed gating plans for technical quality, compensation evidence, control coverage, and reproducibility. Produces an evidence-backed QC report; it does not diagnose disease or make clinical decisions.\n",
+      "tags": [
+        "single-cell",
+        "bioinformatics",
+        "biomedical",
+        "data-analysis"
+      ]
+    },
+    {
+      "name": "flowblind-research-teammate-v2",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/flowblind-research-teammate-v2",
+      "version": "2.0.0",
+      "associated_tools": [
+        "agents/flowblind-research-teammate-v2/tools/flowblind-prepare",
+        "agents/flowblind-research-teammate-v2/tools/flowblind-run-verify"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Catalog-native FlowBlind Research Teammate v2. It advertises only reviewed regional-agreement and vector/time-readiness methods and preserves restart-reconcilable content-addressed publication artifacts.",
+      "tags": [
+        "computational-fluid-dynamics",
+        "cfd",
+        "data-analysis",
+        "statistics",
+        "research"
+      ]
+    },
+    {
+      "name": "foldseek",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/foldseek",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/foldseek/tools/foldseek"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Ultra-fast protein structure search and structural alignment, scaling structural comparison to millions of entries on CPU.\n",
+      "tags": [
+        "structural-biology",
+        "structure-search",
+        "alignment",
+        "foldseek"
+      ]
+    },
+    {
+      "name": "fpocket",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/fpocket",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/fpocket/tools/fpocket"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Geometry-based detection of ligand-binding pockets and cavities on protein structures using Voronoi tessellation and alpha spheres.\n",
+      "tags": [
+        "structural-biology",
+        "binding-site",
+        "druggability",
+        "fpocket"
+      ]
+    },
+    {
+      "name": "freesasa",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/freesasa",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/freesasa/tools/freesasa"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Compute solvent-accessible surface area (SASA) of proteins with the Shrake-Rupley and Lee-Richards algorithms, per-atom and per-residue.\n",
+      "tags": [
+        "structural-biology",
+        "sasa",
+        "surface-area",
+        "freesasa"
+      ]
+    },
+    {
+      "name": "geneformer",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/geneformer",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/geneformer/tools/geneformer"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Transcriptome embeddings and in-silico perturbation analysis using Geneformer.",
+      "tags": [
+        "genomics",
+        "bioinformatics",
+        "machine-learning",
+        "gpu",
+        "python"
       ]
     },
     {
@@ -361,6 +1603,81 @@
       ]
     },
     {
+      "name": "hardware-spec-dev",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/hardware-spec-dev",
+      "version": "1.0.0",
+      "associated_tools": [],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Retrieve official product and design information and author evidence-grounded local Markdown specifications.",
+      "tags": [
+        "hardware-design",
+        "digital-design",
+        "engineering",
+        "evidence-synthesis",
+        "research"
+      ]
+    },
+    {
+      "name": "hmmer",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/hmmer",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/hmmer/tools/hmmer"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Profile hidden Markov model search for sensitive detection of remote homologs and protein domains (Pfam- style).\n",
+      "tags": [
+        "bioinformatics",
+        "profile-hmm",
+        "domains",
+        "hmmer"
+      ]
+    },
+    {
+      "name": "hoomd-blue",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/hoomd-blue",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/hoomd-blue/tools/hoomd-blue"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for GPU particle molecular dynamics and supported Monte Carlo simulations using HOOMD-blue.",
+      "tags": [
+        "computational-chemistry",
+        "simulation",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "iqtree",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/iqtree",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/iqtree/tools/iqtree"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Maximum-likelihood phylogenetic inference with automatic substitution model selection (ModelFinder) and ultrafast bootstrap support.\n",
+      "tags": [
+        "bioinformatics",
+        "phylogenetics",
+        "maximum-likelihood",
+        "iqtree"
+      ]
+    },
+    {
       "name": "janus",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -383,6 +1700,26 @@
       ]
     },
     {
+      "name": "kegg",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/kegg",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/kegg/tools/kegg"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Query the KEGG database for pathways, reactions, compounds, and genes via the public KEGG REST API.\n",
+      "tags": [
+        "bioinformatics",
+        "pathways",
+        "reactions",
+        "kegg",
+        "api"
+      ]
+    },
+    {
       "name": "lammps",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -397,6 +1734,147 @@
       "tags": [
         "molecular-dynamics",
         "materials-science"
+      ]
+    },
+    {
+      "name": "ligandmpnn",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/ligandmpnn",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/ligandmpnn/tools/ligandmpnn"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Protein sequence design conditioned on ligands, nucleic acids, and metal environments using LigandMPNN.",
+      "tags": [
+        "structural-biology",
+        "protein",
+        "trained-model",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "m3gnet",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/m3gnet",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/m3gnet/tools/m3gnet"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Universal graph-based interatomic potential calculations using the legacy M3GNet implementation.",
+      "tags": [
+        "atomistic",
+        "molecular-dynamics",
+        "gnn",
+        "trained-model",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "mace",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/mace",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/mace/tools/mace"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Equivariant machine-learning potentials for atomistic energies, forces, relaxation, and molecular dynamics using MACE.",
+      "tags": [
+        "atomistic",
+        "molecular-dynamics",
+        "gnn",
+        "trained-model",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "matchms",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/matchms",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/matchms/tools/matchms"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Import, process, and compute similarity between tandem mass spectra for metabolomics and small-molecule identification.\n",
+      "tags": [
+        "metabolomics",
+        "mass-spectrometry",
+        "spectral-similarity",
+        "matchms"
+      ]
+    },
+    {
+      "name": "materials-project",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/materials-project",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/materials-project/tools/materials-project"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Query the Materials Project database for computed properties of inorganic materials via the mp-api client.\n",
+      "tags": [
+        "materials-science",
+        "properties",
+        "database",
+        "materials-project",
+        "api"
+      ]
+    },
+    {
+      "name": "matgl",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/matgl",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/matgl/tools/matgl"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Graph-based materials potentials and property models, including compatible M3GNet architectures, using MatGL.",
+      "tags": [
+        "atomistic",
+        "molecular-dynamics",
+        "gnn",
+        "trained-model",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "matminer",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/matminer",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/matminer/tools/matminer"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Data mining for materials science: featurize compositions and crystal structures into descriptors for machine learning.\n",
+      "tags": [
+        "materials-science",
+        "featurization",
+        "machine-learning",
+        "matminer"
       ]
     },
     {
@@ -418,6 +1896,61 @@
         "diffusion-model",
         "computational-chemistry",
         "trained-model"
+      ]
+    },
+    {
+      "name": "mdanalysis",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/mdanalysis",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/mdanalysis/tools/mdanalysis"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Analyze molecular dynamics trajectories from GROMACS, AMBER, NAMD, LAMMPS and more. Computes RMSD, RMSF, radius of gyration, and structural properties over time.\n",
+      "tags": [
+        "molecular-dynamics",
+        "trajectory-analysis",
+        "mdanalysis"
+      ]
+    },
+    {
+      "name": "mmseqs2",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/mmseqs2",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/mmseqs2/tools/mmseqs2"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Ultra-fast and sensitive sequence search and clustering for huge protein and nucleotide datasets, running efficiently on CPU.\n",
+      "tags": [
+        "bioinformatics",
+        "sequence-search",
+        "clustering",
+        "mmseqs2"
+      ]
+    },
+    {
+      "name": "modeller",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/modeller",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/modeller/tools/modeller"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Comparative (homology) modeling of protein 3D structure from a sequence alignment to one or more template structures.\n",
+      "tags": [
+        "structural-biology",
+        "homology-modeling",
+        "modeller"
       ]
     },
     {
@@ -455,6 +1988,104 @@
       ]
     },
     {
+      "name": "molecule-visualization",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/molecule-visualization",
+      "version": "1.1.3",
+      "associated_tools": [
+        "agents/molecule-visualization/tools/molecule-visualization"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Creates 2D molecular images, combined contact sheets, and optional interactive 3D conformer plots and structure files from user-provided SMILES using RDKit and Plotly. Returns generated artifacts with explicit validation and failures.",
+      "tags": [
+        "chemistry",
+        "cheminformatics",
+        "rdkit"
+      ]
+    },
+    {
+      "name": "mordred",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/mordred",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/mordred/tools/mordred"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Compute over 1800 2D and 3D molecular descriptors from SMILES for QSAR and machine-learning feature generation.\n",
+      "tags": [
+        "cheminformatics",
+        "descriptors",
+        "qsar",
+        "mordred"
+      ]
+    },
+    {
+      "name": "msa-align",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/msa-align",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/msa-align/tools/msa-align"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Multiple sequence alignment via MAFFT, MUSCLE, or Clustal Omega for protein and nucleotide sequences.\n",
+      "tags": [
+        "bioinformatics",
+        "msa",
+        "alignment",
+        "mafft",
+        "muscle",
+        "clustal"
+      ]
+    },
+    {
+      "name": "nequip",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/nequip",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/nequip/tools/nequip"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for E(3)-equivariant interatomic potential training and inference using NequIP.",
+      "tags": [
+        "atomistic",
+        "molecular-dynamics",
+        "gnn",
+        "trained-model",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "nmrglue",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/nmrglue",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/nmrglue/tools/nmrglue"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Read, process, and analyze NMR data from Bruker, Varian/Agilent, and NMRPipe formats. Extract spectra and basic processing metadata.\n",
+      "tags": [
+        "nmr",
+        "spectroscopy",
+        "signal-processing",
+        "nmrglue"
+      ]
+    },
+    {
       "name": "nucleotide-tf",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -476,6 +2107,28 @@
       ]
     },
     {
+      "name": "nvidia-alchemi",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/nvidia-alchemi",
+      "version": "1.1.2",
+      "associated_tools": [
+        "agents/nvidia-alchemi/tools/nvidia-alchemi"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "GPU-first batched atomistic simulation with MACE, AIMNet2 and classical potentials. Validated scope covers single-GPU, nonperiodic MACE inference, relaxation and molecular dynamics. AIMNet2 is incomplete: it runs without its Coulomb and D3 terms, so results differ from the published model. Training, periodic/multi-system MACE, cuEquivariance and multi-GPU execution are experimental and unvalidated.\n",
+      "tags": [
+        "molecular-dynamics",
+        "machine-learning",
+        "materials-science",
+        "computational-chemistry",
+        "gpu",
+        "simulation",
+        "trained-model"
+      ]
+    },
+    {
       "name": "online-researcher",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -490,6 +2143,60 @@
       "tags": [
         "literature-review",
         "research"
+      ]
+    },
+    {
+      "name": "open-targets-evidence",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/open-targets-evidence",
+      "version": "0.1.0",
+      "associated_tools": [],
+      "foundry_tools": [
+        "opentargets"
+      ],
+      "supported_regions": [],
+      "description": "Finds and compares disease-associated targets using Open Targets associations and individual evidence, with identifiers, provenance, and uncertainty.",
+      "tags": [
+        "biomedical",
+        "evidence-synthesis",
+        "drug-discovery"
+      ]
+    },
+    {
+      "name": "openalex-research-landscape",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/openalex-research-landscape",
+      "version": "1.0.0",
+      "associated_tools": [],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Maps the research landscape for a scientific topic from OpenAlex scholarly metadata through the official OpenAlex MCP server: relevant works, leading authors, institutions, and venues, publication trends, and citation verification. Returns evidence tables with OpenAlex and DOI links plus the exact query that ran. Read-only. Each user signs in with a free OpenAlex account, and queries spend that user's OpenAlex budget.\n",
+      "tags": [
+        "research",
+        "literature-search",
+        "data-analysis",
+        "database"
+      ]
+    },
+    {
+      "name": "openbabel",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/openbabel",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/openbabel/tools/openbabel"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Universal chemical toolbox for interconverting 100+ chemical file formats, generating 3D coordinates, and computing molecular descriptors and fingerprints.\n",
+      "tags": [
+        "cheminformatics",
+        "file-conversion",
+        "descriptors",
+        "openbabel"
       ]
     },
     {
@@ -531,6 +2238,25 @@
       ]
     },
     {
+      "name": "openmm-ml",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/openmm-ml",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/openmm-ml/tools/openmm-ml"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Integration of compatible neural potentials with GPU OpenMM molecular dynamics using OpenMM-ML.",
+      "tags": [
+        "computational-chemistry",
+        "simulation",
+        "gpu",
+        "python"
+      ]
+    },
+    {
       "name": "opensta",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -551,6 +2277,44 @@
         "gf180mcu",
         "timing",
         "asic"
+      ]
+    },
+    {
+      "name": "opsin",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/opsin",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/opsin/tools/opsin"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Open Parser for Systematic IUPAC Nomenclature: convert chemical names into structures (SMILES/InChI/CML).\n",
+      "tags": [
+        "cheminformatics",
+        "name-to-structure",
+        "iupac",
+        "opsin"
+      ]
+    },
+    {
+      "name": "p2rank",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/p2rank",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/p2rank/tools/p2rank"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Machine-learning prediction of ligand-binding sites from protein structure. Fast, template-free, and CPU-only (Java).\n",
+      "tags": [
+        "structural-biology",
+        "binding-site",
+        "machine-learning",
+        "p2rank"
       ]
     },
     {
@@ -601,6 +2365,120 @@
       "tags": [
         "protein-structure",
         "database"
+      ]
+    },
+    {
+      "name": "phonopy",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/phonopy",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/phonopy/tools/phonopy"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Phonon and lattice-dynamics analysis from force constants produced by DFT codes: band structures, DOS, and thermal properties.\n",
+      "tags": [
+        "materials-science",
+        "phonons",
+        "lattice-dynamics",
+        "phonopy"
+      ]
+    },
+    {
+      "name": "phy-openfoam",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/phy-openfoam",
+      "version": "0.2.1",
+      "associated_tools": [
+        "agents/phy-openfoam/tools/openfoam"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Evidence-gated CFD on OpenFOAM Foundation 14 for arbitrary engineering requests. The agent authors a free-form case and a pre-registered scientific contract; deterministic checks on native solver evidence (health, conservation, horizon, stationarity, reference agreement) decide ACCEPT, REJECT, INCONCLUSIVE, or CORRECT_AND_RERUN. Corrections are bounded and audited.\n",
+      "tags": [
+        "computational-fluid-dynamics",
+        "openfoam",
+        "cfd",
+        "simulation",
+        "engineering"
+      ]
+    },
+    {
+      "name": "phy-thermal",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/phy-thermal",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/phy-thermal/tools/thermal"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Evidence-gated solid heat transfer using data-only scikit-fem 12 inputs. Authors a frozen scientific contract for steady or transient conduction, fitted multiple materials, convection, and reservoir radiation. Deterministic native-evidence checks decide acceptance; local and deployed qualification remain separate gates.\n",
+      "tags": [
+        "simulation",
+        "engineering"
+      ]
+    },
+    {
+      "name": "plip",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/plip",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/plip/tools/plip"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Detect and characterize non-covalent protein-ligand interactions (hydrogen bonds, hydrophobic contacts, pi- stacking, salt bridges) from complex structures.\n",
+      "tags": [
+        "structural-biology",
+        "protein-ligand",
+        "interactions",
+        "plip"
+      ]
+    },
+    {
+      "name": "prody",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/prody",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/prody/tools/prody"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Protein dynamics analysis: elastic network models and normal-mode analysis (ANM/GNM) to study collective motions without MD.\n",
+      "tags": [
+        "structural-biology",
+        "normal-mode-analysis",
+        "dynamics",
+        "prody"
+      ]
+    },
+    {
+      "name": "proteinmpnn",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/proteinmpnn",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/proteinmpnn/tools/proteinmpnn"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Fixed-backbone protein sequence design and sequence scoring using ProteinMPNN.",
+      "tags": [
+        "structural-biology",
+        "protein",
+        "trained-model",
+        "gpu",
+        "python"
       ]
     },
     {
@@ -656,6 +2534,63 @@
       ]
     },
     {
+      "name": "pymatgen",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/pymatgen",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/pymatgen/tools/pymatgen"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Materials analysis library (the engine behind the Materials Project). Analyzes crystal structures, symmetry, densities, and generates I/O for common DFT codes.\n",
+      "tags": [
+        "materials-science",
+        "crystallography",
+        "symmetry",
+        "pymatgen"
+      ]
+    },
+    {
+      "name": "pyopenms",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/pyopenms",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/pyopenms/tools/pyopenms"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Mass-spectrometry data processing for proteomics and metabolomics: read mzML, inspect spectra, and extract peak/feature information.\n",
+      "tags": [
+        "mass-spectrometry",
+        "proteomics",
+        "metabolomics",
+        "pyopenms"
+      ]
+    },
+    {
+      "name": "pyscf",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/pyscf",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/pyscf/tools/pyscf"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Python-based ab initio quantum chemistry. Runs Hartree-Fock and DFT single-point energies and geometry properties for small molecules on CPU.\n",
+      "tags": [
+        "quantum-chemistry",
+        "dft",
+        "hartree-fock",
+        "pyscf"
+      ]
+    },
+    {
       "name": "quantum-espresso",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -671,6 +2606,63 @@
         "quantum-chemistry",
         "materials-science",
         "dft"
+      ]
+    },
+    {
+      "name": "r-statistics-agent",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/r-statistics-agent",
+      "version": "1.1.0",
+      "associated_tools": [
+        "agents/r-statistics-agent/tools/r-statistics"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Writes and executes R scripts for reproducible statistical analysis, hypothesis testing, regression, and visualization. Uses a CPU-only R container to analyze mounted data and produce tables, plots, and session information with explicit assumptions and limitations.",
+      "tags": [
+        "statistics",
+        "data-analysis",
+        "hypothesis-testing"
+      ]
+    },
+    {
+      "name": "rdock",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/rdock",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/rdock/tools/rdock"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Open-source molecular docking for protein-ligand and protein-nucleic acid complexes, with fast CPU-based scoring and pose generation.\n",
+      "tags": [
+        "cheminformatics",
+        "docking",
+        "virtual-screening",
+        "rdock"
+      ]
+    },
+    {
+      "name": "relion",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/relion",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/relion/tools/relion"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for GPU cryo-EM particle classification and refinement using RELION.",
+      "tags": [
+        "life-sciences",
+        "data-analysis",
+        "machine-learning",
+        "gpu",
+        "python"
       ]
     },
     {
@@ -774,6 +2766,166 @@
       ]
     },
     {
+      "name": "rxnmapper",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/rxnmapper",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/rxnmapper/tools/rxnmapper"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Atom-atom mapping of chemical reactions using an attention-based transformer. Runs on CPU for reaction SMILES.\n",
+      "tags": [
+        "cheminformatics",
+        "reactions",
+        "atom-mapping",
+        "rxnmapper"
+      ]
+    },
+    {
+      "name": "samtools-suite",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/samtools-suite",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/samtools-suite/tools/samtools-suite"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Manipulate high-throughput sequencing alignments (SAM/BAM/CRAM) and variant calls (VCF/BCF): sorting, indexing, statistics, and filtering.\n",
+      "tags": [
+        "bioinformatics",
+        "genomics",
+        "alignments",
+        "variants",
+        "samtools"
+      ]
+    },
+    {
+      "name": "scgpt",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/scgpt",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/scgpt/tools/scgpt"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Single-cell foundation-model embeddings and task-specific adaptation using scGPT.",
+      "tags": [
+        "genomics",
+        "bioinformatics",
+        "machine-learning",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "scigantic-catalog",
+      "type": "agent",
+      "publisher_name": "Scigantic",
+      "path": "agents/scigantic-catalog",
+      "version": "1.0.0",
+      "associated_tools": [],
+      "foundry_tools": [
+        "scigantic"
+      ],
+      "supported_regions": [],
+      "description": "Finds public scientific datasets and explains their structure before any data is downloaded. Searches the Scigantic catalog of several thousand curated open archives (genomics, imaging, structural biology, chemistry, neuroscience, earth and climate science) through the Scigantic MCP server, returns each archive's schema card (format, columns, sample rows, data dictionaries) and a copy-paste loader for the user's environment, and links arXiv papers to their datasets. Read-only, no API key.\n",
+      "tags": [
+        "database",
+        "research",
+        "api",
+        "data-analysis",
+        "life-sciences",
+        "climate",
+        "chemistry",
+        "patent-analysis"
+      ]
+    },
+    {
+      "name": "scvi-tools",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/scvi-tools",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/scvi-tools/tools/scvi-tools"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for GPU variational modeling of single-cell data using scVI, totalVI, and related scvi-tools models.",
+      "tags": [
+        "genomics",
+        "bioinformatics",
+        "machine-learning",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "sirius",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/sirius",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/sirius/tools/sirius"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Metabolite structure elucidation from tandem mass spectra: molecular formula identification and structure ranking (CSI:FingerID).\n",
+      "tags": [
+        "metabolomics",
+        "mass-spectrometry",
+        "structure-elucidation",
+        "sirius"
+      ]
+    },
+    {
+      "name": "spglib",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/spglib",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/spglib/tools/spglib"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Crystal symmetry analysis: find space groups, symmetry operations, standardized cells, and Wyckoff positions.\n",
+      "tags": [
+        "materials-science",
+        "crystallography",
+        "symmetry",
+        "spglib"
+      ]
+    },
+    {
+      "name": "stardist",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/stardist",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/stardist/tools/stardist"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Star-convex microscopy object and nucleus segmentation using StarDist.",
+      "tags": [
+        "life-sciences",
+        "data-analysis",
+        "machine-learning",
+        "gpu",
+        "python"
+      ]
+    },
+    {
       "name": "stat-agent",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -789,6 +2941,27 @@
         "statistics",
         "data-analysis",
         "hypothesis-testing"
+      ]
+    },
+    {
+      "name": "synthesize-bio",
+      "type": "agent",
+      "publisher_name": "Synthesize Bio",
+      "path": "agents/synthesize-bio",
+      "version": "1.0.0",
+      "associated_tools": [],
+      "foundry_tools": [
+        "synthesize_bio"
+      ],
+      "supported_regions": [],
+      "description": "Generate gene expression from a virtual human. Describe any experiment \u2014 \"tumor vs normal lung tissue\" or \"KRAS knockout vs control\" \u2014 and Synthesize Bio generates realistic human expression profiles using its Gene Expression Model (GEM). Supports bulk and single-cell RNA-seq modalities.\n",
+      "tags": [
+        "life-sciences",
+        "bioinformatics",
+        "transcriptomics",
+        "gene-expression",
+        "rna-seq",
+        "single-cell"
       ]
     },
     {
@@ -812,6 +2985,85 @@
       ]
     },
     {
+      "name": "tellurium",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/tellurium",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/tellurium/tools/tellurium"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Simulate and analyze SBML/Antimony kinetic models of biochemical networks with the libRoadRunner ODE engine.\n",
+      "tags": [
+        "systems-biology",
+        "kinetic-modeling",
+        "sbml",
+        "tellurium"
+      ]
+    },
+    {
+      "name": "tmalign",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/tmalign",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/tmalign/tools/tmalign"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Sequence-order-independent protein structural superposition returning TM-score and RMSD for pairwise structure comparison.\n",
+      "tags": [
+        "structural-biology",
+        "structure-alignment",
+        "tm-score",
+        "tmalign"
+      ]
+    },
+    {
+      "name": "topaz",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/topaz",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/topaz/tools/topaz"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for Cryo-EM micrograph particle picking and denoising using Topaz.",
+      "tags": [
+        "life-sciences",
+        "data-analysis",
+        "machine-learning",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "torchani",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/torchani",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/torchani/tools/torchani"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for ANI neural-network potential energy and force calculations using TorchANI.",
+      "tags": [
+        "atomistic",
+        "molecular-dynamics",
+        "gnn",
+        "trained-model",
+        "gpu",
+        "python"
+      ]
+    },
+    {
       "name": "toxpred",
       "type": "agent",
       "publisher_name": "Microsoft",
@@ -830,6 +3082,83 @@
         "trained-model",
         "d-mpnn",
         "property-prediction"
+      ]
+    },
+    {
+      "name": "uni-dock",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/uni-dock",
+      "version": "0.1.0",
+      "associated_tools": [
+        "agents/uni-dock/tools/uni-dock"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Scaffold for High-throughput GPU-accelerated Vina or Vinardo molecular docking using Uni-Dock.",
+      "tags": [
+        "docking",
+        "virtual-screening",
+        "drug-discovery",
+        "gpu",
+        "python"
+      ]
+    },
+    {
+      "name": "uniprot",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/uniprot",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/uniprot/tools/uniprot"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Query the UniProt knowledgebase for protein sequences, functional annotations, and cross-references via its public REST API.\n",
+      "tags": [
+        "bioinformatics",
+        "proteins",
+        "annotations",
+        "uniprot",
+        "api"
+      ]
+    },
+    {
+      "name": "viennarna",
+      "type": "agent",
+      "publisher_name": "Microsoft",
+      "path": "agents/viennarna",
+      "version": "1.0.0",
+      "associated_tools": [
+        "agents/viennarna/tools/viennarna"
+      ],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "RNA secondary-structure prediction and thermodynamics: minimum free energy folding, partition functions, and base-pair probabilities.\n",
+      "tags": [
+        "bioinformatics",
+        "rna",
+        "secondary-structure",
+        "viennarna"
+      ]
+    },
+    {
+      "name": "wiley-research-agent",
+      "type": "agent",
+      "publisher_name": "Wiley Applied Research Intelligence Team",
+      "path": "agents/wiley-research-agent",
+      "version": "1.0.0",
+      "associated_tools": [],
+      "foundry_tools": [],
+      "supported_regions": [],
+      "description": "Wiley Research Agent answers scientific and technical questions from Wiley's peer-reviewed scholarly corpus via the Wiley Nexus MCP server. Surveys published evidence from multiple angles, reads key publications in full, and returns a citation-backed synthesis with IEEE references linked to Wiley Online Library, then handles follow-ups in the same conversation. Includes an optional three-agent Discovery Engine pipeline for per-paper full-text analysis. Requires a Wiley Nexus API key.\n",
+      "tags": [
+        "literature-review",
+        "research",
+        "full-text-analysis",
+        "scholarly-publishing",
+        "evidence-synthesis"
       ]
     },
     {
