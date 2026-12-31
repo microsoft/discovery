@@ -65,3 +65,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use name_to_structure on alcohol-name.txt only, with output_format SMILES. Return the single name and the converted SMILES from structures.json. No database lookup or generation of other structures.
+```

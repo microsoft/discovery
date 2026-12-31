@@ -122,3 +122,11 @@ regenerate; do not hand-edit generated files. Shared helper changes belong in
 the [runtime template](../../scaffolding/templates/runtime_utils.py).
 The generator references are valid in this knowledge base; after copying an
 individual folder to another catalog, maintain it there as a standalone agent.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the native OpenMM-ML force on the water fixture on CUDA. Compare energy and forces with the direct potential and report the drift across its ten-step constant-energy trajectory.
+```

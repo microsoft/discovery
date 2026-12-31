@@ -1,0 +1,5 @@
+ STRESS| Analytical stress tensor [GPa]
+ STRESS| x y z
+ STRESS| x 3.0 0.5 0.0
+ STRESS| y 0.5 6.0 0.0
+ STRESS| z 0.0 0.0 9.0

@@ -64,3 +64,11 @@ measured quantities; also netlists an **Xschem** schematic to SPICE.
 Measured quantities come from `.measure` output with units. Convergence is
 confirmed before results are trusted; a convergence failure is a fail. Corner /
 Monte-Carlo requests report the spread, not a single point.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Run your ngspice worker on the supplied RC deck without changing it. What rise time did the capacitor actually show, and did it settle to the expected voltage? Use the registered catalog tool chip-analog-spice, action run; stop if it or the specified inputs are unavailable.
+```

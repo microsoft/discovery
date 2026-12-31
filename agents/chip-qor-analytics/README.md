@@ -212,3 +212,11 @@ The analytics counterpart to the PPA and Design-Space Exploration Agent: DSE
 trajectories, catch regressions, and maintain baselines. It is the catalog's
 answer to cross-run design-analytics products, built on the same hashed,
 reproducible Common Design Envelope every agent already emits.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use qor-analytics to compare the supplied candidate's area and worst negative slack against its baseline at the stated threshold. Report regressions separately from improvements and explain what the slack change means. Use the registered catalog tool qor-analytics, action run; stop if it or the specified inputs are unavailable.
+```

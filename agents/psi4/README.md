@@ -261,3 +261,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use Psi4's compute_energy helper for one HF/STO-3G single point on neutral singlet helium. The complete geometry in angstroms is He 0.0 0.0 0.0 (charge 0, multiplicity 1). Return the helper's energy, method and basis. Use one thread; no optimization or frequency calculation.
+```

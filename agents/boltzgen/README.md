@@ -145,3 +145,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Apply validate_target_file to header.cif and then header.pdb. Return the two results as an array in that order, omitting file paths. Only check the file-format markers; do not generate or modify a structure.
+```

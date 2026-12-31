@@ -133,3 +133,11 @@ This is deterministic search over supplied measurements, not a native PPA-flow
 launcher. File hashes and CDE contract checks do not cryptographically attest the
 originating Services job; callers must retain and independently validate the
 native source execution evidence. Synthetic unit CDEs are unit fixtures only.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use chip-dse-optimization to find the power versus frequency Pareto front for these three existing runs and identify the lowest-power front member that meets both supplied limits. Do not launch a sweep or recommend a recipe if the source evidence or budget does not support one. Use the registered catalog tool chip-dse-optimization, action run; stop if it or the specified inputs are unavailable.
+```

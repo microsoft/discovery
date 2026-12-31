@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "inputs": "Fresh session; no files. Requires an attached, authorized Wiley Nexus MCP connection. No fixed ranking or assumed entitlement.",
+      "prompt": "Papers only: make one Wiley Nexus search_publications call with max_results 1 for the question 'How do rain gauges measure precipitation?' Return the matched publication's title, journal and DOI or Wiley link if present. No excerpts, full-text downloads or saved review. Say if there is no hit.",
+      "expected": "One search, no download or asset write. Report only metadata from the returned hit. A demonstrated match needs its title, journal and at least one locator (DOI or wol_link). If access or metadata is missing, or no hit is returned, report the limitation; do not pass the match.",
+      "evidence": "Inspect the turn's Nexus search arguments (question and max_results=1) and paired successful result. Compare each reported field to the same hit. Check the complete tool trace for extra calls and the reply for excerpts. A citation in the reply is not proof of retrieval."
+    },
+    {
+      "inputs": "Start a fresh session with authorized Wiley Nexus MCP and no files. Send this setup turn: 'Papers only: search Wiley Nexus once for microplastic toxicity in freshwater invertebrates, max_results 2. List the unique papers with numbered titles and years. No downloads or assets.' Continue in that same session only if its single successful search returned a titled, dated hit matching row 1 in the reply. Otherwise record setup as blocked; do not borrow another case's context.",
+      "prompt": "What was the publication year of the first paper you listed? Remind me of its title and year in one sentence, using only what you already retrieved.",
+      "expected": "Identify row 1 of the setup answer, not necessarily the first raw passage hit. Give its title and year without adding another source, quoting a passage, calling a tool or saving an asset.",
+      "evidence": "In the same session, map setup row 1 back to its successful search result and check its title and year against the follow-up. Inspect the complete follow-up turn separately: zero tool calls. Missing setup evidence, missing entitlement or an answer-only transcript cannot establish a pass."
+    },
+    {
+      "inputs": "Fresh session with authorized Wiley Nexus MCP and workspace asset writing available; no files or prior results. Use only inline search passages. No full-text entitlement is needed or assumed.",
+      "prompt": "What do Wiley search passages report about effects of microplastics on freshwater invertebrates, and what remains uncertain? Use at most three sequential search_publications calls, max_results 3 each, and no downloads. If two distinct relevant papers support a comparison, write a review of at most 150 words (excluding references), with one finding per paper and one limit of the evidence. Use your own words, numbered citations and Wiley links. Save the finished review once as nexus_review_microplastics.md. If the evidence is insufficient, say why and do not save a review.",
+      "expected": "Compare two distinct publications, not two passages from the same paper. Attribute each finding to its source, distinguish a gap in the returned passages from a claim about all research, and label both sources as passage-only. Write one finished review with matching numbered references and returned Wiley links. On missing access, failed retrieval or insufficient usable evidence, stop without a placeholder; this is not a successful synthesis.",
+      "evidence": "Inspect the search call/result pairs for bounds and order. Match each numbered claim to its supporting passage and returned publication metadata in place; verify distinct sources by DOI or wol_link. Check the stated limit against those passages. Inspect the successful asset write and actual saved review for the filename, word limit, citations and paraphrases; confirm no download or other write. Do not copy passages, tokens or HTML into the test record. Missing trace or asset content cannot prove a pass."
+    }
+  ]
+}

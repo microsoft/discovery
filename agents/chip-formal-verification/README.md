@@ -77,3 +77,11 @@ Run the focused worker regression tests from this agent directory:
 ```sh
 python3 -m unittest discover -s tools/formal-verification -p 'test_formal_verification_utils.py'
 ```
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your formal worker to check the assertion in the supplied saturating counter to depth 30. Report the native solver result and, if it fails, show the counter values that establish the failure. Use the registered catalog tool formal-verification, action run; stop if it or the specified inputs are unavailable.
+```

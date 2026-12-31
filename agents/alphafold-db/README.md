@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Make exactly one call to your own tool with this input and report the tool's own diagnostic; do not answer from documentation or inspect the file instead. Exercise only the missing-accession input check of fetch_structure. Supply an input directory containing just hydrogen-pair.xyz and omit accession. Do not infer an accession, contact a database, fetch a structure, design or run inference.
+```

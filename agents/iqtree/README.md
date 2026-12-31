@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the build_tree input check on the directory containing only one-read.sam. Is this read-alignment file accepted as a multiple-alignment input? Report the worker's diagnostic without converting the file, supplying another alignment or inferring a tree.
+```

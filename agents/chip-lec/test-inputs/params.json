@@ -1,0 +1,17 @@
+{
+  "scenario": "rtl_vs_netlist",
+  "top": "add2",
+  "reference": "/input/add2_golden.v",
+  "revised": "/input/add2_carrydrop.v",
+  "cell_models": {
+    "path": "/input/sky130_fd_sc_hd_functional.v",
+    "sha256": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45"
+  },
+  "pdk_binding": {
+    "pdk": "sky130A",
+    "stdcell_library": "sky130_fd_sc_hd",
+    "cell_models": "/input/sky130_fd_sc_hd_functional.v",
+    "version": "sky130-ff08c23db8359afce3f134c454e7930586d0641c"
+  },
+  "run_equiv_induct": true
+}

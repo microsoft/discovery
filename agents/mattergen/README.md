@@ -110,3 +110,11 @@ This agent is governed by the repository's top-level
 ## Contributing
 
 See the repository's CONTRIBUTING.md guidelines.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Read cubic-al.vasp as supplied and use structures_to_summary on that one existing structure. Return its formula, atom count, space-group number and cell volume. Do not load a generator, relax the cell or sample structures.
+```

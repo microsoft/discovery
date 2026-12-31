@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use run_timecourse with duration=1 on decay-model.xml only. Report the worker's n_steps and column labels from timecourse.json. Do not estimate a final concentration: this action does not export the concentration series.
+```

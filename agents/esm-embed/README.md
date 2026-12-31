@@ -160,3 +160,11 @@ redistribution obligations.
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use read_sequences_json only on [{"name":"marks","seq":"! ?"},{}]. Return its ordered list of ID/string pairs as JSON arrays. This is a parser test on punctuation and a missing value. Do not supply real sequences, load a model, embed, fold, design or run inference.
+```

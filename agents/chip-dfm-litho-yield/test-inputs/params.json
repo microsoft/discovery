@@ -1,0 +1,19 @@
+{
+  "scenario": "litho_hotspot",
+  "layout": "/input/four_bar.gds",
+  "pdk_binding": {
+    "pdk": "test-binding-litho-control",
+    "litho_decks": {
+      "layers": [
+        {
+          "layer": 68,
+          "datatype": 20,
+          "rules": {
+            "min_width": 0.1,
+            "min_space": 0.1
+          }
+        }
+      ]
+    }
+  }
+}

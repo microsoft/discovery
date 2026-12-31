@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Make exactly one call to your own tool with this input and report the tool's own diagnostic; do not answer from documentation or inspect the file instead. Check assign_secondary_structure's input selection on the directory containing only copper-pair.xyz. Pass the directory, not the path to the file itself. Do not convert it, supply a protein, call mkdssp or assign secondary structure.
+```

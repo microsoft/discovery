@@ -146,3 +146,11 @@ For issues with this catalog entry, open a discussion in the
 Improvements to these agent definitions are welcome. Please read
 [CONTRIBUTING.md](../../CONTRIBUTING.md) in the repository root for the catalog's submission flow,
 schema requirements, and PR checks.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Papers only: make one Wiley Nexus search_publications call with max_results 1 for the question 'How do rain gauges measure precipitation?' Return the matched publication's title, journal and DOI or Wiley link if present. No excerpts, full-text downloads or saved review. Say if there is no hit.
+```

@@ -197,3 +197,11 @@ No known limitations at this time. If you encounter issues, please report them v
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use identify_functional_groups only, on alcohol-example.smi. Return the molecule's ordinary functional group from the detailed CSV and its count in the summary. I'm only after the functional groups here, not a hazard screen.
+```

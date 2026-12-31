@@ -151,3 +151,11 @@ The RTL Design Agent performs *structural* CDC identification during elaboration
 this agent owns *signoff* — a named gate with per-class counts, synchronizer
 verification, reconvergence analysis, and a waiver ledger — judged by the PPA
 Signoff and Design Review Agent.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your synchronizer-verification worker on this status bridge and its supplied clock map. Report what is synchronized at lane level and whether the destination can rely on the word as a whole. Use the registered catalog tool cdc-rdc, action run; stop if it or the specified inputs are unavailable.
+```

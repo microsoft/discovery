@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Featurize both formulas in simple-compositions.txt with the worker's Magpie preset. From features.json report the full descriptor count and the minimum and maximum atomic numbers for each formula. Use the element Number features, not the Mendeleev numbers. Do not rank materials.
+```

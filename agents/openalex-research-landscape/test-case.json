@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. One DOI from the pinned OpenAlex lookup example: 10.1038/nmat3066. No file is attached. Use only the authorized read-only connector; stop if consent or an error prevents the lookup.",
+  "prompt": "Make one get_work lookup for DOI 10.1038/nmat3066. Return only the work title, year, DOI and OpenAlex work link from the record. No citation expansion, landscape search or full text. If no record is available, report that.",
+  "expected": "The retrieved work is A lithium superionic conductor, year 2011, and its DOI normalizes to 10.1038/nmat3066 (strip a DOI URL prefix if present). The returned OpenAlex work link identifies W2153511586. A citation assembled from the example, a different paper with a similar title or an access failure is not retrieval evidence.",
+  "evidence": "Response-only task: no tool output applies, so inspect the final answer against each expected item."
+}

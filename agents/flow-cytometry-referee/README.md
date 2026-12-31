@@ -74,3 +74,11 @@ For issues or questions, open an issue at https://github.com/AzizMuminov/discove
 ## Contributing
 
 See [CONTRIBUTING.md](../../CONTRIBUTING.md) for the catalog contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use run_qc on synthetic-sample-01.fcs only. Report the event/channel counts, time resets and largest positive time gap, and the names in the compensation matrix from the QC report JSON. This is technical file QC, not biological gating or evidence that compensation is correct.
+```

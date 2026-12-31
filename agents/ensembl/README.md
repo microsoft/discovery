@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use query_ensembl once for species homo_sapiens, symbol HBB. Return only the gene's stable ID, seq_region_name, biotype and object_type from the lookup record. No sequence, variants, target selection or follow-up search. Report lookup failure rather than giving a remembered answer.
+```

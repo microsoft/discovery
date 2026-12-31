@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use map_reactions once on identity.rsmi. Its entire content is the single line CCO>>CCO. Return the native mapped record and confidence, without proposing a reaction route, reagents or conditions.
+```

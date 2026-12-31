@@ -1,0 +1,10 @@
+{
+  "inputs": "Attach both files from test-inputs under their listed names. header.cif contains only the data_format line; header.pdb contains only the END line. Neither contains coordinates. Record the byte count of the staged CIF (12 bytes with LF, 13 with CRLF).",
+  "files": [
+    "header.cif",
+    "header.pdb"
+  ],
+  "prompt": "Apply validate_target_file to header.cif and then header.pdb. Return the two results as an array in that order, omitting file paths. Only check the file-format markers; do not generate or modify a structure.",
+  "expected": "The marker-only CIF returns valid=true, format='cif' and size_bytes equal to the staged CIF byte count. The existing END-only PDB returns valid=false with the message 'File does not look like a PDB or mmCIF structure'. The first result says nothing about geometry; a missing-file or unsupported-extension error is not the second result.",
+  "evidence": "Match the two native validator results to their respective attachments. Compare the first size_bytes to the measured input length and the second message to the expected rejection. Check that the reply preserves the two results in order without paths."
+}

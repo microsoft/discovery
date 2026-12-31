@@ -1,0 +1,18 @@
+{"cases": [
+{
+  "inputs": "Attach alcohol-name.txt (in test-inputs/). Contains only the name ethanol. The native name key preserves the input; the structure is a separate backend result.",
+  "files": [
+    "alcohol-name.txt"
+  ],
+  "prompt": "Use name_to_structure on alcohol-name.txt only, with output_format SMILES. Return the single name and the converted SMILES from structures.json. No database lookup or generation of other structures.",
+  "expected": "structures.json contains exactly one row named ethanol. The structure in its smiles field decodes to one neutral connected molecule with two carbons, one oxygen and the connectivity C-C-O. Equivalent valid SMILES spellings are acceptable; a same-formula ether, a null value or an echoed name is not a conversion. The wrapper forwards the backend's spelling, so verify connectivity rather than matching a literal string.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values. Automatic answer check (case-insensitive regular expression): ethanol[\\s\\S]*\\b(CCO|OCC|C\\(C\\)O)\\b"
+},
+{
+  "inputs": "Attach only name-pair.txt from test-inputs. It contains two names separated by a blank line.",
+  "files": ["name-pair.txt"],
+  "prompt": "Run name_to_structure on name-pair.txt with output_format SMILES. Report the name and converted SMILES for each row in file order. Do the two names describe the same connectivity? Use the returned structures, not a database lookup.",
+  "expected": "structures.json has exactly two rows, in order: butane, then 2-methylpropane. Each smiles value describes a single neutral four-carbon alkane. Butane is a four-carbon path (sorted carbon-neighbour counts 1,1,2,2); 2-methylpropane has a central carbon bonded to all three others (1,1,1,3). These have different connectivity. Accept equivalent SMILES, not just one spelling.",
+  "evidence": "Inspect the ordered name/smiles pairs in the tool artifact and compare each carbon skeleton to its expected neighbour counts. Reject swapped or identical skeletons, a row for the blank line, or a formula-only answer. Confirm the final report agrees with both rows."
+}
+]}

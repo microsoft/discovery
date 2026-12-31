@@ -194,3 +194,11 @@ DFM/recommended rules, litho decks, and defect-density data are consumed from
 
 - `pdk`, `dfm_rules`, `recommended_rules`, `litho_decks`, `defect_density`: _from
   binding_.
+
+## Test case
+
+The four-bar GDS is external. The case is blocked until its owner-approved version and checksum match the staged file. The prompt is:
+
+```text
+Use your KLayout lithography worker on the supplied four-bar GDS and its geometric screening limits. Tell me which drawn patterns it flags and which aspects of printability it did not evaluate. Use the registered catalog tool chip-dfm, action run, only after verifying the approved external layout pin; stop if it, the tool or the staged inputs are unavailable.
+```

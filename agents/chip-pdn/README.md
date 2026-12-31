@@ -105,3 +105,11 @@ Metal stack, layers, and via rules are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `metal_stack`, `layers`, `via_rules`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the pdn worker to build the supplied floorplan's power grid and check whether both rails actually reach the standard cells. Report grid connectivity separately from the count of unattached power and ground pins. Use the registered catalog tool pdn, action run; stop if it or the specified inputs are unavailable.
+```

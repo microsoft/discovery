@@ -191,3 +191,11 @@ Run native tests without installing anything:
 `python3 -B -m unittest discover -s tests -v`.
 Set `CHIP_VALIDATION_EVIDENCE_ROOT` to an absolute writable evidence directory,
 including in the packaged container (for example `/output/test-evidence`).
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use stimulus-generation to build a short seeded regression from the supplied ALU constraints, including directed transactions for the high-operand bin. Return the transactions and seed ledger so I can see how the bin was targeted. Use the registered catalog tool stimulus-generation, action run; stop if it or the specified inputs are unavailable.
+```

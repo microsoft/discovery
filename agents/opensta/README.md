@@ -169,3 +169,10 @@ OpenSTA is compiled from source with these dependencies:
 
 See [CONTRIBUTING.md](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md).
 
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Analyze only counter2_sky130_netlist.v with OpenSTA, the sky130 library and an auto-generated 10 ns clock constraint on clk. Return the constrained setup and hold worst slacks with units and identify a clocked path from the report. No resynthesis, optimization or netlist edits.
+```

@@ -1,0 +1,10 @@
+{
+  "inputs": "Attach dpath_report_checks.rpt.txt and params.json under /input without renaming them. The supplied OpenSTA excerpt reports core_clock paths in ns. Use params.json unchanged: analyze_violations, sky130A / sky130_fd_sc_hd / tt_025C_1v80, 10.0 ns clock period, total_endpoints 16. No path_type filter is supplied.",
+  "files": [
+    "dpath_report_checks.rpt.txt",
+    "params.json"
+  ],
+  "prompt": "Use the registered catalog tool eco, action run, with the supplied analyze_violations params. Analyze the entire excerpt without a repair wave. Separate setup (max) and hold (min) slacks when explaining the report; reconcile both groups with the native aggregate and state whether it identifies a fix site. Stop if the tool or inputs are unavailable.",
+  "expected": "All eight paths are MET. In report order within each group, the four max slacks are 7.00, 7.00, 7.00, 7.01 ns and the four min slacks are 0.49, 0.54, 0.59, 0.60 ns. For the unfiltered excerpt the native result has analyzed_paths=8, violating_paths=0, wns_ns=null (no negative slack), tns_ns=0.0 and ranked_candidates=[]. The smallest passing slacks are not WNS. The entry screen says assess and native validation says review; neither means that a repair was needed or performed. No whole-design timing-closure claim.",
+  "evidence": "Manually match the target's eco/run invocation to its unique native result, staged report, params and PDK binding. Check the report's path types and slack lines, the native counts, WNS/TNS, ranking, entry screen, validation, and provenance (analysis_only=true, engine=none) against the final answer. Missing staging, binding or evidence is a hold; operation status alone is not proof. No automatic success rule."
+}

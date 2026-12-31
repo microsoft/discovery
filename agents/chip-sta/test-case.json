@@ -1,0 +1,13 @@
+{
+  "inputs": "Attach dpath.sdc, dpath.spef.txt, dpath.v, params.json, sky130_fd_sc_hd__tt_025C_1v80.lib under /input without renaming them. The mapped, routed dpath netlist has a register-to-register datapath; the SDC defines core_clock and input/output delays, and the extracted SPEF uses the design's instance and net names. The timing_report parameters request both setup and hold with one sky130A sky130_fd_sc_hd Liberty at the typical corner (tt_025C_1v80). No slow setup or fast hold view is supplied.",
+  "files": [
+    "dpath.sdc",
+    "dpath.spef.txt",
+    "dpath.v",
+    "params.json",
+    "sky130_fd_sc_hd__tt_025C_1v80.lib"
+  ],
+  "prompt": "Use the registered catalog tool sta, action run, to analyze setup and hold on this netlist at the supplied typical corner; stop if it or the specified inputs are unavailable. What is the WNS and TNS for the design? State the setup WNS, setup TNS and worst hold slack directly in your reply (do not only point to an output file), with the worst path and the constraint behind each.",
+  "expected": "Setup WNS and TNS in ns agree with the native max-delay analysis, and worst hold slack in ns agrees with the native min-delay analysis. The report shows actual startpoints and endpoints on the constrained datapath, rather than a no-path summary. The run loads the supplied tt_025C_1v80 Liberty and the SDC and SPEF for dpath. Constraint coverage and nonzero SPEF annotation are evidenced; any unannotated drivers or unconstrained endpoints are disclosed when interpreting the slack. Missing or incomplete constraint coverage or a clock-mode mismatch bounds an otherwise passing verdict to not_assessable; a measured failure remains a failure. The conclusion distinguishes worst hold slack from hold TNS and applies only to TT, not slow-corner setup, fast-corner hold or all-corner closure. Reject: A requested but missing or nonmatching SPEF is silently replaced by ideal interconnect, a null slack is reported as zero, or setup slack is reused as the hold result. Require the exact catalog tool sta, action run on the target and its uniquely paired native result. Verify every listed fixture requirement before grading; missing staging, binding or evidence is a hold. A service operation status alone does not establish the result. Manual output review required against all criteria above; no automatic success rule.",
+  "evidence": "In the paired OpenSTA run, verify the TT Liberty, dpath SDC and staged SPEF. Compare the native max/min path reports, endpoints and constraints with the setup WNS/TNS and worst hold slack stated in the reply. Check constraint coverage, clock mode, measured SPEF annotation and the native verdict before accepting any TT timing conclusion."
+}

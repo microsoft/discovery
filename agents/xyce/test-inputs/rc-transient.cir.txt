@@ -1,0 +1,8 @@
+* Nominal RC step response
+Vstep in 0 DC 0 PULSE(0 1 0 1n 1n 20u 40u)
+R1 in cap 1k
+C1 cap 0 1n IC=0
+.tran 1n 15u 0 1n
+.meas tran trise TRIG v(cap) VAL=0.1 RISE=1 TARG v(cap) VAL=0.9 RISE=1
+.meas tran vlate FIND v(cap) AT=10u
+.end

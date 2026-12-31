@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach pair.pdb (in test-inputs/). Attached as pair.pdb: Stage the literal fixed-column PDB in the input directory as pair.pdb. The GLY CA labels select the same apolar carbon radius at both sites. There is no complete residue, biological target or design task.",
+  "files": [
+    "pair.pdb"
+  ],
+  "prompt": "Compute the solvent-accessible surface area of the attached pair.pdb exactly as it is and return the result with the total and classified areas in square angstroms.",
+  "expected": "sasa.json contains one row for pair.pdb. With a probe-expanded radius of 3.28 angstroms and a center separation of 3 angstroms, subtracting the two buried spherical caps gives about 197 square angstroms. Accept 190 to 204 for numerical slicing, not the sum of two isolated spheres. The Apolar class accounts for the exposed area and is also within 190 to 204 square angstroms. A summary that only counts one structure, a zero area or an area assigned to the polar class is not the geometry result.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

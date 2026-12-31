@@ -123,3 +123,11 @@ The container preserves the upstream `janus-ga` LICENSE inside the Python wheel 
 ## Contributing
 
 See the repository CONTRIBUTING guidelines.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use validate_smiles_list on OCC, O, CCO, C1CC in that order. Return the list produced by the helper. Do not repair invalid strings, score molecules, start a population or run a search.
+```

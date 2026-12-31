@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. The existing displaced eight-atom silicon structure and approved CHGNet 0.3.0 checkpoint. Worker-provisioned prerequisite, not an attachment. Confirm the specified fixture and runtime are present on the target; if absent, hold. Do not download or substitute inputs or models.",
+  "prompt": "Run the provisioned CHGNet potential on the displaced silicon cell using the GPU. Return energy per atom, forces, stress and the checkpoint and device actually used.",
+  "expected": "The checkpoint matches the approved identity and the native backend uses CUDA. Energy in eV per atom is finite. All entries in the 8 by 3 force array and 3 by 3 stress array are finite; the displaced structure has a nonzero force norm and the stress unit is GPa. Reject: Matching shapes without native-device and checkpoint evidence, or omitting units, is insufficient. Require this worker invocation, its uniquely paired native result and the underlying measurements or artifacts requested above. The named checks must be booleans in the fresh worker document. Prior author-reported checks are expectations, not observations here.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

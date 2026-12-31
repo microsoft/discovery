@@ -1,0 +1,46 @@
+{
+  "scenario": "generate_env",
+  "dut_top": "sync_fifo",
+  "rtl_files": [
+    "/input/sync_fifo.v"
+  ],
+  "style": "pyuvm",
+  "clock_period": 10,
+  "clock_unit": "ns",
+  "reset_polarity": "active_low",
+  "vplan_file": "/input/vplan.json",
+  "interfaces": [
+    {
+      "name": "fifo_if",
+      "vplan_item": "VP-FIFO-001",
+      "clock": "clk",
+      "reset": "rst_n",
+      "signals": [
+        {
+          "name": "push",
+          "role": "drive"
+        },
+        {
+          "name": "pop",
+          "role": "drive"
+        },
+        {
+          "name": "din",
+          "role": "drive"
+        },
+        {
+          "name": "dout",
+          "role": "observe"
+        },
+        {
+          "name": "full",
+          "role": "observe"
+        },
+        {
+          "name": "empty",
+          "role": "observe"
+        }
+      ]
+    }
+  ]
+}

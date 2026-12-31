@@ -144,3 +144,11 @@ and either key is absent.
 - `pdk`: _to be provided_
 - All references resolved and hashed by this agent; no stage-agent logic changes
   required to adopt a new node.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the registered catalog tool chip-pdk-binding, action run, to validate the supplied one-corner references. Leave the deliberately missing LVS deck absent. Which Liberty, LEF and deck references can be pinned, and what prevents this binding from being complete? Stop if the tool or a listed attachment is unavailable; do not switch nodes or substitute a deck.
+```

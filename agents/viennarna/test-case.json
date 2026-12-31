@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach poly-a.fa (in test-inputs/). Required FASTA text, including the record ID: >blank8\nAAAAAAAA. This eight-base homopolymer is a format and no-pairing control.",
+  "files": [
+    "poly-a.fa"
+  ],
+  "prompt": "Analyze only the supplied FASTA record in poly-a.fa with fold_rna. Report the record ID, length, dot-bracket structure and minimum free energy in kcal/mol. Do not redesign or extend the sequence.",
+  "expected": "folds.json contains one record, blank8, of length 8. Its dot-bracket structure consists of exactly eight dots. Its mfe_kcal_mol is zero for this unpaired control. Echoing eight letters, reporting an empty structure or folding a designed replacement does not meet the check.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

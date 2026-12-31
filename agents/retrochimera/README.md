@@ -187,3 +187,11 @@ upstream LICENSE files at `/app/retrochimera-license/LICENSE`.
 ## Contributing
 
 See [CONTRIBUTING](https://github.com/microsoft/discovery-catalog/blob/main/CLA.md).
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use validate_smiles_list only, on the two literal entries CCO and C1CC, in that order. Return the helper's accepted and rejected lists without repairing either entry. Do not load a prediction checkpoint, suggest precursors or plan a route.
+```

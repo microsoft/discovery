@@ -127,3 +127,11 @@ The agent will:
 
 See the repository's CONTRIBUTING.md for guidelines on submitting changes
 to Discovery agents.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use only parse_confidence_json on a scratch directory with these three artificial files: confidence_demo_model_2.json contains {"confidence_score":0.25}; confidence_demo_model_na.json contains {"confidence_score":0.75}; unrelated.json contains {}. Return the parsed rows in the helper's order. No target, sequence, design, docking, model loading or inference; these numbers are parser sentinels, not predictions.
+```

@@ -138,3 +138,11 @@ hard-coded. Switching nodes is a binding change only.
 - `pdk`: _to be provided by the PDK Binding and Node Management Agent_
 - SPICE models, corners, layers, units: _from binding_
 - No agent-logic changes required to adopt a new node.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use chip-lib-characterize to write a LEF abstract from the supplied macro dimensions, pin rectangles and routing obstruction. Show which geometry made it into the abstract and whether these inputs establish antenna or layout equivalence. Use the registered catalog tool chip-lib-characterize, action run; stop if it or the specified inputs are unavailable.
+```

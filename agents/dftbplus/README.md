@@ -68,3 +68,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Make exactly one call to your own tool with this input and report the tool's own diagnostic; do not answer from documentation or inspect the file instead. Check whether run_dftb accepts the directory containing only water.xyz as supplied. Use that directory as input_directory and an empty output_directory. Do not write an HSD deck, obtain parameter files or run the solver.
+```

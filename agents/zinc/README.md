@@ -260,3 +260,11 @@ Internal helpers: `_normalize_zinc_id()`, `_get()`, `_post()`, `_poll_task()`.
 ## Contributing
 
 This project welcomes contributions and suggestions. Please see the repository's top-level [CONTRIBUTING guidelines](https://github.com/microsoft/microsoft-discovery-samples/blob/main/CONTRIBUTING.md) for details on how to contribute.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use CartBlanche's single-substance lookup for ZINC53. Report its normalized ZINC ID and InChIKey, preserving the record's native field names and nesting. No similarity search, batch request, supplier list or purchasing information.
+```

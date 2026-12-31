@@ -170,3 +170,11 @@ Liberty and units are consumed from `pdk_binding`, never hard-coded.
 ### <future node> (stub)
 
 - `pdk`, `stdcell_library`, `liberty`, `corners`, `units`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use your SDC authoring worker to trace the pipeline clock through its buffer and write the constraints from DR-7. Read the result back in OpenSTA and report which ports and register pins were actually covered. Use the registered catalog tool chip-constraints, action run; stop if it or the specified inputs are unavailable.
+```

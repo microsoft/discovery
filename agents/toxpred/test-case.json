@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach spine.csv (in test-inputs/). Attached as spine.csv: Two identifier/SMILES records only: a noncanonical spelling of ethanol and a malformed ring string. No DSSTox identity or endpoint is asserted.",
+  "files": [
+    "spine.csv"
+  ],
+  "prompt": "Build the DSSTox spine from the attached spine.csv and return the ID, canonical SMILES and validity for each row in input order. The IDs are local test labels.",
+  "expected": "The fixture01 record keeps its identifier, marks the structure valid and canonicalizes OCC to CCO. The fixture02 record is retained, with valid_smiles=false and a null canonical_smiles. Echoing the input when RDKit is unavailable, silently dropping that row or outputting toxicity predictions is not a pass.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

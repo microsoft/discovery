@@ -64,3 +64,11 @@ No known limitations at this time. Please report any issues through the reposito
 ## Contributing
 
 See the repository [`CONTRIBUTING.md`](../../CONTRIBUTING.md) for the catalog's contribution workflow.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Simulate decay-model.xml from time 0 to time 1 with 11 output points. Report the final time and concentration of X, with the column labels from the simulation result. Use the supplied model unchanged.
+```

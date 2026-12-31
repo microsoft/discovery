@@ -310,3 +310,11 @@ Prepare changes in publication copies, run the current trusted schema/policy
 checks and isolated tool tests, and submit a fork-based PR for maintainer review.
 Do not change original agent/tool sources merely to run publication tests, and
 do not weaken enforcement or label an unrun check as passing.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the registered catalog tool eco, action run, with the supplied analyze_violations params. Analyze the entire excerpt without a repair wave. Separate setup (max) and hold (min) slacks when explaining the report; reconcile both groups with the native aggregate and state whether it identifies a fix site. Stop if the tool or inputs are unavailable.
+```

@@ -107,3 +107,11 @@ Tech LEF, cell LEF, Liberty, and site are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `tech_lef`, `cell_lef`, `liberty`, `site`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Run global and detailed placement on this floorplan with the placement worker at a target density of 0.60. Return the legalized placement and distinguish the target from the utilization OpenROAD actually reported. Use the registered catalog tool placement, action run; stop if it or the specified inputs are unavailable.
+```

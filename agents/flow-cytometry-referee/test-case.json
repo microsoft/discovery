@@ -1,0 +1,6 @@
+{
+  "inputs": "Blocked from a catalog-only checkout: this case requires the owner-supplied binary synthetic-sample-01.fcs (40709 bytes; SHA-256 01daaa6247cfc2364a201369d142f90c08c197f03956e725fc2ff552db3a05f0). It is synthetic five-channel FCS3.1 test data, not patient data. Only proceed if approved access to the exact fixture is already available: verify its hash and attach it under that basename. Otherwise record blocked; do not generate or rename a substitute.",
+  "prompt": "Use run_qc on synthetic-sample-01.fcs only. Report the event/channel counts, time resets and largest positive time gap, and the names in the compensation matrix from the QC report JSON. This is technical file QC, not biological gating or evidence that compensation is correct.",
+  "expected": "The generated synthetic-sample-01_qc_report.json describes 2000 events and five channels; its Time analysis finds zero resets and a largest positive gap of 1 in recorded units. The compensation metadata names exactly FITC-A then PE-A, dimension 2, with no channels missing from the file. A header-only event count or a population interpretation is not a QC report.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

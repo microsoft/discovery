@@ -115,3 +115,11 @@ Layer resistance, IR/EM limits, and Liberty are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `layer_r`, `ir_limits`, `em_limits`, `liberty`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the registered power-analysis tool, action run, with the supplied power_ir parameters. Check VDD connectivity and static IR drop using the SPEF and assumed global activity factor 0.1. Report total power in watts, worst drop in volts and the fraction of VDD. Compare the fraction with the fixture's assumed limit and explain what the activity assumption leaves untested. Stop if the tool or required inputs are unavailable.
+```

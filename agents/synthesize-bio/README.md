@@ -112,3 +112,11 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md) for the Discovery Catalog contribut
 For product support, contact support@synthesize.bio or visit https://www.synthesize.bio/.
 
 Privacy policy: https://www.synthesize.bio/privacy
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use get_metadata_schema once. From the returned schema, name two fields that describe a sample group and say what each represents. This is a schema inspection only: do not construct or resolve groups, generate profiles, request counts or start an analysis.
+```

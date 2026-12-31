@@ -587,3 +587,11 @@ See [CONTRIBUTING.md](../../CONTRIBUTING.md).
 ## License
 
 MIT
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Construct a two-factor box using make_space with horizontal=[0,4] and vertical=[10,14]. Run doe_full_factorial with levels=2 and center_points=0, then design_diagnostics on that array. Report the native diagnostics and the four coordinates. Do not fit a surrogate, optimize or perform an experiment.
+```

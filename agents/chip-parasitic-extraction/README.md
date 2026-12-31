@@ -103,3 +103,11 @@ RC rules and corners are consumed from `pdk_binding`.
 ### <future node> (stub)
 
 - `pdk`, `rc_tech`, `corners`: _from binding_.
+
+## Test case
+
+The runnable case in `test-case.json` sends this prompt:
+
+```text
+Use the extraction worker to produce a typical-corner SPEF for this routed block with the supplied OpenRCX rules. Show that the named signal has parasitics and reconcile the extracted net count with the SPEF. Use the registered catalog tool extraction, action run; stop if it or the specified inputs are unavailable.
+```

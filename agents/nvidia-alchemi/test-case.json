@@ -1,0 +1,6 @@
+{
+  "inputs": "No input files needed. Three abstract particles, two occupied graphs and one empty graph. Mass and velocity units are arbitrary and consistent; no material or geometry is specified.",
+  "prompt": "Use independent_kinetic_energy only. Velocities are [[1,0,0],[0,3,0],[0,0,2]], masses [2,2,1], graph_indices [2,0,2], num_graphs 3. Return the numeric result vector in graph-index order, in the supplied units. Do not load a checkpoint or start dynamics.",
+  "expected": "The returned length-three vector is [9,0,3]. Graph 0 gets the second particle; empty graph 1 retains its slot with exactly zero energy. Graph 2 receives two contributions, 1 and 2. Per-particle energies, energies in input order or one global sum of 12 do not meet the graph-wise check.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}

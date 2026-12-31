@@ -1,0 +1,9 @@
+{
+  "inputs": "Attach one-read.sam.txt (in test-inputs/). Unchanged with tab separators: a mock reference header and one synthetic, unmapped four-base record. The catalog only accepts certain file extensions, so these ship with .txt added; remove it when uploading: one-read.sam.txt → one-read.sam.",
+  "files": [
+    "one-read.sam.txt"
+  ],
+  "prompt": "Run process_alignments for one-read.sam and report the total and mapped counts from its flagstat output. Just the flagstat counts for now.",
+  "expected": "The one-read.sam row in alignment_stats.json has a flagstat total line of 1 + 0 (QC-passed plus QC-failed). Its mapped line is 0 + 0. Empty flagstat text, the wrapper's count of input files, or a processed-file row without native counts is not evidence; this action does not check the subprocess return code.",
+  "evidence": "Open the agent's tool run in Discovery and confirm its output supports each expected item; then confirm the final answer reports the same values."
+}
