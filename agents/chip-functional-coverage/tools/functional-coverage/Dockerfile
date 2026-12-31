@@ -1,4 +1,4 @@
-FROM docker.io/verilator/verilator:v5.036@sha256:7e3809f5def31acb9746be550714bc991bae87dd687ac2939de183a541ed84c7 AS verilator5
+FROM docker.io/verilator/verilator:v5.054@sha256:da7845c38c2ab84133661a1b1e2d717d028fe0bc629cc06c77bb80571e610448 AS verilator5
 FROM docker.io/ghdl/ghdl:5.1.1-gcc-ubuntu-24.04@sha256:9af5c2d0fab771bf57bc8cf8eeb7309c71374b629106ac68f452adb1d9060cb9
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 DEBIAN_FRONTEND=noninteractive
 COPY --from=verilator5 /usr/local/bin/verilator* /usr/local/bin/
@@ -19,11 +19,11 @@ RUN python3 -m venv --system-site-packages /opt/cocotb && \
 ENV PATH=/opt/cocotb/bin:/opt/ghdl/bin:/usr/local/bin:$PATH
 COPY verify_simulator_toolchain.py /opt/verify_simulator_toolchain.py
 RUN python3 /opt/verify_simulator_toolchain.py
-RUN verilator --version | grep -F 'Verilator 5.036' && ghdl --version | grep -iq gcc && gcov --version && \
+RUN verilator --version | grep -F 'Verilator 5.054' && ghdl --version | grep -iq gcc && gcov --version && \
 		python3 -c "import cocotb, cocotb_coverage.coverage, cocotb_coverage.crv, coverage, vcdvcd; assert cocotb.__version__ == '2.0.1'"
-LABEL org.discovery.verilator.version="5.036" org.discovery.cocotb.version="2.0.1" org.discovery.cocotb-coverage.version="2.0"
+LABEL org.discovery.verilator.version="5.054" org.discovery.cocotb.version="2.0.1" org.discovery.cocotb-coverage.version="2.0"
 RUN mkdir -p /workdir /input /output /app
-LABEL org.discovery.image.parent.digest="sha256:7e3809f5def31acb9746be550714bc991bae87dd687ac2939de183a541ed84c7"
+LABEL org.discovery.image.parent.digest="sha256:da7845c38c2ab84133661a1b1e2d717d028fe0bc629cc06c77bb80571e610448"
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
